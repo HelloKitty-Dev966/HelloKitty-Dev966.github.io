@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>单片机基础与应用 · 期末7天冲刺刷题</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+  --bg:#f4f6fb; --card:#fff; --ink:#161d2e; --sub:#616d85; --line:#e6eaf2;
+  --brand:#2f5bef; --brand-soft:#eef2ff; --ok:#1a9c5b; --ok-soft:#e8f8ef;
+  --bad:#d9443a; --bad-soft:#fdeceb; --warn:#c47f10; --warn-soft:#fdf5e4;
+  --radius:16px; --shadow:0 1px 2px rgba(22,29,46,.04),0 8px 24px rgba(22,29,46,.06);
+}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font-family:"Noto Sans SC",-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+  font-size:15px; line-height:1.7; -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:920px;margin:0 auto;padding:20px 16px 80px}
+/* ---------- header ---------- */
+header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+h1{font-family:"Noto Serif SC",serif;font-size:23px;line-height:1.35;margin:0 0 6px;letter-spacing:.3px}
+.sub{color:var(--sub);font-size:13px;margin:0}
+.chip{
+  display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);
+  border-radius:999px;padding:8px 14px;box-shadow:var(--shadow);font-size:13px;color:var(--sub);white-space:nowrap
+}
+.chip b{color:var(--brand);font-size:19px;font-variant-numeric:tabular-nums;font-family:"Noto Serif SC",serif}
+/* ---------- tabs ---------- */
+.tabs{display:flex;gap:6px;background:#e9edf6;padding:5px;border-radius:14px;margin-bottom:20px;overflow-x:auto}
+.tabs button{
+  flex:1 0 auto;border:0;background:transparent;padding:10px 14px;border-radius:10px;cursor:pointer;
+  font-size:14px;font-weight:500;color:#4c586f;font-family:inherit;transition:.18s;white-space:nowrap
+}
+.tabs button.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(22,29,46,.12)}
+/* ---------- cards ---------- */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow);margin-bottom:14px}
+.card h2{font-size:16px;margin:0 0 4px;font-weight:700;letter-spacing:.2px}
+.card .hint{color:var(--sub);font-size:13px;margin:0 0 14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grow{flex:1;min-width:150px}
+label.fld{display:block;font-size:12px;color:var(--sub);margin-bottom:6px;font-weight:500;letter-spacing:.4px}
+select,input[type=date],input[type=text],textarea{
+  width:100%;font-family:inherit;font-size:14px;color:var(--ink);background:#fbfcfe;
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;outline:none;transition:.15s
+}
+select:focus,input:focus,textarea:focus{border-color:#b9c8f6;background:#fff;box-shadow:0 0 0 3px rgba(47,91,239,.1)}
+textarea{min-height:130px;line-height:1.6;resize:vertical}
+.btn{
+  border:0;border-radius:11px;padding:11px 20px;font-family:inherit;font-size:14px;font-weight:500;
+  cursor:pointer;transition:.16s;background:#eef1f7;color:#3a4760
+}
+.btn:hover{filter:brightness(.97)}
+.btn.primary{background:var(--brand);color:#fff;box-shadow:0 4px 12px rgba(47,91,239,.24)}
+.btn.primary:hover{background:#2a52db}
+.btn.ghost{background:#fff;border:1px solid var(--line);color:#3a4760}
+.btn.tiny{padding:7px 12px;font-size:13px;border-radius:9px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+/* ---------- chips select ---------- */
+.pills{display:flex;gap:7px;flex-wrap:wrap}
+.pill{
+  border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:13px;
+  cursor:pointer;font-family:inherit;color:#4c586f;transition:.15s
+}
+.pill.on{background:var(--brand-soft);border-color:#c3d1fb;color:var(--brand);font-weight:600}
+/* ---------- plan ---------- */
+.day{border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px;background:#fff;transition:.2s}
+.day.today{border-color:#bccbfa;background:linear-gradient(180deg,#f7f9ff,#fff);box-shadow:0 6px 20px rgba(47,91,239,.09)}
+.day-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:2px}
+.day-tag{font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border-radius:7px;padding:2px 8px;letter-spacing:.5px}
+.day-title{font-weight:700;font-size:15px}
+.day-date{color:var(--sub);font-size:12.5px;font-variant-numeric:tabular-nums}
+.day-mix{color:var(--sub);font-size:12.5px;margin:6px 0 10px}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14px;cursor:pointer}
+.todo:hover{color:var(--brand)}
+.todo input{margin:6px 0 0;width:16px;height:16px;accent-color:var(--brand);flex:none;cursor:pointer}
+.todo span.done{text-decoration:line-through;color:#9aa3b8}
+.todo .why{display:block;color:var(--sub);font-size:12.5px;text-decoration:none!important}
+.day-foot{margin-top:8px;font-size:12.5px;color:var(--warn);background:var(--warn-soft);border-radius:9px;padding:8px 11px}
+/* ---------- practice ---------- */
+.qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--sub);margin-bottom:12px;flex-wrap:wrap}
+.badge{display:inline-block;font-size:12px;padding:2px 9px;border-radius:7px;background:#f0f3f9;color:#4c586f;margin-right:6px}
+.badge.ch{background:var(--brand-soft);color:var(--brand);font-weight:600}
+.meter{height:5px;background:#edf0f7;border-radius:99px;overflow:hidden;margin:4px 0 16px}
+.meter i{display:block;height:100%;background:var(--brand);width:0;transition:width .3s;border-radius:99px}
+.stem{font-size:16.5px;line-height:1.75;margin:4px 0 18px;font-weight:500;white-space:pre-wrap}
+.opt{
+  display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;
+  border:1px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:9px;
+  cursor:pointer;font-family:inherit;font-size:14.5px;line-height:1.6;color:var(--ink);transition:.15s
+}
+.opt:hover{border-color:#bccbfa;background:#fafbff}
+.opt .k{
+  flex:none;width:24px;height:24px;border-radius:7px;background:#f0f3f9;color:#4c586f;
+  display:grid;place-items:center;font-size:12.5px;font-weight:700
+}
+.opt.sel{border-color:#b9c8f6;background:var(--brand-soft)}
+.opt.sel .k{background:var(--brand);color:#fff}
+.opt.right{border-color:#9ad8b5;background:var(--ok-soft)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:#f0b3ad;background:var(--bad-soft)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.opt:disabled{cursor:default}
+.fb{border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.7}
+.fb.ok{background:var(--ok-soft);border:1px solid #c8ecd8}
+.fb.bad{background:var(--bad-soft);border:1px solid #f6cdc9}
+.fb .t{font-weight:700;margin-bottom:4px;display:block}
+.fb.ok .t{color:var(--ok)} .fb.bad .t{color:var(--bad)}
+.fb .ans{background:#fff;border-radius:9px;padding:10px 12px;margin:8px 0 0;border:1px solid rgba(0,0,0,.05);font-size:13.5px;white-space:pre-wrap}
+.self{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.empty{text-align:center;color:var(--sub);padding:36px 10px;font-size:14px}
+/* ---------- wrong book ---------- */
+.wq{border:1px solid var(--line);border-radius:13px;padding:14px 16px;margin-bottom:10px;background:#fff}
+.wq-top{display:flex;gap:8px;justify-content:space-between;align-items:flex-start}
+.wq-t{font-size:14.5px;font-weight:500;line-height:1.6;flex:1}
+.wq-n{flex:none;font-size:12px;font-weight:700;color:var(--bad);background:var(--bad-soft);border-radius:7px;padding:2px 8px}
+.wq-a{font-size:13px;color:var(--sub);margin-top:8px;line-height:1.7}
+.wq-a b{color:var(--ok)}
+.wq-a s{color:var(--bad);text-decoration:line-through}
+.wq-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+/* ---------- stats ---------- */
+.bar{display:flex;align-items:center;gap:12px;margin-bottom:11px;font-size:13.5px}
+.bar .nm{width:210px;flex:none;color:#3a4760;display:flex;align-items:center;gap:6px;font-size:13px;line-height:1.35}
+.bar .nm em{flex:none;font-style:normal;font-size:11px;padding:1px 6px;border-radius:6px;background:#f2f4f9;color:#8a94a8;font-weight:600}
+.bar .track{flex:1;height:9px;background:#edf0f7;border-radius:99px;overflow:hidden}
+.bar .track i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.bar .pc{width:86px;flex:none;text-align:right;color:var(--sub);font-variant-numeric:tabular-nums;font-size:12.5px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px;margin-bottom:6px}
+.kpi{background:#fbfcfe;border:1px solid var(--line);border-radius:12px;padding:13px 14px}
+.kpi .v{font-size:22px;font-weight:700;font-family:"Noto Serif SC",serif;color:var(--brand);line-height:1.2}
+.kpi .l{font-size:12px;color:var(--sub);margin-top:2px}
+.note{font-size:12.5px;color:var(--sub);background:#f8fafd;border-left:3px solid #d5dff3;border-radius:0 9px 9px 0;padding:10px 13px;margin-top:12px;line-height:1.7}
+.hide{display:none!important}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+@media(max-width:520px){
+  .wrap{padding:14px 12px 60px}
+  h1{font-size:20px}
+  .card{padding:16px}
+  .stem{font-size:15.5px}
+  .bar{display:grid;grid-template-columns:1fr auto;gap:4px 8px;margin-bottom:13px}
+  .bar .nm{grid-column:1;width:auto;font-size:12.5px}
+  .bar .pc{grid-column:2;width:auto;margin:0;text-align:right}
+  .bar .track{grid-column:1 / -1;width:100%}
+  .opt{font-size:14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>单片机基础与应用（C语言版）· 期末冲刺</h1>
+      <p class="sub">9 章 405 题 · 单选 / 判断 / 填空 / 简答 · 自动收录错题</p>
+    </div>
+    <div class="chip">距考试 <b id="daysLeft">7</b> 天 <span id="examDateTxt" style="font-size:12px"></span></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="plan" class="on">7天计划</button>
+    <button data-view="practice">刷题</button>
+    <button data-view="wrong">错题本  <span id="wrongCnt" style="font-weight:700;color:var(--bad);margin-left:2px">0</span></button>
+    <button data-view="stats">统计</button>
+    <button data-view="import">导入题库</button>
+  </nav>
+
+  <main>
+    <!-- ===== 视图：7天计划 ===== -->
+    <section id="view-plan">
+      <div class="card">
+        <h2>冲刺日历</h2>
+        <p class="hint">从今天开始按天排，通读 40′ / 刷题 90′ / 错题复盘 50′（每天约 3 小时；时间紧用下方「低配版」90 分钟）</p>
+        <div class="row" style="margin-bottom:14px">
+          <div class="grow">
+            <label class="fld">考试日期（倒计时据此计算）</label>
+            <input type="date" id="examDate">
+          </div>
+          <div class="grow">
+            <label class="fld">每日可用时长</label>
+            <select id="budget">
+              <option value="3">3 小时（标准版）</option>
+              <option value="1.5">1.5 小时（低配版）</option>
+            </select>
+          </div>
+        </div>
+        <div id="planList"></div>
+        <div class="note">
+          <b>动态调参规则：</b>每天练完去「统计」看各章正确率 —— 低于 60% 的章节，第二天通读时间加倍、只做该章单选+判断；连续两章都低于 50% 时，放弃第 9 章综合应用的细节，保 1–8 章主干分。
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图：刷题 ===== -->
+    <section id="view-practice" class="hide">
+      <!-- 设置 -->
+      <div class="card" id="setupCard">
+        <h2>开始练习</h2>
+        <p class="hint">先做一次「快速摸底」定位薄弱章节，再按章节刷</p>
+        <div class="row" style="margin-bottom:12px">
+          <div class="grow">
+            <label class="fld">题库</label>
+            <select id="bankSel"></select>
+          </div>
+          <div class="grow">
+            <label class="fld">章节</label>
+            <select id="chSel"></select>
+          </div>
+        </div>
+        <label class="fld">题型</label>
+        <div class="pills" id="typePills" style="margin-bottom:14px"></div>
+        <div class="row" style="margin-bottom:16px">
+          <div class="grow">
+            <label class="fld">顺序</label>
+            <select id="orderSel">
+              <option value="seq">按章节顺序</option>
+              <option value="rand">随机打乱</option>
+            </select>
+          </div>
+          <div class="grow">
+            <label class="fld">题量</label>
+            <select id="cntSel">
+              <option value="0">全部</option>
+              <option value="20">20 题</option>
+              <option value="40">40 题</option>
+              <option value="90">90 题（模考）</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <button class="btn primary" id="startBtn">开始刷题</button>
+          <button class="btn ghost" id="probeBtn">快速摸底（每章 5 道单选）</button>
+          <button class="btn ghost" id="wrongStartBtn">重做错题</button>
+        </div>
+      </div>
+      <!-- 答题 -->
+      <div class="card hide" id="quizCard">
+        <div class="qbar">
+          <div id="qMeta"></div>
+          <div id="qScore" style="font-variant-numeric:tabular-nums"></div>
+        </div>
+        <div class="meter"><i id="qMeter"></i></div>
+        <div class="stem" id="qStem"></div>
+        <div id="qBody"></div>
+        <div id="qFb"></div>
+        <div class="self" id="qSelf"></div>
+        <div class="row" style="margin-top:18px;justify-content:space-between">
+          <button class="btn ghost" id="exitBtn">结束练习</button>
+          <button class="btn primary" id="nextBtn">下一题</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 视图：错题本 ===== -->
+    <section id="view-wrong" class="hide">
+      <div class="card">
+        <h2>错题本</h2>
+        <p class="hint">答错的题自动进来，按「错误次数」排序 —— 次数越多的越是你的硬伤</p>
+        <div class="row" style="margin-bottom:14px">
+          <button class="btn primary tiny" id="wReBtn">全部重做</button>
+          <button class="btn ghost tiny" id="wExportBtn">复制错题清单（可打印）</button>
+          <button class="btn ghost tiny" id="wClearBtn">清空</button>
+          <select id="wChSel" style="max-width:190px;margin-left:auto"></select>
+        </div>
+        <div id="wrongList"></div>
+      </div>
+    </section>
+
+    <!-- ===== 视图：统计 ===== -->
+    <section id="view-stats" class="hide">
+      <div class="card">
+        <h2>各章正确率</h2>
+        <p class="hint">低于 60% 标红＝薄弱章节，第二天优先攻它</p>
+        <div id="chStats"></div>
+      </div>
+      <div class="card">
+        <h2>总览</h2>
+        <div class="kpis" id="kpis"></div>
+        <div class="note" id="statNote"></div>
+      </div>
+    </section>
+
+    <!-- ===== 视图：导入题库 ===== -->
+    <section id="view-import" class="hide">
+      <div class="card">
+        <h2>导入自己的题库</h2>
+        <p class="hint">支持粘贴文本或上传 .txt / .json，格式与你的 docx 题库完全一致，可直接从 Word 全选复制</p>
+        <div class="row" style="margin-bottom:14px">
+          <div class="grow">
+            <label class="fld">题库名称</label>
+            <input type="text" id="bankName" placeholder="例：传感器应用技术">
+          </div>
+          <div class="grow">
+            <label class="fld">上传文件（可选）</label>
+            <input type="file" id="fileIn" accept=".txt,.json,.csv" style="font-size:13px;padding:8px">
+          </div>
+        </div>
+        <label class="fld">题库内容</label>
+        <textarea id="importBox" placeholder="第1章 概述
+一、单项选择题（20题）
+1. 温度传感器的核心参数是（　）
+A. 精度 B. 颜色 C. 重量 D. 价格
+答案： A　解析： 精度是核心指标。
+
+二、判断题（10题）
+1. 热电阻属于接触式测温。（　）
+答案： √　解析： 需与被测介质接触。
+
+三、填空题（10题）
+1. 热电阻常用材料有＿＿＿＿。
+答案： 铂；铜　解析： 常用铂和铜。
+
+四、简答题（5题）
+1. 简述热电偶工作原理。
+参考答案： 两种不同导体组成闭合回路，冷热端温差产生热电动势。
+解析： 强调温差→热电势。"></textarea>
+        <div class="row" style="margin-top:12px">
+          <button class="btn primary" id="parseBtn">解析并预览</button>
+          <button class="btn ghost" id="saveBankBtn" disabled>保存题库</button>
+        </div>
+        <div id="parseOut" style="margin-top:14px"></div>
+        <div class="note">
+          识别规则：行首 <span class="mono">数字.</span> 为一道题；<span class="mono">A. B. C. D.</span> 为选项；
+          <span class="mono">答案：</span> / <span class="mono">参考答案：</span> 给答案，<span class="mono">解析：</span> 给解析；
+          <span class="mono">第N章 标题</span> 分章。单选答案写字母，判断题写 √ 或 ×，多选题答案写多个字母（如 <span class="mono">ABD</span>）。
+        </div>
+      </div>
+      <div class="card">
+        <h2>已导入题库</h2>
+        <div id="bankList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+/* ================= 数据 ================= */
+const BANK_MCU = [{"ch":1,"chName":"单片机及其开发环境","type":"single","no":1,"q":"单片机（Single Chip Microcomputer）从结构与指令功能看是按工业控制要求设计的，因此又称为（　）","a":"D","e":"单片机集成CPU、存储器、I/O口、定时器/计数器、中断系统等，专为检测控制领域设计，又称微控制器（MCU）。","o":["微处理器（MPU）","数字信号处理器（DSP）","可编程控制器（PLC）","微控制器（MCU）"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":2,"q":"微型计算机的中央处理器（CPU）由（　）组成。","a":"C","e":"运算器和控制器一般制作在同一芯片上，统称CPU，是微型计算机的核心部件。","o":["存储器和I/O接口","运算器和存储器","运算器和控制器","控制器和I/O接口"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":3,"q":"下列MCS-51系列单片机中，片内没有程序存储器的是（　）","a":"B","e":"8031片内无程序存储器，需外扩；8051为4KB掩膜ROM，8751为4KB EPROM，89C51为4KBFlash ROM。","o":["8051","8031","89C51","8751"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":4,"q":"MCS-51系列中，片内带有4KB掩膜ROM的典型产品是（　）","a":"D","e":"8051片内4KB掩膜ROM，是最典型的产品，其他型号均在其基础上增减功能演变而来。","o":["89C51","8031","8751","8051"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":5,"q":"MCS-51系列中，片内带有4KB EPROM的单片机是（　）","a":"A","e":"8751片内为4KB EPROM，可用于紫外线擦除重复编程。","o":["8751","8051","8031","89C51"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":6,"q":"片内带有4KB Flash ROM的MCS-51系列单片机是（　）","a":"A","e":"89C51片内集成4KB Flash ROM，可电擦写，便于反复下载程序。","o":["89C51","8051","8031","8751"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":7,"q":"开创了MCS-51单片机时代、其后8051成为最典型产品的型号是（　）","a":"B","e":"8031开创了MCS-51时代，后来Intel在8031基础上推出片内带ROM的8051等。","o":["8048","8031","AT89C51","8751"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":8,"q":"单片机按用途可分为（　）","a":"B","e":"按用途分为通用型和专用型；按处理的二进制位数分为4位、8位、16位、32位。","o":["嵌入型和独立型","通用型和专用型","8位和16位","单片型和多片型"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":9,"q":"单片机按基本操作处理的二进制位数分类，不包括（　）","a":"A","e":"教材按位数主要分为4位、8位、16位、32位单片机。","o":["64位","4位","8位","16位"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":10,"q":"本书以Intel公司生产的8位通用型51单片机的典型芯片（　）为研究对象。","a":"C","e":"8051是MCS-51系列中最典型、使用最广的8位通用型单片机。","o":["MSP430F","8031","8051","ATmega16"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":11,"q":"单片机的发展大致经历的阶段是（　）","a":"B","e":"从MCS-48到高性能单片机，发展经历初级阶段、完善阶段、成熟阶段、性能提高阶段4个阶段。","o":["单核、双核、多核、异构","初级阶段、完善阶段、成熟阶段、性能提高阶段","电子管、晶体管、集成电路、大规模集成电路","4位、8位、16位、32位"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":12,"q":"单片机技术的发展方向不包括（　）","a":"C","e":"单片机向着低功耗、高性能、高集成度、多品种方向发展。","o":["高性能","低功耗","单一品种","高集成度"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":13,"q":"TI公司推出的低功耗16位单片机是（　）","a":"C","e":"MSP430F为TI的低功耗16位单片机；ATmega16为Atmel的AVR系列；PIC为Microchip产品。","o":["C8051F系列","AT89C5x系列","MSP430F系列","PIC系列"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":14,"q":"下列不属于单片机主要特点的是（　）","a":"B","e":"单片机特点为可嵌入性、实时控制、灵活选型、容易实现（结构简单、设计周期短）。","o":["灵活选型","设计周期长","实时控制","可嵌入性"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":15,"q":"LED的正向导通电压般为（　）","a":"A","e":"LED正向导通电压一般1.8～2.2V，工作电流一般1～20mA，超过20mA有烧坏危险。","o":["1.8～2.2V","5～12V","3.3～5V","0.3～0.5V"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":16,"q":"在实例1的LED控制电路中，LED负极接P1.0引脚，则LED点亮时P1.0输出（　）","a":"C","e":"P1.0输出低电平时LED导通点亮，输出高电平时LED熄灭。","o":["高电平","脉冲电平","低电平","高阻态"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":17,"q":"LED控制电路中串联电阻的主要作用是（　）","a":"A","e":"该电阻为限流电阻，阻值决定LED工作电流，取1kΩ时电流约3.2mA。","o":["限制流过LED的电流","滤波","增加LED亮度","提高电源电压"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":18,"q":"C语言源程序必须经过编译生成扩展名为（　）的文件，才能下载到单片机运行。","a":"D","e":"编译后生成十六进制文件（.hex），下载到程序存储器中单片机才能运行。","o":[".obj",".c",".exe",".hex"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":19,"q":"关于.hex文件，下列说法错误的是（　）","a":"D","e":".hex由源程序经编译、连接生成，不是直接编写的；C语言代码属于源程序。","o":["是单片机能够直接执行的机器语言程序","内容是十六进制表示的地址信息和指令码","是文本文件，可用记事本打开","可直接用C语言编写得到"]},{"ch":1,"chName":"单片机及其开发环境","type":"single","no":20,"q":"制作电路板时，时钟电路应尽可能靠近单片机芯片，目的是（　）","a":"D","e":"时钟电路靠近芯片可减少分布电容与干扰，保证晶振频率稳定。","o":["增强LED亮度","便于焊接","降低电源电压","减小电路板分布电容，使晶振频率更稳定"]},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":1,"q":"单片机就是一个芯片，属于微型计算机的一种特殊形式。（　）","a":"T","e":"单片机将CPU、存储器、I/O、定时器、中断等集成在一块硅片上。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":2,"q":"MCS-51是Atmel公司的51内核通用单片机系列的总称。（　）","a":"F","e":"MCS-51是美国Intel公司一系列单片机的总称；Atmel生产的是AT89C5x/AT89S5x等兼容增强型产品。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":3,"q":"51单片机是所有兼容MCS-51指令系统的单片机的统称。（　）","a":"T","e":"只要与MCS-51内核兼容（如AT89S5x、STC系列、C8051F）都称51单片机。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":4,"q":"AT89S5x系列具有ISP在线编程功能，STC系列具有串口编程功能。（　）","a":"T","e":"二者均为增强型51产品，分别以在线编程和串口下载为特色。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":5,"q":"单片机应用系统只包括硬件电路，程序可以临时编写。（　）","a":"F","e":"应用系统包括硬件系统（电路板）和控制程序两部分，二者相辅相成、缺一不可。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":6,"q":"用C语言或汇编语言书写的程序称为源程序，经汇编、编译连接后才能得到机器语言程序。（　）","a":"T","e":"单片机只能直接执行机器语言程序（二进制/十六进制代码）。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":7,"q":"硬软件联调是单片机应用系统开发过程中的重要阶段，用来排除硬件故障和程序错误。（　）","a":"T","e":"该阶段需配备仿真调试工具；无在线仿真工具时也可跳过。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":8,"q":"仿真器本身带有单片机，可模拟用户实际的单片机并观察程序运行中间过程。（　）","a":"T","e":"仿真器在不改变性能和结果的前提下模仿现场运行；STC15系列片内自带仿真功能，可不用专用仿真器。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":9,"q":"Keil μVision只提供C编译器，不能进行仿真调试。（　）","a":"F","e":"Keil μVision集成C编译器、宏汇编、连接器、库管理和功能强大的仿真调试器。"},{"ch":1,"chName":"单片机及其开发环境","type":"judge","no":10,"q":"要使Keil生成.hex文件，需在Options for Target的Output选项卡中勾选Create HEX File。（　）","a":"T","e":"设置工程属性时勾选该复选框，编译成功后才生成可下载的十六进制文件。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":1,"q":"单片机是＿＿＿＿的简称，英文缩写为SCM；因其按工业控制要求设计，又称为＿＿＿＿，英文缩写为MCU。","a":"单片微型计算机（单片微型计算机）；微控制器（Micro-Controller Unit）","e":"两者指同一类器件，名称侧重点不同。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":2,"q":"MCS-51系列中，片内无程序存储器的型号是＿＿＿＿，片内带有4KB掩膜ROM的型号是＿＿＿＿。","a":"8031；8051","e":"8751为4KB EPROM，89C51为4KB Flash ROM。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":3,"q":"单片机按用途分为通用型和＿＿＿＿；按处理的二进制位数主要分为4位、8位、＿＿＿＿位和32位。","a":"专用型；16","e":"位宽决定一次能处理的二进制数据位数。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":4,"q":"单片机的发展大致经历了初级阶段、＿＿＿＿阶段、成熟阶段和＿＿＿＿阶段。","a":"完善；性能提高","e":"从MCS-48等简单产品到高性能单片机的发展脉络。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":5,"q":"单片机具有可嵌入性、＿＿＿＿、灵活选型、容易实现等特点。","a":"实时控制","e":"单片机为满足工业控制设计，功能齐全、实时性强、可靠性高、抗干扰能力强。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":6,"q":"编译生成的十六进制文件必须下载到单片机的＿＿＿＿中，单片机才能运行。","a":"程序存储器","e":"程序存储器存放指令码；数据存储器存放运算数据。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":7,"q":"LED正向导通电压一般为＿＿＿＿V，工作电流一般为1～20mA。","a":"1.8～2.2","e":"超过20mA有烧坏危险，因此必须串限流电阻。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":8,"q":"单片机常用＿＿＿＿封装形式（英文缩写DIP），并采用插座焊接以方便芯片插拔。","a":"双列直插式","e":"Dual In-line Package，适合教学实验与手工制作。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":9,"q":"单片机应用系统开发流程一般包括明确任务、设计硬件系统、＿＿＿＿、硬软件联调、＿＿＿＿五个步骤。","a":"设计控制程序；下载运行","e":"各步骤常反复进行，直至达到设计要求。"},{"ch":1,"chName":"单片机及其开发环境","type":"blank","no":10,"q":"在Keil中编译工程可按快捷键＿＿＿＿；进入仿真调试界面应执行菜单命令Debug→＿＿＿＿。","a":"F7；Start/Stop Debug Session","e":"Build target即编译；调试可使用单步、跟踪、断点、全速、运行到光标处等方式。"},{"ch":1,"chName":"单片机及其开发环境","type":"short","no":1,"q":"什么是单片机？简述单片机的主要特点。","a":"单片机是单片微型计算机（SCM）的简称，是将CPU（运算器和控制器）、存储器、I/O口电路、定时器/计数器、中断系统等控制部件集成在一块半导体硅片上的微型计算机，因按工业控制要求设计，又称微控制器（MCU）。主要特点：①可嵌入性——体积小、性价比高、灵活性强；②实时控制——功能齐全、实时性强、可靠性高、抗干扰能力强；③灵活选型——技术发展迅速、品种齐全、形式多样；④容易实现——结构简单、技术成熟、易掌握、设计周期短。","e":"回答应从“是什么（定义+别名）”和“四个特点”两方面展开，特点宜适当解释。"},{"ch":1,"chName":"单片机及其开发环境","type":"short","no":2,"q":"什么是单片机应用系统？它由哪两部分组成？","a":"单片机应用系统是以单片机为控制核心、完成预定检测控制任务的完整系统，包括硬件系统（电路板）和控制程序两部分。硬件系统以单片机为核心，配以输入、输出、显示等外围接口电路，是应用系统的基础；控制程序负责合理调配资源，控制硬件按一定时序、运算或动作完成任务。二者相辅相成，缺一不可。","e":"关键点是“硬件+软件（控制程序）”及各自作用。"},{"ch":1,"chName":"单片机及其开发环境","type":"short","no":3,"q":"简述单片机应用系统的开发流程。","a":"①明确任务：分析需求，明确设计任务与要求，进行总体方案设计（单片机选型、元器配置、硬软件划分等）；②设计硬件系统：设计电路并制作电路板；③设计控制程序：按要求编写程序；④硬软件联调：排除硬件故障与程序错误，必要时需在线仿真工具；⑤下载运行：将程序编译为十六进制文件下载到单片机观察效果。上述步骤通常反复进行、不断修改，直至达到设计要求。","e":"按顺序答出五步并简述内容，注意强调“反复迭代”。"},{"ch":1,"chName":"单片机及其开发环境","type":"short","no":4,"q":"单片机开发系统由哪几部分组成？仿真器有什么作用？","a":"开发系统由计算机、通信电缆、仿真器、仿真电缆、硬件电路板、工具软件（含编译、调试、下载功能）等组成。仿真器本身带有单片机，可模拟用户实际的单片机，在不改变性能和结果的前提下模仿现场运行，随时观察程序运行的中间过程，便于查找硬件与程序错误。此外，具有ISP下载功能的实验板和Proteus软件仿真也可作为辅助手段。","e":"组成列全，仿真器作用答出“代替目标机运行、观察中间过程、仿真调试”。"},{"ch":1,"chName":"单片机及其开发环境","type":"short","no":5,"q":"简述使用Keil μVision4开发一个单片机工程的主要步骤。","a":"①启动μVision4，进入集成开发环境；②执行Project→New μVision Project，选择保存目录并输入工程名（不需扩展名），在Select Device for Target中选择目标器件（如Atmel的AT89C51），按提示选择是否复制标准8051启动代码；③执行File→New新建源文件，File→Save As保存为.c文件，并在Source Group1中执行Add Files to Group加入工程；④在Options for Target中设置工程属性，在Output选项卡勾选Create HEX File；⑤执行Project→Build target（F7）编译，直至生成.hex文件；⑥执行Debug→Start/Stop Debug Session进入仿真调试，可用单步、断点等观察变量和内部部件状态。","e":"记住“建工程—选器件—加源文件—设属性—编译—调试”这条主线。"},{"ch":2,"chName":"单片机硬件系统","type":"single","no":1,"q":"8051单片机内部各部件通过片内单一总线连接，CPU对各种外围部件采用（　）进行控制。","a":"A","e":"SFR共21个，映射在内部RAM高128字节（80H～FFH）中，用于CPU对片内外部件的管理与控制。","o":["特殊功能寄存器（SFR）","程序存储器","通用寄存器","数据存储器"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":2,"q":"8051单片机内部数据存储器（RAM）共有（　）","a":"C","e":"内部数据存储器128B（00H～7FH），掉电后数据丢失；片外最大可扩展64KB。","o":["64B","256B","128B","4KB"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":3,"q":"8051片内程序存储器为4KB掩膜ROM，其特点是（　）","a":"D","e":"ROM只读，用于存放程序及不改变的原始数据，掉电后数据不丢失。","o":["可读可写，掉电不丢失","只写不可读","可读可写，掉电丢失","只读不可写，掉电不丢失"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":4,"q":"8051单片机的中断系统有（　）","a":"A","e":"5个中断源分高级、低级2个优先级；中断入口为0003H、000BH、0013H、001BH、0023H。","o":["5个中断源、2个优先级","2个中断源、2个优先级","5个中断源、5个优先级","3个中断源、1个优先级"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":5,"q":"8051单片机内部定时器/计数器的数目和位数是（　）","a":"D","e":"片内集成T0、T1两个16位定时器/计数器，可实现定时或计数功能。","o":["1个8位","4个16位","2个8位","2个16位"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":6,"q":"关于8051的并行I/O口，下列说法正确的是（　）","a":"B","e":"P0、P1、P2、P3共4个8位并行I/O口，既可位操作也可字节操作。","o":["有8个4位并行口","有4个8位并行口P0～P3","有2个8位并行口","有4个16位并行口"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":7,"q":"8051片内串行口是一个（　）","a":"D","e":"可作全双工异步通信收发器，也可作同步移位器扩展外部I/O口。","o":["只收不发串行口","并行口","半双工同步串行口","全双工异步串行口"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":8,"q":"系统中使用串行口通信时，单片机晶振一般选用（　）","a":"B","e":"11.0592MHz便于计算产生无误差的标准波特率；一般晶振典型值为6MHz或12MHz。","o":["12MHz","11.0592MHz","6MHz","24MHz"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":9,"q":"单片机的机器周期包含（　）","a":"D","e":"1个机器周期=6个状态（S1～S6）=12个振荡周期（12个节拍），为基本操作时间单位。","o":["2个状态、4个节拍","12个状态、6个振荡脉冲周期","6个节拍、4个状态","6个状态、12个振荡脉冲周期"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":10,"q":"某单片机应用系统晶振频率为6MHz，其机器周期为（　）","a":"B","e":"机器周期=12/fosc=12/(6×10⁶)s=2μs；fosc=12MHz时为1μs。","o":["4μs","2μs","1μs","3μs"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":11,"q":"8051正常运行时，ALE引脚输出正脉冲的频率为晶振频率的（　）","a":"B","e":"ALE以1/6晶振频率固定输出正脉冲，可作外部时钟或定时脉冲；访问外部RAM或I/O时丢失一个脉冲。","o":["1/12","1/6","1/24","1/2"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":12,"q":"外部程序存储器的读选通信号是（　）","a":"C","e":"PSEN（Program Strobe Enable）低电平有效，用于选通外部程序存储器。","o":["EA","ALE","PSEN","RST"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":13,"q":"访问程序存储器的控制信号EA，当输入为低电平时（　）","a":"C","e":"EA=1时从片内0000H开始执行，超出4KB自动转到片外；EA=0时只用片外程序存储器。","o":["从片内ROM开始执行程序","进入待机","只寻址外部程序存储器0000H～FFFFH，不访问片内ROM","单片机复位"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":14,"q":"单片机复位信号RST有效的条件是（　）","a":"A","e":"RST为第9引脚，高电平持续2个机器周期以上即完成复位；正常工作时该引脚应为低电平。","o":["高电平持续2个机器周期以上","低电平持续1个机器周期","高电平持续1个振荡周期","下降沿触发"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":15,"q":"单片机复位后，下列状态正确的是（　）","a":"A","e":"复位后PC=0000H、SP=07H、P0～P3均为FFH、ACC=00H、PSW=00H、DPTR=0000H。","o":["PC=0000H，SP=07H，P0～P3=FFH","PC=0000H，SP=00H，P0～P3=00H","PC=0003H，SP=00H，P0～P3=00H","PC=FFFFH，SP=07H，P0～P3=FFH"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":16,"q":"P0口作为通用I/O口输出时，其电路特点及使用要求是（　）","a":"C","e":"作通用I/O时T1截止，输出为漏极开路；D=1需外接上拉电阻才输出高电平，故为准双向口。","o":["只能输入不能输出","内部有上拉电阻","漏极开路，必须外接上拉电阻才有高电平输出","推拉式输出，不需上拉电阻"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":17,"q":"下列P3口引脚与第二功能的对应关系错误的是（　）","a":"B","e":"P3.6为WR（外部RAM/IO写选通），P3.7为RD（读选通）。","o":["P3.4——T0","P3.6——RD","P3.2——INT0","P3.0——RXD"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":18,"q":"内部RAM中，位寻址区的地址范围和位数是（　）","a":"D","e":"20H～2FH共16个单元，既可字节操作也可位操作，位地址00H～7FH，构成布尔处理机存储空间。","o":["80H～FFH，共128位","30H～7FH，共128位","00H～1FH，共128位","20H～2FH，共128位"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":19,"q":"关于程序计数器PC，下列说法错误的是（　）","a":"C","e":"PC为16位，在物理上独立，不占RAM单元，没有地址，不可寻址，用户无法直接读写。","o":["可通过转移、调用、返回指令改变其内容","寻址范围64KB","占据内部RAM单元，是可寻址的","具有自动加1功能"]},{"ch":2,"chName":"单片机硬件系统","type":"single","no":20,"q":"在PSW中，用于选择工作寄存器组的位及复位后状态是（　）","a":"A","e":"RS1、RS0（PSW.4、PSW.3）组合00～11分别选第0～3组，上电或复位后为00。","o":["RS1、RS0；复位后为00，选第0组","CY、AC；复位后为00","OV、P；复位后为00","RS1、RS0；复位后为11，选第3组"]},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":1,"q":"内部数据存储器可读可写，掉电后数据会丢失，用于暂存中间数据。（　）","a":"T","e":"RAM即随机存取存储器，片内128B。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":2,"q":"21个特殊功能寄存器都可以进行位寻址。（　）","a":"F","e":"21个可寻址SFR中，有11个既可字节寻址又可位寻址，其余只能字节寻址。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":3,"q":"位寻址区既可进行字节操作，也可进行位操作。（　）","a":"T","e":"20H～2FH共16单元128位，位地址00H～7FH。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":4,"q":"程序计数器PC占有一个RAM单元，可用读写指令直接修改其内容。（　）","a":"F","e":"PC不占RAM单元，没有地址，不可寻址，只能通过转移、调用、返回等指令改变。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":5,"q":"单片机访问外部RAM或I/O时，ALE引脚要丢失一个脉冲。（　）","a":"T","e":"正常运行ALE以fosc/6输出正脉冲，访问外部存储器时丢失一个脉冲。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":6,"q":"使用外部时钟源时，XTAL1接外部时钟信号，XTAL2引脚悬空。（　）","a":"T","e":"使用片内振荡器时XTAL1、XTAL2跨接晶振和微调电容；用外部时钟时XTAL2悬空。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":7,"q":"P1、P2、P3口均有内部上拉电阻，作为通用I/O时无需外接上拉电阻，属于准双向口。（　）","a":"T","e":"P0口无内部上拉电阻；P1～P3内部有上拉，均无高阻输入状态，为准双向口。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":8,"q":"P0口分时复用为低8位地址线和数据线时，是具有高电平、低电平和高阻输入三种状态的真正双向口。（　）","a":"T","e":"此时输出驱动为T1、T2推拉式结构，带负载能力大大增强。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":9,"q":"单片机复位信号RST为低电平有效。（　）","a":"F","e":"RST高电平有效，需持续2个机器周期以上；正常工作时为低电平。"},{"ch":2,"chName":"单片机硬件系统","type":"judge","no":10,"q":"51单片机每个I/O引脚输出低电平时允许灌入的电流约十几毫安，输出高电平时拉出的电流不到1mA。（　）","a":"T","e":"所以LED常接成灌电流负载（低电平点亮），高电平时拉电流不足以点亮LED。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":1,"q":"8051单片机的CPU由＿＿＿＿和＿＿＿＿组成，运算器包括8位算术逻辑单元ALU、8位累加器ACC、8位暂存器、寄存器B及PSW等。","a":"运算器；控制器","e":"控制器含PC、指令寄存器IR、指令译码器ID和控制电路等。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":2,"q":"21个特殊功能寄存器不连续地分布在片内RAM的高128字节，地址范围为＿＿＿＿。","a":"80H～FFH","e":"SFR与内部RAM统一编址，其中空闲地址用户不能使用。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":3,"q":"8051单片机片内数据存储器为128B，地址＿＿＿＿；片外可扩展最大＿＿＿＿KB数据存储器。","a":"00H～7FH；64","e":"片内、片外使用不同指令访问，地址相同时也不冲突。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":4,"q":"内部RAM工作寄存器区地址为＿＿＿＿，位寻址区为20H～2FH，用户RAM区为＿＿＿＿。","a":"00H～1FH；30H～7FH","e":"工作寄存器分为4组R0～R7，由PSW的RS1、RS0选择。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":5,"q":"一个机器周期包含＿＿＿＿个状态、＿＿＿＿个振荡脉冲周期。","a":"6；12（12个节拍）","e":"1个状态=2个节拍，节拍即振荡脉冲周期。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":6,"q":"ALE引脚在系统扩展时用于锁存P0口输出的低8位地址；正常运行时以＿＿＿＿晶振频率的固定频率输出正脉冲。","a":"1/6","e":"也可作外部时钟或外部定时脉冲；访问外部RAM或I/O时丢失一个脉冲。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":7,"q":"复位后PC=＿＿＿＿，SP=＿＿＿＿，P0～P3=FFH，ACC=00H，PSW=00H。","a":"0000H；07H","e":"复位使CPU与各功能部件恢复确定初始状态，从0000H开始取指。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":8,"q":"程序存储器中0000H～0002H一般存放一条跳转指令，0003H～002AH共40个单元分为5段，作为＿＿＿＿的入口地址。","a":"5个中断源（中断程序）","e":"外部中断0为0003H、T0为000BH、外部中断1为0013H、T1为001BH、串口为0023H。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":9,"q":"PSW中CY为＿＿＿＿标志位，AC为＿＿＿＿标志位，P为奇偶标志位。","a":"进位；辅助进位","e":"P标志表明ACC中内容奇偶性，ACC中有奇数个“1”时P置1。"},{"ch":2,"chName":"单片机硬件系统","type":"blank","no":10,"q":"单片机最小系统一般由＿＿＿＿电路、＿＿＿＿电路和单片机本身构成。","a":"时钟；复位","e":"在最小系统基础上按需扩充，即可构成各种单片机应用系统。"},{"ch":2,"chName":"单片机硬件系统","type":"short","no":1,"q":"除了CPU之外，51单片机内部还集成了哪些外围功能部件？","a":"①内部数据存储器RAM 128B（00H～7FH），片外可扩展64KB；②特殊功能寄存器SFR 21个（80H～FFH）；③内部程序存储器ROM 4KB，片外可扩展至64KB；④4个8位并行I/O口P0～P3；⑤1个全双工异步串行口；⑥2个16位定时器/计数器；⑦中断系统，5个中断源、2个优先级；⑧时钟电路；⑨复位、地址锁存、外部程序存储器选通、外部数据存储器读写等控制信号电路。","e":"按教材“10个方面”列举，先答外围部件，再补充存储器容量与端口数量等要点。"},{"ch":2,"chName":"单片机硬件系统","type":"short","no":2,"q":"C51中关键字sfr和sbit有什么作用？举例说明。","a":"sfr用于定义特殊功能寄存器，把片内SFR的我地址与一个符号名对应，如“sfr P1=0x90;”，之后即可在程序中直接使用P1；sbit用于定义特殊功能寄存器中的可寻址位（位变量），如“sbitLED=P1^0;”把P1口第0位定义为LED。通常这些定义已包含在头文件REGX51.H中。注意：可寻址位可用sbit重新定义名称，特殊功能寄存器不可用sfr重新定义名称（可用#define另取别名）。","e":"关键区分“字节级寄存器”与“位级引脚/标志位”两个层次。"},{"ch":2,"chName":"单片机硬件系统","type":"short","no":3,"q":"P0～P3口作为通用I/O口时各有什么特点？","a":"P0口：作通用I/O时为漏极开路输出，须外接上拉电阻，为准双向口，可驱动8个LS型TTL负载；扩展时P0分时复用为低8位地址/数据总线，此时为真正的双向口。P1口：内部有上拉电阻，无需外接，可驱动4个LS型TTL负载，只作通用I/O口用。P2口：内部有上拉电阻，可驱动4个LS型TTL负载，扩展时作高8位地址总线。P3口：内部有上拉电阻，可驱动4个LS型TTL负载，各引脚有第二功能（RXD、TXD、INT0、INT1、T0、T1、WR、RD）。P1～P3均为准双向口，无高阻输入状态。","e":"从“有无内部上拉、驱动能力、扩展时功能、是否准双向”比较，P3要列全第二功能。"},{"ch":2,"chName":"单片机硬件系统","type":"short","no":4,"q":"单片机外扩存储器时，P0口和P2口各起什么作用？为什么最大可扩展64KB？","a":"P0口分时复用为低8位地址总线和8位数据总线，由ALE控制外部锁存器把低8位地址锁存，实现低位地址与数据隔离；P2口作为高8位地址总线。P0的低8位与P2的高8位共同组成16位地址总线，可寻址2¹⁶=64K个单元，所以最多可外扩64KB程序存储器或数据存储器。","e":"抓住“P0分时复用+ALE锁存、P2高8位、16位地址总线→64KB”。"},{"ch":2,"chName":"单片机硬件系统","type":"short","no":5,"q":"什么是节拍、状态、机器周期和指令周期？它们之间有什么关系？","a":"节拍（P）：振荡脉冲的周期，即晶振频率fosc的倒数；状态（S）：振荡脉冲二分频后得到，1个状态含2个节拍（P1、P2）；机器周期：完成一个基本操作所需时间，等于6个状态（S1～S6）、即12个振荡周期，如fosc=12MHz时机器周期为1μs；指令周期：执行一条指令所需时间，是最大的时序定时单位，一般由若干机器周期组成（单周期、双周期指令等）。","e":"关系为“节拍→状态（2节拍）→机器周期（6状态=12节拍）→指令周期（若干机器周期）”。"},{"ch":3,"chName":"C51程序设计基础","type":"single","no":1,"q":"关于C51程序，下列说法错误的是（　）","a":"A","e":"C51区分大小写，i与I是两个不同的变量；其余三项均为正确书写规则。","o":["不区分大小写，变量i和变量I是同一个变量","一行可以书写多条语句","使用“;”作为语句结束符","一条语句可以多行书写"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":2,"q":"一个C51程序必须有的函数是（　）","a":"C","e":"每个C51程序有且仅有一个main()，程序从main()开始执行，最终也在main()中结束。","o":["延时函数delay()","输出函数printf()","主函数main()","输入函数scanf()"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":3,"q":"unsigned char（无符号字符型）的取值范围是（　）","a":"A","e":"单字节无符号，0～255；unsigned char常用于处理ASCII字符及≤255的整型数据。","o":["0～255","0～65535","-128～+127","0～127"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":4,"q":"在Keil C51中，signed int（有符号整型）占用2字节，其值域为（　）","a":"C","e":"unsigned int为0～65535；有符号整型为-32768～+32767。","o":["-2147483648～+2147483647","0～65535","-32768～+32767","-128～+127"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":5,"q":"C51在ANSI C基础上扩展的4种数据类型不包括（　）","a":"B","e":"扩展的4种为bit、sbit、sfr、sfr16；float属基本数据类型。","o":["bit","float","sbit","sfr"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":6,"q":"定义8052的16位定时器2（低字节地址0xcc，高字节地址0xcd），正确的是（　）","a":"C","e":"sfr16定义时两字节地址必须连续且低字节在前，等号后写低字节地址0xcc。","o":["sfr T2=0xcc;","sbit T2=0xcc;","sfr16 T2=0xcc;","sfr16 T2=0xcd;"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":7,"q":"语句“sbit LED=P1^0;”的另一种正确写法是（　）","a":"D","e":"0x90是P1.0在SFR中的位地址；P1口字节地址为0x90，第0位对应位地址0x90。","o":["sfr LED=0x90;","sbit LED=0x80;","sbit LED=P1.0;","sbit LED=0x90;"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":8,"q":"下列关于位类型bit的说法错误的是（　）","a":"C","e":"bit类似boolean类型，可定义位变量，但不能定义位指针，也不能定义位数组。","o":["不能定义位指针","值只能是0或1","可定义位数组","可定义位变量"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":9,"q":"字符串常量\"A\"在存储时占用的字节数是（　）","a":"C","e":"系统自动在尾部加'\\0'作结束符，故\"A\"含字符'A'和'\\0'共2字节，与字符常量'A'不同。","o":["4","1","2","3"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":10,"q":"在C51中表示长整型常量，正确的写法是（　）","a":"A","e":"长整型在数字后加字母L，如104L、0xF340L。","o":["104L","0x104","104.0","L104"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":11,"q":"C51中若定义变量时未说明存储种类，则该变量是（　）","a":"B","e":"C51规定没有说明存储种类的变量都是自动变量，调用时分配单元，返回后释放、值不保留。","o":["外部变量extern","自动变量auto","寄存器变量register","静态变量static"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":12,"q":"关于静态局部变量，说法正确的是（　）","a":"A","e":"静态局部变量属于静态存储，函数退出后变量仍存在但不可使用；静态全局变量才被全部源文件公用。","o":["始终存在、值一直保留，但作用域仅限定义它的函数","退出函数后值不再保留","不能赋初值","作用域为整个源程序的所有文件"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":13,"q":"希望变量存放在外部RAM的64KB空间中、采用间接寻址访问，应使用的存储器类型是（　）","a":"D","e":"data为内部可直接寻址RAM，访问最快；xdata为外部RAM 64KB，访问最慢；bdata为可位寻址区（20H~2FH）；idata为内部间接寻址256B。","o":["bdata","data","idata","xdata"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":14,"q":"C51的存储模式中，默认存储器类型为pdata的是（　）","a":"B","e":"small默认data；compact默认pdata（外部第1页256B）；large默认xdata（外部RAM最大64KB）。","o":["medium","compact","small","large"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":15,"q":"若变量定义时用关键字code说明，则数据存放在（　）","a":"D","e":"code型数据固化在程序存储区，与程序代码一起存放，运行中数据不能改变。","o":["外部数据存储器","内部可位寻址RAM","内部间接寻址RAM","程序存储器"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":16,"q":"设整型变量a=8、b=5，则表达式a^b的值为（　）","a":"D","e":"按位异或相同为0、相异为1：1000B^0101B=1101B=13；a&b=0，~a=7，a|b=13。","o":["1","7","0","13"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":17,"q":"若a为无符号字符型变量且值为0x0F，执行“a=a&0x03;”后的结果是（　）","a":"A","e":"按位与可对某些位清0或保留某些位，与0x03相当于只保留最低2位，得0x03。","o":["0x03","0xF0","0xFC","0x0F"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":18,"q":"关于switch语句，下列说法错误的是（　）","a":"D","e":"case和default的先后顺序可以改变，不影响执行结果；其余说法均正确。","o":["每个case语句后应加break以跳出switch","case后各常量表达式的值不能相同","default后可跟空语句或省略","case与default的先后顺序改变会影响执行结果"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":19,"q":"下列关于循环语句的说法正确的是（　）","a":"B","e":"while先判断后执行，条件初值不满足时一次也不执行；do-while先执行后判断；for(;;)等价于while(1)，构成无限循环。","o":["do-while语句先判断后执行","do-while语句先执行后判断，循环体至少执行一次","while语句至少执行一次循环体","for(;;)是语法错误"]},{"ch":3,"chName":"C51程序设计基础","type":"single","no":20,"q":"关于break和continue语句，说法正确的是（　）","a":"B","e":"continue跳过循环体剩余语句、进行下一次循环；break立即终止整个循环（或跳出switch）。","o":["continue只能用于switch语句","break结束整个循环，continue只结束本次循环","break跳出本次循环后继续下一次循环","二者作用完全相同"]},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":1,"q":"C51语言区分大小写，变量i和变量I表示不同的变量。（　）","a":"T","e":"C51程序严格区分大小写，需注意变量命名。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":2,"q":"C51中编译系统默认将char、int、long处理为signed（有符号）类型。（　）","a":"T","e":"默认是signed；单片机应用中应尽可能使用unsigned以提高代码效率。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":3,"q":"C51中的位运算“~a”表示对a的所有二进制位按位取反。（　）","a":"T","e":"按位取反使每位0变1、1变0；按位与常用于清0或保留，按位或常用于置1。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":4,"q":"关系表达式的值只有0和1，条件满足为1、不满足为0。（　）","a":"T","e":"关系运算结果为逻辑“真”(1)或“假”(0)。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":5,"q":"使用关系运算符“=”可以判断两个数是否相等。（　）","a":"F","e":"判断相等要用“==”；“=”是赋值运算符。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":6,"q":"do-while语句若循环条件一开始就不成立，则循环体一次也不执行。（　）","a":"F","e":"do-while先执行一次循环体再判断条件，至少执行一次；while语句才可能一次都不执行。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":7,"q":"continue语句可以立即结束整个循环。（　）","a":"F","e":"continue只结束本次循环、跳过剩余语句，进入下一次循环判断；结束整个循环用break。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":8,"q":"按位异或运算可用于把指定位取反、其余位不变的操作。（　）","a":"T","e":"与1异或取反、与0异或不变；按位或用于置1，按位与用于清0。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":9,"q":"code型变量在程序运行过程中其值是可以改变的。（　）","a":"F","e":"code型数据存放在程序存储器中，与程序代码一起固化，运行时不可改变。"},{"ch":3,"chName":"C51程序设计基础","type":"judge","no":10,"q":"数组定义时若只给部分元素赋初值，其余元素的初值自动为0。（　）","a":"T","e":"如int a[5]={1,2};等价于{1,2,0,0,0}。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":1,"q":"一个C51程序包括三部分：＿＿＿＿命令、定义全局变量或常量、＿＿＿＿及函数定义。","a":"预处理；函数原型声明","e":"预处理命令如#include<REGX51.H>；语句“sbit LED=P1^0;”属于全局变量/常量定义。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":2,"q":"定义P1.0的位名称为LED，语句为“＿＿＿＿”；等价写法为sbit LED=＿＿＿＿。","a":"sbit LED=P1^0;；0x90","e":"sbit用于定义SFR的可寻址位，0x90为P1.0的位地址。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":3,"q":"unsigned char为单字节，值域为＿＿＿＿；unsigned int为双字节，值域为＿＿＿＿。","a":"0～255；0～65535","e":"有符号类型分别对应-128～+127和-32768～+32767。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":4,"q":"十六进制数前缀是0x，八进制数前缀是字母＿＿＿＿；长整型数要在数字后加字母＿＿＿＿。","a":"o；L","e":"如0x14为十六进制，o14为八进制，104L为长整型。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":5,"q":"字符型常量用单引号括起，字符串型常量用双引号括起；系统会自动在字符串尾部加上转义字符＿＿＿＿作为结束符。","a":"'\\0'","e":"因此字符串的实际存储长度比字符个数多1字节。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":6,"q":"C51编译器支持的存储模式有small、＿＿＿＿和large，默认存储模式为＿＿＿＿。","a":"compact；small","e":"small默认data，compact默认pdata，large默认xdata；可用#pragmacompact等预处理命令说明。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":7,"q":"若a为无符号字符型变量且值为0x0F，表达式a&0x03的结果为＿＿＿＿；表达式a|0x30的结果为＿＿＿＿。","a":"0x03；0x3F","e":"按位与保留低2位，按位或把高2位置1。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":8,"q":"在switch语句中，常常在case语句后使用＿＿＿＿语句跳出；在循环体中跳过剩余语句、进入下一次循环用＿＿＿＿语句。","a":"break；continue","e":"若无break，程序会继续执行后续case语句。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":9,"q":"函数无返回值时，函数名前的类型应写为＿＿＿＿；返回函数值用＿＿＿＿语句。","a":"void；return","e":"无返回值函数中return可省略；函数必须“先声明后调用”。"},{"ch":3,"chName":"C51程序设计基础","type":"blank","no":10,"q":"使用循环移位函数_crol_、_cror_时，需要包含头文件＿＿＿＿；使用atoi、rand等标准函数时，需要包含头文件＿＿＿＿。","a":"INTRINS.H；STDLIB.H","e":"内部函数库INTRINS.H提供循环移位和延时函数；标准函数库STDLIB.H提供类型转换、内存分配、随机数等函数。"},{"ch":3,"chName":"C51程序设计基础","type":"short","no":1,"q":"什么是ANSI C？什么是C51语言？C51语言主要有哪些优点？","a":"ANSI C是由美国国家标准协会（ANSI）制定的C语言完整、标准的语法，是C语言的国际标准。C51语言是根据51单片机硬件结构、在ANSI C基础上扩展而来的编程语言，既具有高级语言的优点，又能直接控制单片机硬件。主要优点：①提供结构化控制语句，程序结构清晰、可读性强；②在ANSI C数据类型基础上扩展了与51寄存器、存储器地址密切相关的数据类型及运算符，可直接访问内存地址并进行位操作，实现汇编语言的大部分功能，提高编程效率；③采用模块化程序设计方法，便于分工合作与灵活管理，保证系统的品质、可靠性及可升级性。","e":"答出ANSI C的定义、C51的派生关系及三条优点即可。"},{"ch":3,"chName":"C51程序设计基础","type":"short","no":2,"q":"C51扩展了哪些数据类型？bit与sbit有什么区别？","a":"C51扩展了bit（位类型）、sbit（可寻址位）、sfr（特殊功能寄存器）、sfr16（16位特殊功能寄存器）4种数据类型。bit用于定义位变量，值只有0或1，不能定义位指针和位数组；sbit用于定义特殊功能寄存器或内部RAM中的可寻址位的位名称，直接指向某个位地址，如sbit LED=P1^0;（或sbitLED=0x90;），可通过它操作具体引脚或标志位。可以理解为：bit是普通位变量，sbit是与硬件可寻址位绑定的位符号。","e":"先列4种扩展类型，再从“普通位变量”与“可寻址位符号”角度区分bit和sbit。"},{"ch":3,"chName":"C51程序设计基础","type":"short","no":3,"q":"在C51编程中为什么应尽可能使用无符号（unsigned）数据类型？","a":"①C51中char、int、long默认是有符号类型，有符号运算要处理符号位，编译器生成的代码更长、效率更低；使用unsigned可有效提高代码效率、减少程序空间和运算时间。②51单片机处理的多是状态、数据字节、计数值等非负数，用unsigned语义更直接。③必须注意变量值不能超过数据类型的值域，如将delay()形参由unsigned int改为unsigned char后传入20000，编译器不报错但实际值为32（20000-256×78），达不到预期延时效果。","e":"从“效率”和“实际应用”两方面答，并可举值域溢出例子说明需注意之处。"},{"ch":3,"chName":"C51程序设计基础","type":"short","no":4,"q":"C51有哪些变量存储器类型？存储模式有哪些？二者如何对应？","a":"存储器类型：data（内部可直接寻址RAM低128B，最快）、bdata（内部20H~2FH可位寻址区，位/字节混合访问）、idata（内部间接寻址256B）、pdata（外部第1页256B，间接寻址）、xdata（外部RAM64KB，最慢）、code（程序存储器64KB，数据不能改变）。存储模式：small默认data、compact默认pdata、large默认xdata。定义变量省略存储器类型时，编译器按存储模式决定默认类型；可在Keil中设置，也可用#pragma small/compact/large在源文件中说明；本书程序默认small模式。","e":"按“内部三类、外部两类、程序存储器一类”记忆，并把三种模式与默认类型一一对应。"},{"ch":3,"chName":"C51程序设计基础","type":"short","no":5,"q":"break与continue语句有何区别？while与do-while循环有何区别？","a":"（1）break可用于循环语句和switch语句：在switch中跳出switch，在while、do-while、for中立即终止整个循环，转去执行循环后面的一条语句。（2）continue只能用于for、while、do-while的循环体中：跳过循环体剩余的语句，结束本次循环，转去进行下一次循环条件判断。区别在于：break结束整个循环，continue只结束本次循环。（3）while为“当型”循环，先判断条件后执行循环体，条件一开始不满足时循环体一次也不执行；do-while为“直到型”循环，先执行一次循环体再判断条件，循环体至少执行一次。","e":"break/continue从“作用范围与执行结果”对比；while/do-while从“判断与执行的先后顺序”对比。"},{"ch":4,"chName":"定时器／计数器","type":"single","no":1,"q":"8051单片机内部有2个可编程定时器/计数器，它们是（　）","a":"C","e":"T0、T1都是独立的16位加法计数器，分别由TH0/TL0、TH1/TL1两个8位寄存器构成。","o":["16位减法计数器","8位加法计数器","16位加法计数器","8位减法计数器"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":2,"q":"n位计数器的最大计数个数M为（　）","a":"A","e":"n位计数器可计2ⁿ个数，16位时M=65536，13位时M=8192，8位时M=256。","o":["2ⁿ","2n","n²","2n-1"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":3,"q":"定时器/计数器T0是由（　）两个8位寄存器构成的。","a":"A","e":"T0由TH0（高8位）、TL0（低8位）组成；T1由TH1、TL1组成。","o":["TH0和TL0","TH1和TL1","TH0和TL1","TH1和TL0"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":4,"q":"下列特殊功能寄存器中，可以位寻址的是（　）","a":"D","e":"TCON字节地址88H，可位寻址；TMOD（89H）及TH0、TL0、TH1、TL1均不能位寻址。","o":["TH0","TL0","TMOD","TCON"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":5,"q":"工作方式寄存器TMOD中，用于控制T1工作的一组位是（　）","a":"B","e":"TMOD高4位控制T1，低4位控制T0；复位时TMOD所有位清0。","o":["低4位","高4位","高8位","中间4位"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":6,"q":"当TMOD中的门控位GATE=1时，定时器/计数器的启动与停止由（　）共同控制。","a":"A","e":"GATE=0时仅由TRx启动停止；GATE=1时须TRx=1且INTx为高电平才计数，可用于测量脉冲宽度。","o":["外部引脚INTx上的高电平与运行控制位TRx","仅由TRx控制","由C/T位控制","仅由外部引脚INTx控制"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":7,"q":"TMOD中的C/T位用于（　）","a":"A","e":"C/T=0为定时功能（对内部机器周期脉冲计数）；C/T=1为计数功能（对T0/T1引脚输入脉冲计数）。","o":["选择定时或计数功能","控制门控","控制中断","选择工作方式"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":8,"q":"定时器/计数器用作定时功能时，其计数脉冲来自（　）","a":"B","e":"机器周期为固定值，所以计数值确定后定时时间也就确定。","o":["串行口","内部机器周期脉冲","外部中断引脚","外部引脚T0或T1"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":9,"q":"当M1M0为01时，定时器/计数器的工作方式是（　）","a":"B","e":"00为方式0（13位），01为方式1（16位），10为方式2（8位自动重载），11为方式3。","o":["方式2，8位自动重载","方式1，16位","方式3，双8位","方式0，13位"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":10,"q":"晶振频率为12MHz时，T0工作在方式2的最大定时时间是（　）","a":"D","e":"机器周期1μs，方式2为8位计数，最大计256个脉冲，即256μs=0.256ms。","o":["65.536ms","1ms","8.192ms","0.256ms"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":11,"q":"用计数功能对外部脉冲计数时，若晶振频率为12MHz，允许输入的最高计数脉冲频率是（　）","a":"C","e":"检测一次1→0负跳变需2个机器周期（24个振荡周期），最高频率为fosc/24=12MHz/24=500kHz。","o":["1MHz","12MHz","500kHz","6MHz"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":12,"q":"用计数功能对外部脉冲计数时，计数触发方式是（　）","a":"D","e":"每个机器周期S5P2采样引脚，前一周期采样为1、后一周期为0时计数器加1，即负跳变触发。","o":["高电平","低电平","上升沿","下降沿（负跳变）"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":13,"q":"定时器/计数器T0的计数溢出标志位是（　）","a":"B","e":"TF0、TF1为溢出标志，溢出时由硬件自动置1；TR0、TR1为运行控制位。","o":["TCON中的TR0","TCON中的TF0","TCON中的TR1","TMOD中的M0"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":14,"q":"采用中断方式处理计数溢出时，进入中断服务程序后溢出标志位TFx（　）","a":"D","e":"中断方式下进入中断服务程序后硬件自动清0；中断屏蔽用查询方式时只能由软件清0。","o":["由软件清0","由查询清0","保持为1","由硬件自动清0"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":15,"q":"语句“TR1=1;”的作用是（　）","a":"D","e":"TR1为T1的运行控制位，置1启动T1，清0停止T1；GATE=1时还要求INT1为高电平。","o":["停止T1计数","启动T0计数","停止T0计数","启动T1计数"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":16,"q":"若要求T0为工作方式1定时、GATE=0，T1为工作方式2计数、GATE=0，则TMOD应赋值为（　）","a":"B","e":"T0低4位：GATE=0、C/T=0、M1M0=01→0001；T1高4位：GATE=0、C/T=1、M1M0=10→0110；合得0x61。","o":["0x60","0x61","0x21","0x20"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":17,"q":"工作方式2与前两种方式相比，最大的不同在于（　）","a":"C","e":"方式2由TLx计数、THx保存初值，溢出时自动把THx的初值送到TLx重新计数，定时更精确。","o":["只能用于计数","计数位数变为13位","具有初值自动重载功能","需要外部引脚控制"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":18,"q":"关于工作方式3，下列说法正确的是（　）","a":"C","e":"方式3只适用于T0，T0被分为TL0、TH0两个8位计数器；TH0只作简单定时，占用TR1、TF1及T1中断源；T1仍可设其他方式，常作波特率发生器。","o":["T0、T1均可分为两个8位计数器","TH0既可定时也可计数","只适用于T0，TH0占用TR1和TF1","方式3下T1停止工作，不能作波特率发生器"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":19,"q":"晶振频率12MHz，用T0方式1实现1ms定时，计数初值应为（　）","a":"A","e":"机器周期1μs，定时1ms需计1000个脉冲，初值=65536-1000=64536，即0xFC18。","o":["64536（0xFC18）","1000","8192","65536"]},{"ch":4,"chName":"定时器／计数器","type":"single","no":20,"q":"关于定时器/计数器编程步骤，顺序正确的是（　）","a":"C","e":"先由TMOD确定功能和工作方式，再计算初值写入THx/TLx，然后TRx置1启动，最后查询或中断处理溢出。","o":["设TMOD→启动TR→送初值→溢出处理","送初值→设TMOD→启动TR→溢出处理","设TMOD→计算并送初值→启动TR→溢出处理（查询或中断）","启动TR→设TMOD→送初值→溢出处理"]},{"ch":4,"chName":"定时器／计数器","type":"judge","no":1,"q":"定时器/计数器T0和T1都是16位加法计数器，单片机复位时计数初值为0。（　）","a":"T","e":"由TH0/TL0或TH1/TL1组成，初值寄存器复位为0。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":2,"q":"TMOD不能位寻址，TCON可以位寻址。（　）","a":"T","e":"TMOD地址89H，TCON地址88H，TCON可对TF1、TR1、TF0、TR0等位直接操作。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":3,"q":"工作方式0的定时器/计数器由TLx的低5位和THx构成，是13位计数器。（　）","a":"T","e":"最大计数个数M=8192。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":4,"q":"工作方式1在计数溢出后，硬件会自动把初值重新装入计数器。（　）","a":"F","e":"方式0、方式1溢出后计数器翻转成全0，必须再次赋初值；方式2才具有初值自动重载功能。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":5,"q":"工作方式2中，TLx用于计数，THx作为初值缓冲器。（　）","a":"T","e":"溢出时自动将THx中保存的初值送TLx重新开始计数，节省装入初值的时间。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":6,"q":"工作方式3只适用于T0，T0被分解为TL0和TH0两个独立的8位计数器。（　）","a":"T","e":"TL0占用T0控制位和引脚，可定时可计数；TH0只作8位定时器，占用TR1、TF1。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":7,"q":"计数功能对内部机器周期计数，定时功能对外部引脚输入脉冲计数。（　）","a":"F","e":"恰好相反：定时功能对内部机器周期脉冲计数，计数功能对T0（P3.4）或T1（P3.5）引脚输入脉冲计数。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":8,"q":"用计数功能时，外部输入脉冲的高、低电平持续时间都应在1个机器周期以上。（　）","a":"T","e":"检测一次负跳变需2个机器周期，故高低电平至少各保持1个机器周期。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":9,"q":"中断屏蔽时用查询方式处理计数溢出，TFx只能由软件清0。（　）","a":"T","e":"中断允许时进入中断服务程序由硬件自动清0；查询方式下需软件清零并重新赋初值。"},{"ch":4,"chName":"定时器／计数器","type":"judge","no":10,"q":"利用GATE门控位，可以测量INT0或INT1引脚上正脉冲的宽度（机器周期数）。（　）","a":"T","e":"方式2下GATE=1、TR0=1，INT0为高电平期间TL0计数，脉冲宽度即计数值；12MHz时计数值即为微秒数。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":1,"q":"8051单片机定时器/计数器由＿＿＿＿、＿＿＿＿、工作方式寄存器TMOD和控制寄存器TCON四部分组成。","a":"定时器/计数器T0；定时器/计数器T1","e":"T0、T1均为16位加法计数器，由两个8位寄存器组成。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":2,"q":"TMOD用于＿＿＿＿，不能位寻址；TCON用于＿＿＿＿，可以位寻址，复位时所有位清0。","a":"设置工作方式（功能选择）；控制定时器的启动与停止（溢出标志）","e":"TMOD高4位控制T1、低4位控制T0；TCON含TF1、TR1、TF0、TR0等位。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":3,"q":"当C/T=＿时设置为定时功能，对＿＿＿＿脉冲计数；C/T=1时设置为计数功能，对T0或T1引脚输入脉冲的＿＿＿＿触发计数。","a":"0；内部机器周期；下降沿（负跳变）","e":"外部脉冲最高频率为fosc/24，且高低电平各保持1个机器周期以上。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":4,"q":"若要求计数COUNT个脉冲，则初值T初值=＿＿＿＿；若要求定时t，则初值=＿＿＿＿（M为最大计数个数）。","a":"M-COUNT；M-t/T机器周期","e":"16位M=65536，13位M=8192，8位M=256；初值写入THx、TLx。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":5,"q":"当M1M0=00时为方式＿，由TLx低5位与THx构成＿＿＿＿位计数器，最大计数个数为＿＿＿＿。","a":"0；13；8192","e":"方式0的THx为高8位、TLx只用低5位。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":6,"q":"当M1M0=10时为方式2，计数器为＿＿＿＿位，由＿＿＿＿计数，＿＿＿＿为初值缓冲器。","a":"8；TLx；THx","e":"溢出时自动重载初值，适用于周期性定时和波特率发生器。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":7,"q":"工作方式3只适用于＿＿＿＿，此时它被分解为＿＿＿＿和＿＿＿＿两个独立的8位计数器。","a":"T0；TL0；TH0","e":"TH0只作定时器，占用T1的控制位TR1、TF1及T1中断源。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":8,"q":"晶振频率为12MHz时，机器周期为＿＿＿＿μs；T0在方式0、方式1、方式2下的最长定时时间分别为8.192ms、＿＿＿＿ms、＿＿＿＿ms。","a":"1；65.536；0.256","e":"最长定时=最大计数个数×机器周期，即8192μs、65536μs、256μs。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":9,"q":"当计数器溢出时，溢出标志位TFx由硬件自动置＿＿＿＿；中断方式下进入中断服务程序后由＿＿＿＿自动清0；查询方式下由＿＿＿＿清0。","a":"1；硬件；软件","e":"溢出标志也可向CPU申请中断。"},{"ch":4,"chName":"定时器／计数器","type":"blank","no":10,"q":"PWM技术通过改变方波的＿＿＿＿来调节输出；占空比等于高电平持续时间与＿＿＿＿的比值。","a":"占空比；信号周期T","e":"如T=20ms、高电平10ms，占空比为50%；占空比越大，灯泡越亮。"},{"ch":4,"chName":"定时器／计数器","type":"short","no":1,"q":"简述8051单片机定时器/计数器的结构及各部分的功能。","a":"由T0、T1、工作方式寄存器TMOD、控制寄存器TCON四部分组成。T0、T1都是独立的16位加法计数器，分别由TH0/TL0、TH1/TL1两个8位寄存器构成，便于设置不同计数位数；TMOD用于功能选择（C/T位选择定时或计数）、工作方式选择（M1M0四种方式）和门控选择（GATE位，决定是否使用外部INTx一起控制启停），不能位寻址；TCON用于控制定时器的启动与停止（TR0、TR1）并存放溢出标志（TF0、TF1），可位寻址。","e":"抓住“两计数器、两寄存器”，分别说明TMOD与TCON的作用及寻址特性。"},{"ch":4,"chName":"定时器／计数器","type":"short","no":2,"q":"简述定时器/计数器的编程步骤。","a":"①确定定时/计数功能、工作方式及门控方式，对TMOD赋值；②计算并设置计数初值：计数功能已知计数个数COUNT，T初值=M-COUNT；定时功能已知定时时间t，T初值=M-t/T机器周期（M为最大计数个数），初值写入TH0、TL0或TH1、TL1；③启动定时器/计数器：将TR0或TR1置1；④计数溢出处理：可采用查询方式（如while(!TF1);，软件清TFx并重赋初值）或中断方式（硬件自动清TFx）。","e":"对应教材四步：“设方式—送初值—启动—溢出处理”，并写明初值计算公式。"},{"ch":4,"chName":"定时器／计数器","type":"short","no":3,"q":"假定晶振频率为12MHz、机器周期为1μs，用T0定时2ms，请分别说明方式0、方式1、方式2下计数初值如何计算和装入（可借助软件延时补足）。","a":"定时2ms需计数2000个机器周期。方式0（13位，M=8192）最多8192μs可一次实现，初值=8192-2000=6192=0x1830；装入时TH0=6192/32=193=0xC1（高8位），TL0=6192%32=16=0x10（低5位）。方式1（16位，M=65536），初值=65536-2000=63536=0xF830，TH0=0xF8，TL0=0x30。方式2（8位，M=256）最大定时仅256μs，不能一次定时2ms，需定时250μs×8次：每次初值=256-250=6，TH0=TL0=0x06，重复8次计满2000μs。","e":"先求计数个数，再按各方式位数取M并装入THx/TLx；方式0注意THx装高8位、TLx只用低5位，方式2需把总定时时间分段。"},{"ch":4,"chName":"定时器／计数器","type":"short","no":4,"q":"定时器/计数器的4种工作方式各有什么特点？","a":"方式0：由THx与TLx低5位构成13位计数器，M=8192，可定时或计数；方式1：16位计数器，M=65536，定时范围最大，方式0和1均无自动重载，溢出后须重赋初值；方式2：8位计数器，TLx计数、THx作初值缓冲器，溢出自动重载，定时精确，常用于周期性定时和串口波特率；方式3：只适用于T0，T0分为TL0和TH0两个8位计数器，TL0占用T0的全部资源可定时可计数，TH0只作简单定时并占用TR1、TF1和T1中断源，此时T1仍可工作于方式0/1/2，常作波特率发生器。","e":"按“位数、M值、是否自动重载、适用场合（方式3特殊性）”逐一比较。"},{"ch":4,"chName":"定时器／计数器","type":"short","no":5,"q":"什么是PWM？如何用定时器实现PWM调光？","a":"脉冲宽度调制（PWM）是一种改变方波占空比以输出不同波形的方法；占空比是信号周期内高电平持续时间与信号周期的比值，如T=20ms、高电平10ms时占空比为50%。用定时器的定时功能控制定时间隔，使I/O口输出高、低电平时间按比例变化：开关断开时让低电平时间长（如占空比3/4，较暗），开关闭合时让高电平时间长（较亮），即可用两个不同占空比的波形控制灯泡亮度。每个定时周期调用定时函数（如5ms），并用计数变量统计周期数决定电平翻转时刻。","e":"先答PWM与占空比定义，再说明“用定时器控制高/低电平持续时间→改变占空比→调光”的思路。"},{"ch":5,"chName":"中断系统","type":"single","no":1,"q":"中断是指CPU正在执行主程序时，因特定事件请求而暂停当前程序，转去执行相应的处理程序，处理完成后再返回（　）继续执行。","a":"B","e":"CPU转去执行中断服务程序前要保护断点，处理完后回到断点继续运行主程序。","o":["复位地址","主程序被打断的地方（断点）","中断服务程序入口","主程序开头"]},{"ch":5,"chName":"中断系统","type":"single","no":2,"q":"8051单片机的中断系统有（　）个中断源、2个中断优先级。","a":"C","e":"5个中断源为INT0、TF0、INT1、TF1、RI/TI；2个优先级可实现两级中断嵌套。","o":["6","8","5","4"]},{"ch":5,"chName":"中断系统","type":"single","no":3,"q":"8051的外部中断0（INT0）和外部中断1（INT1）请求信号分别由（　）引脚输入。","a":"A","e":"T0、T1引脚为P3.4、P3.5；RXD、TXD为P3.0、P3.1；WR、RD为P3.6、P3.7。","o":["P3.2、P3.3","P3.6、P3.7","P3.4、P3.5","P3.0、P3.1"]},{"ch":5,"chName":"中断系统","type":"single","no":4,"q":"TCON中ITO位用于选择外部中断0的触发方式，ITO=1时表示（　）","a":"A","e":"IT0=0为低电平触发（低电平有效），IT0=1为边沿触发（下降沿有效）；IT1作用相同。","o":["下降沿触发","上升沿触发","高电平触发","低电平触发"]},{"ch":5,"chName":"中断系统","type":"single","no":5,"q":"中断允许控制寄存器IE中，中断允许总控制位是（　）","a":"B","e":"EA=1允许所有中断，EA=0屏蔽所有中断；IE复位后各允许位均清0。","o":["ET1","EA","EX1","ES"]},{"ch":5,"chName":"中断系统","type":"single","no":6,"q":"要使外部中断0（INT0）允许中断，应满足（　）","a":"C","e":"CPU响应中断的条件之一是EA=1，同时该中断源允许位EX0=1。","o":["只置EX0=1即可","EA=1、ET0=1","EA=1、EX0=1","EA=0、EX0=1"]},{"ch":5,"chName":"中断系统","type":"single","no":7,"q":"中断优先级控制寄存器IP中，某位为1时表示对应中断源为（　）","a":"C","e":"IP各位软件置1为高优先级、清0为低优先级；复位后低5位全清0，所有中断均为低优先级。","o":["低优先级","允许中断","高优先级","禁止中断"]},{"ch":5,"chName":"中断系统","type":"single","no":8,"q":"当多个同优先级中断源同时向CPU申请中断时，自然优先级最高的是（　）","a":"A","e":"自然优先级由硬件形成，顺序为INT0＞T0＞INT1＞T1＞串行口，外部中断0最高、串行口最低。","o":["外部中断0","定时器T1","串行口","定时器T0"]},{"ch":5,"chName":"中断系统","type":"single","no":9,"q":"关于中断优先级与嵌套，下列说法正确的是（　）","a":"D","e":"低优先级可被高优先级中断，高优先级不能被低优先级中断；一旦响应，不会再被同级中断源中断。","o":["任何中断都可以相互打断","高优先级可被低优先级中断","同级中断可以相互中断","低优先级可被高优先级中断"]},{"ch":5,"chName":"中断系统","type":"single","no":10,"q":"8051单片机复位后，IE和IP的状态是（　）","a":"B","e":"复位后IE各位清0，即屏蔽所有中断；IP低5位清0，所有中断源为低优先级。","o":["IE、IP均为FFH","IE各位清0屏蔽所有中断，IP低5位清0设所有中断为低优先级","IP全为1设高优先级","IE各位为1允许所有中断"]},{"ch":5,"chName":"中断系统","type":"single","no":11,"q":"下列中断请求标志中，CPU响应中断后必须由软件清0的是（　）","a":"D","e":"串行口中断标志TI、RI在响应中断时硬件不清除，必须在中断服务程序中由软件清除。","o":["TF0","IE0","TF1","TI、RI"]},{"ch":5,"chName":"中断系统","type":"single","no":12,"q":"定时器T0计数溢出时的中断请求标志位是（　）","a":"D","e":"TF0位于TCON.5，溢出时硬件自动置1；TF1位于TCON.7。","o":["TCON.7（TF1）","TCON.0（IT0）","SCON.0（RI）","TCON.5（TF0）"]},{"ch":5,"chName":"中断系统","type":"single","no":13,"q":"C51中断函数定义“void 函数名() interrupt n using m”中，n和m的取值范围分别是（　）","a":"C","e":"n为中断类型号（C51允许0～31），m为寄存器组号（0～3对应4组工作寄存器）。","o":["n为0～31，m为1～4","n为0～8，m为0～3","n为0～31，m为0～3","n为0～4，m为0～1"]},{"ch":5,"chName":"中断系统","type":"single","no":14,"q":"外部中断1（INT1）对应的中断类型号是（　）","a":"D","e":"中断类型号：INT0为0、T0为1、INT1为2、T1为3、串行口为4。","o":["3","0","1","2"]},{"ch":5,"chName":"中断系统","type":"single","no":15,"q":"下列中断源的入口地址对应错误的是（　）","a":"A","e":"串行口入口地址为0023H，0013H为外部中断1的入口地址。","o":["串行口——0013H","定时器T0——000BH","定时器T1——001BH","外部中断0——0003H"]},{"ch":5,"chName":"中断系统","type":"single","no":16,"q":"关于中断服务函数，下列说法错误的是（　）","a":"B","e":"中断函数在任何情况下都不能直接调用，否则编译器报错；其返回由RETI指令完成。","o":["不能进行参数传递","可以由主程序直接调用","无返回值","不同中断函数可使用不同寄存器组"]},{"ch":5,"chName":"中断系统","type":"single","no":17,"q":"CPU响应中断的条件不包括（　）","a":"A","e":"正在执行同级或更高级中断属于阻断情况；响应条件为有请求、EA=1、该中断源允许位为1。","o":["CPU正在执行同级或更高级中断","总中断允许位EA=1","有中断源发出中断请求","申请中断的中断源允许位为1"]},{"ch":5,"chName":"中断系统","type":"single","no":18,"q":"下列不属于中断响应阻断情况的是（　）","a":"D","e":"低优先级本身不阻断响应；阻断情况为正在响应同级/更高级中断、指令未执行完、正在执行RETI或访问IE/IP。","o":["正在执行中断返回或访问IE、IP","CPU正在响应同级或更高优先级中断","当前指令未执行完","中断源为低优先级且IP中对应位为0"]},{"ch":5,"chName":"中断系统","type":"single","no":19,"q":"8051单片机外部中断的最短响应时间为（　）","a":"B","e":"采样查询后执行一条2机器周期的硬件长调用指令，故至少3个机器周期；一般响应时间为3～8个机器周期。","o":["2个机器周期","3个机器周期","8个机器周期","1个机器周期"]},{"ch":5,"chName":"中断系统","type":"single","no":20,"q":"对于低电平触发的外部中断，若引脚上的低电平不及时撤除，会（　）","a":"C","e":"低电平持续存在时IE0/IE1会再次被置1，应设法及时撤除低电平（或改用下降沿触发）。","o":["自动屏蔽该中断","使中断标志永远为0","重复引起中断而导致错误","转为下降沿触发"]},{"ch":5,"chName":"中断系统","type":"judge","no":1,"q":"中断可以解决快速CPU与慢速外设之间的矛盾，提高CPU效率。（　）","a":"T","e":"中断使CPU与外设同时工作，还具有实时处理、故障处理等作用。"},{"ch":5,"chName":"中断系统","type":"judge","no":2,"q":"8051单片机有5个中断源、2个中断优先级，可实现两级中断服务程序嵌套。（　）","a":"T","e":"每个中断源可独立编程设置允许/屏蔽和优先级。"},{"ch":5,"chName":"中断系统","type":"judge","no":3,"q":"定时器T0、T1和外部中断0、1的中断请求标志在进入中断服务程序后由硬件自动清0。（　）","a":"T","e":"串行口的TI、RI必须由软件清0。"},{"ch":5,"chName":"中断系统","type":"judge","no":4,"q":"串行口中断请求标志TI、RI在CPU响应中断后由硬件自动清除。（　）","a":"F","e":"必须在中断服务程序中用软件清除，否则会重复中断。"},{"ch":5,"chName":"中断系统","type":"judge","no":5,"q":"IT0=1时外部中断0为低电平触发方式。（　）","a":"F","e":"IT0=0为低电平触发，IT0=1为下降沿触发。"},{"ch":5,"chName":"中断系统","type":"judge","no":6,"q":"8051复位后IE各位均为1，即允许所有中断。（　）","a":"F","e":"复位后IE各位清0，屏蔽所有中断，使用时必须由软件置位。"},{"ch":5,"chName":"中断系统","type":"judge","no":7,"q":"IP中各位为1表示高优先级，复位后所有中断源均为低优先级。（　）","a":"T","e":"复位后IP低5位全清0，即全部设定为低优先级中断。"},{"ch":5,"chName":"中断系统","type":"judge","no":8,"q":"自然优先级由硬件形成，同一优先级的多个中断源同时申请时按自然优先级顺序响应。（　）","a":"T","e":"顺序为INT0、T0、INT1、T1、串行口。"},{"ch":5,"chName":"中断系统","type":"judge","no":9,"q":"中断服务函数可以带有形式参数并返回一个整型值，也可以像普通函数一样被直接调用。（　）","a":"F","e":"中断函数不能进行参数传递、无返回值，且任何时候都不能直接调用。"},{"ch":5,"chName":"中断系统","type":"judge","no":10,"q":"中断请求标志位置1到CPU开始执行中断服务程序第一条语句所需的时间称为中断响应时间。（　）","a":"T","e":"最短3个机器周期，若存在阻断情况响应时间延长，一般为3～8个机器周期。"},{"ch":5,"chName":"中断系统","type":"blank","no":1,"q":"8051单片机中断系统有＿＿＿＿个中断源，分别是外部中断0、＿＿＿＿、外部中断1、＿＿＿＿、串行口中断。","a":"5；定时器T0；定时器T1","e":"串行口中断的标志为RI或TI。"},{"ch":5,"chName":"中断系统","type":"blank","no":2,"q":"与中断有关的4个寄存器是中断标志寄存器TCON、＿＿＿＿、中断允许控制寄存器＿＿＿＿和中断优先级控制寄存器＿＿＿＿，它们都可以位操作。","a":"SCON；IE；IP","e":"中断请求标志由TCON和SCON中的若干位构成。"},{"ch":5,"chName":"中断系统","type":"blank","no":3,"q":"8051单片机有＿＿＿＿个中断优先级，可实现＿＿＿＿级中断服务程序嵌套。","a":"2；2","e":"每个中断源可编程设为高优先级或低优先级。"},{"ch":5,"chName":"中断系统","type":"blank","no":4,"q":"中断请求标志中，TF0、TF1、IE0、IE1在CPU响应中断后由＿＿＿＿自动清0；TI、RI必须由＿＿＿＿清0。","a":"硬件；软件","e":"串行口发送完一帧置TI，接收完一帧置RI，CPU响应时不清除。"},{"ch":5,"chName":"中断系统","type":"blank","no":5,"q":"CPU响应中断的条件：有中断源发出请求、＿＿＿＿置1、申请中断的＿＿＿＿置1。","a":"EA（总中断允许位）；中断源允许位","e":"如INT0需EA=1且EX0=1。"},{"ch":5,"chName":"中断系统","type":"blank","no":6,"q":"中断阻断情况包括：CPU正在响应＿＿＿＿的中断、当前指令未执行完、正在执行＿＿＿＿或访问IE和IP。","a":"同级或更高优先级；中断返回（RETI）","e":"存在阻断情况时中断查询结果取消，下一机器周期继续查询。"},{"ch":5,"chName":"中断系统","type":"blank","no":7,"q":"中断服务程序入口地址：外部中断0为0003H，定时器T0为＿＿＿＿，外部中断1为0013H，定时器T1为＿＿＿＿，串行口为0023H。","a":"000BH；001BH","e":"程序存储器0003H～002AH共40个单元分为5段作为中断入口。"},{"ch":5,"chName":"中断系统","type":"blank","no":8,"q":"C51中断函数定义格式为：void 函数名() interrupt n using m，其中n是＿＿＿＿，m是＿＿＿＿。","a":"中断类型号；寄存器组号（0～3）","e":"n取值0～31，m取值0～3对应4组工作寄存器。"},{"ch":5,"chName":"中断系统","type":"blank","no":9,"q":"自然优先级由硬件形成，从高到低的顺序为：外部中断0、＿＿＿＿、外部中断1、＿＿＿＿、串行口。","a":"定时器T0；定时器T1","e":"当同优先级多个中断源同时申请时按此顺序响应。"},{"ch":5,"chName":"中断系统","type":"blank","no":10,"q":"外部中断响应时间至少需要＿＿＿＿个机器周期；若存在阻断情况，一般在＿＿＿＿个机器周期之间。","a":"3；3～8","e":"硬件长调用指令执行需2个机器周期，加上查询采样环节。"},{"ch":5,"chName":"中断系统","type":"short","no":1,"q":"什么是中断？中断有哪些特点和作用？","a":"中断是指在特定事件（中断源）触发下，CPU暂停正在运行的主程序，转去执行一段为特定事件编写的中断服务程序，处理完成后再回到主程序被打断的断点处继续运行。作用：①提高CPU效率，解决快速CPU与慢速外设的矛盾，使CPU与外设同时工作；②实时处理，CPU能及时处理运行中发生的随机事件，增强实时控制性；③故障处理，对难以预料的情况或故障及时处理，保证系统可靠性。","e":"先按“暂停主程序—执行中断服务程序—返回断点”描述过程，再答三点特点。"},{"ch":5,"chName":"中断系统","type":"short","no":2,"q":"8051单片机的5个中断源分别是什么？其中断请求标志如何置位与清除？","a":"5个中断源：①外部中断0（INT0，P3.2），由IT0选择触发方式，标志IE0；②定时器T0溢出中断，标志TF0；③外部中断1（INT1，P3.3），由IT1选择触发方式，标志IE1；④定时器T1溢出中断，标志TF1；⑤串行口中断，标志RI或TI。置位：中断请求信号有效（低电平或下降沿）时IE0/IE1自动置1；T0、T1计数溢出时TF0、TF1硬件自动置1；发送/接收完一帧数据时TI/RI硬件自动置1。清除：TF0、TF1、IE0、IE1在CPU响应中断进入中断服务程序后由硬件自动清0（查询方式下软件清0）；TI、RI响应中断时不清除，必须由软件清0；复位后TCON、SCON均清0。","e":"五个源按“INT0、T0、INT1、T1、串行口”列出，重点区分硬件自清与软件清除。"},{"ch":5,"chName":"中断系统","type":"short","no":3,"q":"CPU响应中断的条件是什么？哪些情况会阻断中断响应？","a":"响应条件：①有中断源发出中断请求；②总中断允许位EA置1；③申请中断的中断源允许位置1。阻断情况：①CPU正在响应同级或更高优先级的中断；②当前指令未执行完；③正在执行中断返回（RETI）或访问寄存器IE和IP。存在任一阻断情况时中断查询结果被取消，CPU在下一机器周期继续查询，否则在下一机器周期响应中断。","e":"条件三条为“有请求、总允许、分允许”，阻断三条从“优先级、指令、特殊操作”记忆。"},{"ch":5,"chName":"中断系统","type":"short","no":4,"q":"简述中断响应过程及编写C51中断服务函数应遵循的规则。","a":"响应过程：CPU在每个机器周期S5P2采样查询中断源并置位标志，下一机器周期S6按优先级查询标志，若满足条件则在下一机器周期S1响应：执行硬件长调用指令，保护断点并将程序转向中断服务程序入口地址（矢量地址），自动调用并执行中断函数；处理完后执行RETI返回断点。C51中断函数格式为void 函数名() interrupt n using m。规则：①不能进行参数传递；②无返回值（返回类型应为void）；③任何情况下都不能直接调用中断函数，退出由RETI完成；④不同中断函数使用不同的寄存器组（m为0～3），避免嵌套时资源冲突。","e":"响应过程按“采样查询→优先级判别→保护断点转入矢量地址→执行→RETI返回”，规则四条逐条写明。"},{"ch":5,"chName":"中断系统","type":"short","no":5,"q":"中断请求应如何撤除？为什么要撤除？","a":"若中断返回前不撤除请求，会重复引起中断而导致错误。各种中断源撤除方法不同：①定时器T0、T1溢出中断：CPU响应后硬件自动清除TF0、TF1，无须处理；②串行口中断：硬件不能自动清除TI、RI，必须在中断服务程序中用软件清除；③下降沿触发的外部中断：响应后硬件自动清除IE0、IE1，下降沿是瞬间信号会自动消失；④低电平触发的外部中断：响应后硬件虽自动清IE0/IE1，但引脚低电平仍存在，标志会再次置1，应立即撤除INT0/INT1上的低电平——可用D触发器并配合P1口应答线（软件先使P1.0=0置Q=1撤除，再置1恢复），或在中断服务程序中等待按键释放变成高电平后再返回。","e":"先答“不撤除的后果”，再按定时器、串口、下降沿、低电平四类分别说明。"},{"ch":6,"chName":"人机交互接口设计","type":"single","no":1,"q":"LED数码管由（　）个LED构成，通过不同发光段的组合可显示0～9、A～F等字符。","a":"C","e":"由7个笔段加1个小数点（dp）共8个LED组成，分共阳极和共阴极两种结构。","o":["7","16","8","10"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":2,"q":"共阳极LED的公共控制端com接高电平时，某段选控制端为（　）时该段点亮。","a":"D","e":"共阳极8个LED阳极连在一起作com，com为高电平、段选为低电平时该段导通点亮。","o":["高阻态","脉冲","高电平","低电平"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":3,"q":"共阴极LED显示数字“0”的字形编码是（　）","a":"B","e":"共阴极com接地，a～f段为高电平、g和dp为低电平，得00111111B=0x3F；共阳极则为0xC0。","o":["0xC0","0x3F","0xF9","0x06"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":4,"q":"对于同一显示字符，共阳极LED与共阴极LED的字形编码之间的关系是（　）","a":"C","e":"如“0”的0xC0与0x3F互为按位取反；若段与I/O口连接顺序不同，编码需相应调整。","o":["按位逻辑或","按位逻辑与","按位取反","按位逻辑异或"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":5,"q":"某系统需要6位LED静态显示，至少需要单片机提供的I/O口线数为（　）","a":"A","e":"n位静态显示需8×n根I/O线，6位需48根，故静态显示只适用于显示位数较少的场合。","o":["48","8","6","16"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":6,"q":"关于LED动态显示，下列说法正确的是（　）","a":"A","e":"动态显示段选并联节省I/O口，但亮度低于静态显示，且CPU扫描占用时间多。","o":["各LED段选控制端并联，由公共的段选口控制，各公共端由位选口分别控制","占用I/O口线比静态显示多","各LED公共端全部接地","亮度比静态显示高"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":7,"q":"LED动态显示利用人眼的视觉暂留效应，一般要求各LED每秒闪动（　）次以上才能稳定显示。","a":"D","e":"闪动频率足够高（如每秒30次以上）才可得到稳定视觉效果；扫描间隔太长会影响显示效果。","o":["5","10","20","30"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":8,"q":"在动态显示程序中，每显示1个字符后需要关闭显示，其目的是（　）","a":"B","e":"关闭显示可避免段码切换时在各位上产生拖影；扫描函数需在程序中不断循环调用。","o":["保护I/O口","消除拖影","提高亮度","降低功耗"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":9,"q":"8×8 LED点阵显示器由8行8列LED构成，对外共有（　）个引脚。","a":"B","e":"8根行线Y0～Y7（0～7）与8根列线X0～X7（A～H）共16个引脚，共64个像素。","o":["32","16","64","8"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":10,"q":"8×8 LED点阵中，要点亮跨接在某行某列的LED，应使（　）","a":"A","e":"如Y0=1、X0=0时左上角LED发光。","o":["对应行输出高电平、对应列输出低电平","行列均低","行低电平、列高电平","行列均高"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":11,"q":"单片机控制一个8×8 LED点阵模块，通常需要使用的并行I/O口数是（　）","a":"B","e":"一个口控制行线，另一个口控制列线，采用动态扫描方式显示。","o":["1个","2个","8个","4个"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":12,"q":"逐行扫描法显示点阵字符时，行与行之间延时一般为1～2ms，一帧（8行）扫描时间应控制在（　）以下。","a":"C","e":"受50Hz闪烁频率限制，扫描一帧所用时间之和应在20ms以下，否则会闪烁。","o":["50ms","5ms","20ms","10ms"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":13,"q":"4×4矩阵式键盘共有16个按键，行线和列线各连接（　）根I/O口线。","a":"C","e":"用4根行线+4根列线共8根I/O线管理16个键，比独立式节省口线。","o":["2根、8根","16根、1根","4根、4根","8根、8根"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":14,"q":"矩阵式键盘逐列扫描法中，若某按键的行号为2、列号为1，则其键值为（　）","a":"C","e":"键值=列号+行号×4=1+2×4=9（按键号从0开始编号）。","o":["3","12","9","6"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":15,"q":"下列不属于矩阵式键盘按键识别方法的是（　）","a":"D","e":"教材介绍逐列扫描法和行列反转法，常用扫描法或反转法得到行列号，再计算或查表得键值。","o":["行列反转法","行（列）扫描法","逐列扫描法","静态查询法"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":16,"q":"按键的机械触点抖动时间一般为5～10ms，软件去抖的方法通常是（　）","a":"D","e":"按下和释放均采用“先延时约10ms、再重新判断”的方法消除抖动影响。","o":["连续检测三次即可","检测到释放后立即执行","检测到按下后立即确认","检测到按下后延时约10ms再重新检测确认"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":17,"q":"关于独立式按键，下列说法错误的是（　）","a":"A","e":"独立式按键电路配置灵活、软件结构简单，不需行列反转法；按键较多时才改用矩阵键盘。","o":["软件结构复杂，需行列反转法","每个按键单独占用一根I/O口线","按键较多时I/O口线浪费大","按键按下时引脚为低电平，断开时为高电平"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":18,"q":"LCD1602中，RS和R/W引脚均为0时对应的基本操作是（　）","a":"A","e":"RS=0选命令/状态、R/W=0为写，故写命令；读状态为RS=0、R/W=1；写数据RS=1、R/W=0。","o":["写命令","写数据","读数据","读状态"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":19,"q":"用单片机控制LCD1602时，读状态操作的目的是（　）","a":"D","e":"状态字最高位BF为忙标志，1表示LCD正忙、0表示空闲；写命令、写数据、读数据前都需先查询。","o":["读取显示数据","设置显示方式","清屏","查询忙标志BF，为0时才能进行其他操作"]},{"ch":6,"chName":"人机交互接口设计","type":"single","no":20,"q":"要使LCD1602显示字符“A”在第2行第7列，应先写入的定位命令字是（　）","a":"B","e":"第2行DDRAM首地址0xC0，第7列偏移6，得0xC6；0x87为第1行第8列。","o":["0x38","0xC6","0x87","0x06"]},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":1,"q":"LED数码管有共阳极和共阴极两种内部结构，共阳极公共端为高电平，段选低电平点亮。（　）","a":"T","e":"共阴极则公共端接地，段选高电平点亮。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":2,"q":"共阴极LED与共阳极LED显示同一字符的字形编码相同。（　）","a":"F","e":"二者字形编码互为按位取反；直接替换LED类型而不修改字形表将无法正常显示。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":3,"q":"静态显示中每个LED的公共端固定接地或接+5V，只要I/O口有字形编码输出，LED就恒定显示该字符。（　）","a":"T","e":"静态显示较小电流即可获较高亮度，占用CPU时间少、编程简单，但n位需8n根I/O线。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":4,"q":"动态显示的亮度高于静态显示，且占用CPU时间更少。（　）","a":"F","e":"动态显示亮度低于静态显示，且CPU要不断运行扫描程序，占用CPU时间更多，但节省I/O口。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":5,"q":"动态显示时若只调用1次扫描函数，也能得到稳定显示效果。（　）","a":"F","e":"扫描过程必须无限次循环（如扫描函数放在循环或延时中反复调用）才能稳定显示。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":6,"q":"8×8 LED点阵显示器只需1个并行I/O口就能实现动态显示。（　）","a":"F","e":"需要2个I/O口，一个控制8根行线，另一个控制8根列线。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":7,"q":"矩阵式键盘的行线通过上拉电阻接+5V电源，无键按下时读入的行电平全为高。（　）","a":"T","e":"有键按下时该键所在行被列线拉低，读入的行电平不全为高。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":8,"q":"独立式按键适合按键数量较少的场合，矩阵式键盘适合按键数量较多的场合。（　）","a":"T","e":"独立式每键占用一根I/O线，配置灵活、软件简单；按键多时用矩阵式可节省I/O线。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":9,"q":"LCD1602的RS=1、R/W=0、E产生脉冲时执行的是写数据操作。（　）","a":"T","e":"写操作时使能信号E的下降沿有效；写数据即写入显示字符的ASCII码。"},{"ch":6,"chName":"人机交互接口设计","type":"judge","no":10,"q":"LCD1602的VO引脚接电位器，用于调节液晶显示的对比度。（　）","a":"T","e":"VO为液晶显示驱动电源（0～5V），通过电位器提供可调驱动电压实现对比度调节。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":1,"q":"LED数码管由7个笔段和1个小数点共8个LED构成，按内部结构分为＿＿＿＿和＿＿＿＿两种。","a":"共阳极；共阴极","e":"共阳极8个阳极连在一起作为com；共阴极8个阴极连在一起作为com。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":2,"q":"共阳极LED显示数字“0”的字形编码为＿＿＿＿；共阴极LED显示数字“0”的字形编码为＿＿＿＿。","a":"0xC0；0x3F","e":"两者互为按位取反。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":3,"q":"LED显示方式分为静态显示和动态显示，n位静态显示需占用＿＿＿＿根I/O口线；动态显示中所有LED的段选端并联由＿＿＿＿口控制，公共端由＿＿＿＿口控制。","a":"8n（8×n）；段选；位选","e":"动态显示按位轮流点亮，利用人眼视觉暂留效应实现稳定显示。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":4,"q":"8×8 LED点阵显示器共有＿＿＿＿个像素、＿＿＿＿个引脚；点亮某LED的条件是对应行输出＿＿＿＿电平、对应列输出＿＿＿＿电平。","a":"64；16；高；低","e":"8根行线Y0～Y7、8根列线X0～X7；用4个模块可组成16×16点阵显示汉字。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":5,"q":"LED点阵动态扫描有逐行扫描法和逐列扫描法，显示1行的时间称为＿＿＿＿，8行扫描完成后新一轮扫描的时间称为＿＿＿＿。","a":"行周期；场周期","e":"行间延时1～2ms，一帧总时间应小于20ms。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":6,"q":"4×4矩阵式键盘由4根＿＿＿＿线和4根＿＿＿＿线构成，共有＿＿＿＿个按键。","a":"行；列；16","e":"按键位于行列交叉点，行线经上拉电阻接+5V。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":7,"q":"矩阵式键盘识别按键常用＿＿＿＿法和＿＿＿＿法；逐列扫描法中键值=列号+行号×＿＿＿＿。","a":"逐列扫描；行列反转；4","e":"行列反转法通过两次相反输出读入行值和列值，合并成扫描码后查表得键值。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":8,"q":"机械按键抖动时间一般为＿＿＿＿ms；软件去抖通常先延时约＿＿＿＿ms再重新检测确认。","a":"5～10；10","e":"按下和释放时都应采用先延时再判断的方法。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":9,"q":"LCD1602是＿＿＿＿行＿＿＿＿列的字符型液晶显示器，其控制引脚为＿＿＿＿、＿＿＿＿和E。","a":"2；16；RS；R/W","e":"RS为数据/指令选择端，R/W为读写控制线，E为使能端，向LCD发送脉冲完成一次数据交换。"},{"ch":6,"chName":"人机交互接口设计","type":"blank","no":10,"q":"写LCD命令字0x38表示设置数据位数＿＿＿＿位、显示＿＿＿＿行、＿＿＿＿点阵字符。","a":"8；2；5×7","e":"0x38=00111000B，DL=1为8位数据，N=1为2行，F=0为5×7点阵；清屏命令字为0x01。"},{"ch":6,"chName":"人机交互接口设计","type":"short","no":1,"q":"LED显示电路有哪两种显示方式？各有什么优缺点？实际设计时应如何选择？","a":"静态显示：各LED公共端恒定接+5V或接地，8个段选端分别接一个8位I/O口。优点是较小电流即可获较高亮度、占用CPU时间少、编程简单；缺点是n位需8×n根I/O线，浪费口线，只适用于显示位数较少的场合。动态显示：各LED段选端并联由一个段选口控制，公共端分别由位选口控制，按位轮流点亮，利用视觉暂留效应（每秒闪动30次以上）实现稳定显示。优点是节省I/O口资源，适合位数较多的场合；缺点是亮度低于静态、CPU需不断扫描占用时间多，且扫描间隔不能太长、需处理拖影。选择：位数少用静态更简便；位数多用动态以节省口线。","e":"从“连接方式、亮度、占用I/O与CPU时间、编程复杂度、适用场合”对比回答。"},{"ch":6,"chName":"人机交互接口设计","type":"short","no":2,"q":"共阳极LED与共阴极LED显示同一字符的字形编码有什么关系？若直接把共阳极LED换成共阴极LED能否正常显示？为什么？应采取什么措施？","a":"同一字符两种字形编码互为按位取反（如“0”：共阳0xC0，共阴0x3F）。直接替换不能正常显示，因为驱动电平相反：共阳极要求公共端高、段选低电平点亮；共阴极要求公共端低、段选高电平点亮。措施：修改硬件公共端接法（共阳接+5V、共阴接地），并将程序中的字形编码表按位取反（或直接更换新的字形编码表），若段与I/O口连接顺序不同还需相应调整编码。","e":"先答“按位取反”，再从驱动电平角度说明原因，措施包括硬件接法和软件字模表。"},{"ch":6,"chName":"人机交互接口设计","type":"short","no":3,"q":"LED点阵显示器显示的原理是什么？如何用单片机控制8×8点阵显示字符？","a":"LED点阵把LED按矩阵方式排列，通过控制每个LED的亮灭显示字符或图形。8×8点阵由8行8列共64个LED构成，对外16个引脚（行线Y0～Y7、列线X0～X7），点亮条件是行输出高电平、列输出低电平。单片机用2个并行I/O口，一个控制行线、一个控制列线；程序采用动态扫描的逐行（列）扫描法：先显示第1行、其余7行熄灭，延时1～2ms，再依次显示第2～8行，循环不止；利用人眼视觉暂留即可看到完整稳定字符。行间延时受闪烁频率限制，一帧8行总时间应在20ms以内。硬件上常加限流电阻及74LS245等缓冲驱动器提高带负载能力。","e":"按“点阵结构→点亮条件→2个I/O口动态扫描→视觉暂留与时间要求”说明。"},{"ch":6,"chName":"人机交互接口设计","type":"short","no":4,"q":"字符型LCD与51单片机的接口电路有哪些形式？各有何特点？LCD1602的4种基本操作如何确定？","a":"接口分8位和4位连接两种。8位连接：单片机一个8位I/O口接LCD的DB0～DB7，另一个I/O口的3根线接RS、R/W、E，占用11根I/O线，操作方便、编程直观；4位连接：用4根I/O线接LCD高4位数据线DB4～DB7，控制线接法不变，节省单片机I/O资源，但一个字节需分两次传送，编程稍复杂。基本操作由RS、R/W、E组合决定：RS=0、R/W=0为写命令；RS=0、R/W=1为读状态（查忙标志）；RS=1、R/W=0为写数据；RS=1、R/W=1为读数据。写操作在E的下降沿有效，读操作在E高电平有效；进行写命令、写数据、读数据前应先读状态查询忙标志BF（最高位，1为忙），为0时才可操作。","e":"先比较8位/4位接口的连线与特点，再按RS/R/W组合列出4种操作，补充忙标志与时序要求。"},{"ch":6,"chName":"人机交互接口设计","type":"short","no":5,"q":"独立式按键和矩阵式键盘各有什么特点？分别适用于什么场合？按键为什么需要去抖？如何实现？","a":"独立式按键：每个按键单独占用一根I/O口线，相互独立，电路配置灵活、软件结构简单；但按键较多时I/O口线浪费大，适用于按键数量少的场合。矩阵式键盘：按键位于行列交叉点，4×4矩阵仅用8根I/O线管理16个按键，节省口线；但软件较复杂，需用逐列扫描法或行列反转法识别键值，适用于按键数量较多的场合。去抖原因：机械按键在按下和释放瞬间触点会产生5～10ms的机械抖动，抖动期间检测状态可能导致判断出错、重复计数。去抖方法：硬件去抖（如加滤波电路）和软件去抖；软件去抖是在检测到按下（或释放）后延时约10ms，再重新检测该按键是否仍按下（或已释放）以确认，按键少时也可用硬件电路消除。","e":"从“占用口线、软硬件复杂度、适用场合”对比两种键盘，再答抖动成因、时间与软硬件去抖方法。"},{"ch":7,"chName":"串行口通信技术","type":"single","no":1,"q":"关于并行通信与串行通信，下列说法正确的是（　）","a":"B","e":"并行通信数据各位同时传输，速度快但接线成本高；串行通信逐位顺序传输，硬件成本低，适用于长距离。","o":["并行通信适用于长距离","并行通信速度快、传输线多，适用于短距离；串行通信速度慢、传输线少，适用于长距离","串行通信速度快、线多","串行通信只能传输一位数据"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":2,"q":"对讲机两端只能一端发送、一端接收，两个方向不能同时传输，这种制式称为（　）","a":"D","e":"单工如广播只能单方向传输；全双工如电话机可同时收发。","o":["同步","全双工","单工","半双工"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":3,"q":"8051单片机的串行口是一个（　）","a":"D","e":"内部集成全双工通用异步收发器UART，可同时收发，也可作同步移位寄存器使用。","o":["同步并行口","半双工串行口","单工串行口","可编程全双工UART串行口"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":4,"q":"异步串行通信的字符帧中，位于最前面、只占1位且为低电平的是（　）","a":"B","e":"起始位为低电平，表示发送端开始发送1帧信息；停止位为高电平。","o":["停止位","起始位","校验位","数据位"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":5,"q":"异步串行通信字符帧中，停止位用来表征帧结束，其电平及位数可为（　）","a":"A","e":"空闲位也为高电平，长度没有限制。","o":["高电平，1位、1.5位或2位","低电平，2位","低电平，1位","高电平，3位"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":6,"q":"在异步串行通信中，数据位的传送顺序是（　）","a":"C","e":"数据位紧跟起始位之后，低位在前、高位在后，数据位长度可由用户定义。","o":["先传校验位","随机顺序","低位在前，高位在后","高位在前，低位在后"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":7,"q":"表征串行通信数据传输速度的重要指标是（　）","a":"C","e":"波特率单位为Bd，异步串行通信波特率通常为1200的整数倍，如1200、2400、9600Bd。","o":["通信制式","字符","波特率","数据位数"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":8,"q":"关于8051串行口的SBUF，下列说法正确的是（　）","a":"C","e":"两个物理上独立的接收、发送缓冲器共用同一地址99H，可同时发送和接收数据。","o":["发送缓冲器只能读出不能写入","接收缓冲器只能写入不能读出","两个独立缓冲器共用1字节地址99H，发送缓冲器只写、接收缓冲器只读","只有一个缓冲器既可读又可写"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":9,"q":"关于串行口控制寄存器SCON和电源控制寄存器PCON，说法正确的是（　）","a":"B","e":"SCON复位时所有位为0，可位寻址；PCON与串行通信有关的只有SMOD位，不可位寻址。","o":["两者都只能字节寻址","SCON字节地址98H可位寻址，PCON地址87H不可位寻址","PCON可位寻址","SCON不可位寻址"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":10,"q":"串行口的4种工作方式由SCON中的（　）位决定。","a":"C","e":"SM0、SM1两位编码对应方式0～方式3。","o":["TI、RI","TB8、RB8","SM0、SM1","REN、SM2"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":11,"q":"要使串行口允许接收数据，必须由软件将（　）置1。","a":"B","e":"REN=1允许接收，REN=0禁止接收。","o":["RI","REN","SM2","TI"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":12,"q":"串行口的发送中断标志TI和接收中断标志RI，其置位与清除方式是（　）","a":"D","e":"TI在发送完一帧数据时由硬件置1，RI在接收完一帧时由硬件置1，二者均需软件清0。","o":["均自动清除","均由软件置位、硬件清除","由用户任意指定","均由硬件置位，响应中断后都必须由软件清0"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":13,"q":"在方式1、2、3下，PCON中的SMOD=1时，波特率（　）","a":"D","e":"SMOD=0时波特率不变，SMOD=1时波特率加倍。","o":["不变","减半","变为原来的1/32","乘以2"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":14,"q":"8051串行口方式0的功能及数据引脚是（　）","a":"C","e":"方式0通常用于扩展I/O口，波特率固定为fosc/12。","o":["10位异步帧，TXD发送、RXD接收","只能接收不能发送","8位同步移位寄存器，RXD输入/输出数据、TXD输出同步移位脉冲，波特率fosc/12","11位帧，波特率fosc/64"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":15,"q":"串行口方式1的帧格式及波特率是（　）","a":"A","e":"方式1为10位异步帧，波特率可变，由定时器T1的溢出率和SMOD共同决定。","o":["10位帧（1位起始、8位数据、1位停止），波特率由T1和SMOD决定","11位帧，波特率fosc/32固定","8位帧，波特率固定fosc/12","11位帧，波特率fosc/64固定"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":16,"q":"串行口方式2和方式3的帧格式为11位，二者的区别是（　）","a":"A","e":"除波特率外，方式3与方式2完全相同；11位帧含1位起始、8位数据、1位可编程位（TB8/RB8）、1位停止位。","o":["方式2波特率固定为fosc/64或fosc/32，方式3波特率可变","方式2只能用于多机通信","方式2无第9位","方式3不能接收"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":17,"q":"定时器T1用作波特率发生器时，通常工作在（　）","a":"A","e":"方式2为初值自动重装载的8位定时器，TL1计数、TH1保存初值，每过(256-X)个机器周期溢出一次。","o":["方式2（8位自动重装初值）","方式3","方式1","方式0"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":18,"q":"串行口方式0扩展并行输出口时，常用的串入并出移位寄存器芯片是（　）","a":"D","e":"1片74LS164扩展8位并行输出口；两片级联可扩展16根输出口线。","o":["74LS245","74LS138","74LS04","74LS164"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":19,"q":"RS-232C的电气标准采用负逻辑，其逻辑“0”对应的电平范围是（　）","a":"A","e":"逻辑“0”为+3V～+15V，逻辑“1”为-3V～-15V，与TTL电平相反。","o":["+3V～+15V","-3V～-15V","0～+5V","-5V～0V"]},{"ch":7,"chName":"串行口通信技术","type":"single","no":20,"q":"RS-232C与单片机TTL电平之间必须进行电平转换，常用的转换芯片是（　）","a":"B","e":"RS-232C不能与TTL直接相连，否则可能烧坏TTL电路；MAX232用于实现单片机与PC的串行通信。","o":["74LS164","MAX232","HD44780","74LS245"]},{"ch":7,"chName":"串行口通信技术","type":"judge","no":1,"q":"并行通信传输速度快、传输线多，适用于短距离数据传输；串行通信传输线少，适用于长距离数据传输。（　）","a":"T","e":"单片机与存储器、键盘、显示器之间多为并行通信；鼠标、键盘、串口为串行通信。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":2,"q":"8051单片机串行口是全双工的，两个方向可以同时发送和接收数据。（　）","a":"T","e":"串行口收发缓冲器独立，可实现全双工；实际应用中很多电路只工作于半双工。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":3,"q":"同步串行通信的帧由同步字符、数据字符和校验字符构成，要求收发双方时钟严格同步。（　）","a":"T","e":"同步通信数据传输率高，但时钟要求严格；异步通信以字符帧为单位，起始位实现同步。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":4,"q":"异步串行通信的校验位由用户编程决定是否使用及采用奇校验还是偶校验。（　）","a":"T","e":"校验位位于数据位之后，只占1位。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":5,"q":"串行口发送缓冲器和接收缓冲器是两个独立的物理缓冲器，但共用同一个字节地址99H。（　）","a":"T","e":"发送缓冲器只写不能读，接收缓冲器只读不能写。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":6,"q":"串行口方式0的波特率由定时器T1决定，可以任意设置。（　）","a":"F","e":"方式0波特率固定为fosc/12，仅与晶振频率有关；方式1、3由T1和SMOD决定。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":7,"q":"方式1接收时，应先由软件将RI或SM2标志清0，否则信息可能丢失。（　）","a":"T","e":"当RI=0且停止位为1或SM2=0时，停止位进入RB8并置RI。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":8,"q":"串行口方式1、3的波特率由定时器T1的溢出率和SMOD共同决定。（　）","a":"T","e":"波特率=2^SMOD/32×T1溢出率；方式2波特率为fosc/64（SMOD=0）或fosc/32（SMOD=1）。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":9,"q":"RS-232C的逻辑“1”为+3V～+15V，可直接与单片机TTL电平相连。（　）","a":"F","e":"RS-232C为负逻辑（逻辑“1”为-3V～-15V），不能直接与TTL相连，必须经MAX232等电平转换。"},{"ch":7,"chName":"串行口通信技术","type":"judge","no":10,"q":"两个单片机近距离双机通信时，只需将两机的TXD与RXD交叉相连并共地，且通信双方波特率与工作方式必须一致。（　）","a":"T","e":"发送和接收可采用查询或中断方式，接收前应置REN=1，TI/RI需软件清0。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":1,"q":"CPU与其他设备之间的通信有＿＿＿＿通信和＿＿＿＿通信两种方式；串行通信按传输方向分为单工、＿＿＿＿和全双工3种制式。","a":"并行；串行；半双工","e":"广播属单工，对讲机属半双工，电话机属全双工。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":2,"q":"按串行数据的时钟控制方式，串行通信分为＿＿＿＿串行通信和＿＿＿＿串行通信。","a":"同步；异步","e":"同步通信传输速率高但要求时钟严格同步；异步通信以字符帧为单位。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":3,"q":"异步串行通信的字符帧由起始位、＿＿＿＿、＿＿＿＿和停止位4部分构成；起始位为＿＿＿＿电平，停止位为＿＿＿＿电平。","a":"数据位；校验位；低；高","e":"数据位低位在前、高位在后；校验位和停止位各占1位，停止位也可取1.5位、2位。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":4,"q":"8051单片机串行口有＿＿＿＿种工作方式，由SCON中的＿＿＿＿、＿＿＿＿位选择；串行口控制寄存器SCON的字节地址为＿＿＿＿。","a":"4；SM0；SM1；98H","e":"SCON可位寻址，复位时所有位为0。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":5,"q":"串行口的两个物理缓冲器接收、发送共用地址＿＿＿＿；电源控制寄存器PCON地址为87H，与串行通信有关的只有＿＿＿＿位。","a":"99H；SMOD","e":"SMOD=1时波特率加倍，SMOD=0时不变。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":6,"q":"方式0为＿＿＿＿位同步移位寄存器，用于扩展I/O口，波特率固定为＿＿＿＿，同步移位脉冲由＿＿＿＿引脚输出。","a":"8；fosc/12；TXD（P3.1）","e":"串行数据由RXD（P3.0）输入或输出，低位在前。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":7,"q":"方式1为＿＿＿＿位帧格式：1位起始位、8位数据位、1位停止位，波特率由＿＿＿＿和＿＿＿＿确定。","a":"10；定时器T1（溢出率）；SMOD","e":"方式3与方式1波特率设置方法相同。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":8,"q":"方式2和方式3的帧格式为＿＿＿＿位，其中第9位可编程位发送时为＿＿＿＿位、接收时为＿＿＿＿位，可用于奇偶校验或多机通信的地址/数据标识。","a":"11；TB8；RB8","e":"多机通信中一般约定地址帧TB8为1、数据帧TB8为0。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":9,"q":"方式2的波特率为fosc/64（SMOD=0）或fosc/32（SMOD=1）；方式1、3的波特率与T1溢出率有关，当T1工作在方式2、初值为X时，每过＿＿＿＿个机器周期T1溢出一次。","a":"256-X","e":"方式2为自动重装载的8位定时器，TH1保存初值、TL1计数。"},{"ch":7,"chName":"串行口通信技术","type":"blank","no":10,"q":"RS-232C标准采用＿＿＿＿逻辑，EIA制订的该总线可配DB-25和DB-9的D型口；单片机与PC的串行通信电路中一般用＿＿＿＿芯片完成电平转换。","a":"负；MAX232","e":"逻辑“0”为+3V～+15V，逻辑“1”为-3V～-15V。"},{"ch":7,"chName":"串行口通信技术","type":"short","no":1,"q":"简述并行通信和串行通信各自的优缺点和适用场合。","a":"并行通信：数据的各位同时传输。优点是传输速度快；缺点是传输线多、硬件接线成本高，适用于短距离数据传输，如单片机与存储器、键盘、显示器之间的数据传输。串行通信：数据逐位顺序传输。优点是传输线少、硬件成本低，适用于长距离数据传输；缺点是传输速度慢，如鼠标、键盘、单片机串口、PC串口等。","e":"从“传输方式、速度、线数成本、距离”四方面对比，并各举例子。"},{"ch":7,"chName":"串行口通信技术","type":"short","no":2,"q":"简述异步串行通信的字符帧格式及各部分（位）的意义。","a":"异步串行通信的字符帧由4部分组成：①起始位：位于帧开头，只占1位，低电平，表示发送端开始发送1帧信息；②数据位：紧跟起始位，低位在前、高位在后，长度可由用户定义，一般为5～8位；③校验位：位于数据位后，占1位，用于奇校验或偶校验，由用户编程决定；④停止位：表示字符帧结束，高电平，可取1位、1.5位或2位。此外数据线空闲时保持高电平，称空闲位，长度无限制。","e":"按帧顺序“起始位→数据位→校验位→停止位”说明电平、位数与作用，并补充空闲位。"},{"ch":7,"chName":"串行口通信技术","type":"short","no":3,"q":"当单片机串行口工作于方式1和方式3时，如何设置波特率？为什么常选用11.0592MHz晶振？","a":"方式1、方式3的波特率由定时器T1的溢出率和SMOD共同决定：波特率=(2^SMOD/32)×T1溢出率。T1作为波特率发生器通常工作在方式2（8位自动重载），初值X时溢出周期为12(256-X)/fosc，T1溢出率为其倒数，故波特率=(2^SMOD/32)×fosc/[12(256-X)]。设置步骤：确定SMOD（PCON中）、T1工作方式2及初值X（TH1、TL1），启动T1，并设置SCON选择方式1或3。","e":"写出公式，说明T1方式2与初值X的关系；选用11.0592MHz晶振是因为能被波特率整除，可获得无误差的标准波特率（如9600Bd时TH1=0xFD）。"},{"ch":7,"chName":"串行口通信技术","type":"short","no":4,"q":"RS-232C的电气特性是什么？为什么不能与TTL电平直接相连？如何实现单片机与PC的串口通信？","a":"RS-232C采用负逻辑：逻辑“0”为+3V～+15V，逻辑“1”为-3V～-15V，是EIA制订的串行通信总线标准（可用DB-25或DB-9口）。而单片机TTL电平逻辑“0”约为0V、逻辑“1”约为+5V，二者电平范围和极性不同，直接相连不仅不能正常通信，还可能烧坏TTL电路。实现方法：使用MAX232等电平转换芯片在RS-232C与TTL电平之间转换，单片机串行口经MAX232接PC的RS-232C口，双方按同一通信协议（如波特率9600Bd、1位起始位、8位数据位、无校验、1位停止位）通信；若两个单片机同处一机箱内，可直接将TXD与RXD交叉相连并共地。","e":"先答负逻辑电平范围与总线标准，再说明TTL不兼容及MAX232转换方案，可补充双机直连方式。"},{"ch":7,"chName":"串行口通信技术","type":"short","no":5,"q":"如何用串行口方式0扩展并行I/O口？以控制16个LED流水灯为例说明。","a":"方式0为同步移位寄存器方式，波特率fosc/12，串行数据由RXD（P3.0）输入或输出，TXD（P3.1）输出同步移位脉冲，常配合74LS164串入并出移位寄存器扩展并行输出口。1片74LS164扩展8位，控制16个LED需2片级联：TXD接两片的CLK，RXD接第1片的数据输入端，第1片的Q7接第2片的串行输入端，CLR接+5V。程序上把要发送的字节写入SBUF启动发送，查询TI是否由0变1，TI=1表示发送完成，再由软件清TI；连续发送两个字节即可控制16个LED逐一点亮实现流水灯。","e":"抓住“方式0＋74LS164串入并出、TXD给移位脉冲、RXD送数据、查询TI”的要点，说明两片级联方式。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":1,"q":"传统的8051单片机内部没有集成A/D与D/A模块，因此它只能直接输出（　）","a":"D","e":"需要进行模拟量输入/输出时，必须外扩ADC、DAC；一些新型单片机内部包含这两种转换器。","o":["脉冲量","连续电压","模拟量","数字量"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":2,"q":"完成一次A/D转换一般要经过的4个步骤是（　）","a":"C","e":"A/D转换器输入连续模拟信号，输出离散二进制数字信号。","o":["比较、计数、寄存、输出","编码、量化、保持、采样","采样、保持、量化、编码","滤波、放大、整形、输出"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":3,"q":"分辨率为8位的A/D转换器，输入电压最大为+5V，则能区分的最小输入电压约为（　）","a":"A","e":"最小分辨电压为5V/(2⁸-1)=5V/255≈19.6mV。","o":["19.6mV","5mV","39.2mV","2.5mV"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":4,"q":"关于A/D转换器的分辨率，下列说法正确的是（　）","a":"B","e":"分辨率以输出二进制数的位数表示，能区分的最小输入电压为满量程的1/(2ⁿ-1)。","o":["分辨率与位数无关","n位输出能区分2ⁿ个不同等级，最大输入一定时位数越多分辨率越高","输出位数越少分辨率越高","分辨率等于满量程电压"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":5,"q":"A/D转换器的转换精度通常用（　）的分数值表示。","a":"B","e":"精度指数字输出量对应模拟输入量实际值与理论值之差，常用LSB的分数表示，集成芯片精度一般为1/4～2LSB。","o":["输入电压最大值","最小有效位LSB","转换时间","满量程电压"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":6,"q":"转换速度较慢、精度高、抗干扰性能好，常用于速度要求不高场合的A/D转换器是（　）","a":"A","e":"双积分式精度高、抗干扰好、价格低但速度慢；逐次逼近式速度快、精度较高，目前均最常用。","o":["双积分式","并行式","计数式","逐次逼近式"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":7,"q":"10位D/A转换器的分辨率是（　）","a":"A","e":"n位DAC分辨率为2⁻ⁿ；8位为1/256，10位为1/1024。","o":["1/1024","1/512","1/256","1/4096"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":8,"q":"D/A转换器的建立时间是指（　）","a":"D","e":"建立时间描述D/A转换速度；电流输出时较短，电压输出时需加运放延迟，总体上D/A远快于A/D。","o":["从开始转换到输出为0的时间","采样保持时间","两次发送数据的时间间隔","输入数字量变化到输出达到终值误差±(1/2)LSB所需的时间"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":9,"q":"I2C总线由两条串行信号线构成，它们是（　）","a":"A","e":"SDA为串行数据线，SCL为串行时钟线，总线经上拉电阻接正电源，空闲时两线均为高电平。","o":["SDA和SCL","MOSI和MISO","SDA和CSCK","TXD和RXD"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":10,"q":"I2C总线中，SCL为高电平期间，SDA由高电平向低电平的变化表示（　）","a":"D","e":"起始信号为SCL高电平期间SDA由高向低跳变；SCL高电平期间SDA由低向高跳变表示终止信号。","o":["终止信号","数据位0","应答信号","起始信号"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":11,"q":"I2C总线数据传输时，数据位必须保持稳定的条件是（　）","a":"C","e":"SCL高电平期间数据线上数据必须稳定；只有SCL低电平期间才允许数据线电平变化。","o":["任意时刻","SDA为高电平期间","SCL为高电平期间","SCL为低电平期间"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":12,"q":"I2C总线每传输一个字节后都必须跟随1位应答位，因此1帧共有（　）位。","a":"D","e":"每字节固定8位、先传最高位MSB，之后跟随1位应答位，共9位。","o":["8","10","11","9"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":13,"q":"I2C总线采用7位寻址字节，寻址字节中最低位（R/W）为0时表示（　）","a":"B","e":"R/W位为0表示主机向从机写（发送数据），为1表示主机读（接收数据）。","o":["主机接收数据（读）","主机发送数据（写）","起始信号","非应答"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":14,"q":"某从机的7位寻址位中有4位固定、3位可编程，则该I2C总线上最多可接入相同器件（　）","a":"D","e":"可编程部分3位可区分2³=8个相同器件，不需额外地址译码器。","o":["4个","16个","128个","8个"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":15,"q":"PCF8591是一款单片集成的（　）","a":"C","e":"内置跟踪保持、8位A/D（逐次比较型）和8位D/A，地址、控制和数据均通过I2C总线传输。","o":["16位逐次比较型A/D芯片","串行EEPROM","8位CMOS、具有4路模拟输入和1路模拟输出的I2C总线数据采集芯片","8位并行A/D、D/A转换芯片"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":16,"q":"PCF8591的A/D转换属于（　）","a":"A","e":"转换周期中借用DAC及高增益比较器，在每个应答信号后沿触发转换周期。","o":["逐次比较型","并行比较型","计数器型","双积分型"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":17,"q":"若PCF8591的地址引脚A0、A1、A2均接地，则其写地址和读地址分别是（　）","a":"B","e":"器件高4位固定为1001，A0A1A2=000，R/W=0为写0x90，R/W=1为读0x91。","o":["0x91、0x90","0x90、0x91","0x80、0x81","0x91、0x92"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":18,"q":"PCF8591转换控制字中，D6位（模拟输出允许位）在D/A转换时应设置为（　）","a":"B","e":"D6=1允许模拟输出（D/A），A/D转换时设置D6=0。","o":["0","1","由A0决定","任意"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":19,"q":"PCF8591上电复位后，A/D转换读出的第1字节为（　）","a":"C","e":"读周期中读出的第1字节是前一个周期的转换结果，上电复位后为80H。","o":["0xFF","0x00","0x80","0x7F"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"single","no":20,"q":"简易数字电压表中，A/D转换结果为i（00H～FFH），实际电压V与i的关系为（　）","a":"C","e":"满量程5V对应数字量255，故V=(5/255)i≈0.0196i（V）。","o":["V=5i","V=(255/5)i","V=(5/255)i","V=(5/256)×2i"]},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":1,"q":"A/D转换器的输入是连续变化的模拟信号，输出是离散的二进制数字信号。（　）","a":"T","e":"D/A转换器则相反，输入数字量、输出模拟量。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":2,"q":"在最大输入电压一定时，A/D转换器输出位数越多，分辨率越高。（　）","a":"T","e":"n位可区分2ⁿ个等级，最小可分辨电压为满量程的1/(2ⁿ-1)。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":3,"q":"转换时间是转换速率的倒数，它包括稳定时间在内。（　）","a":"T","e":"转换速度指每秒转换次数，转换时间指完成一次转换所需时间。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":4,"q":"D/A转换器的位数越多，分辨率越高，对输入量变化的敏感程度也越高。（　）","a":"T","e":"n位DAC分辨率为2⁻ⁿ，常见DAC分8位、10位、12位三种。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":5,"q":"D/A转换器的输出为电流时，其建立时间比输出为电压时更长。（　）","a":"F","e":"电流输出时建立时间较短；电压输出还需加上运放延迟时间，建立时间较长。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":6,"q":"I2C总线通过上拉电阻接正电源，总线空闲时SDA和SCL均为高电平，各器件的SDA、SCL为线“与”关系。（　）","a":"T","e":"任一器件输出低电平都会使总线变低。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":7,"q":"I2C总线的起始信号和终止信号都是由从机发出的。（　）","a":"F","e":"起始信号和终止信号均由主机发出；起始后总线被占用，终止后总线空闲。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":8,"q":"I2C总线传输数据时，先传输最高位（MSB）。（　）","a":"T","e":"每字节8位，先高位后低位，字节后跟随1位应答位。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":9,"q":"PCF8591最多允许8个器件连接到I2C总线，而不需要额外的片选电路。（　）","a":"T","e":"由3个地址引脚A0、A1、A2编程硬件地址，共可区分2³=8个器件。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"judge","no":10,"q":"PCF8591进行A/D转换时，若控制字节中自动增量位D2置1，则一次A/D转换完毕后自动选择下一通道。（　）","a":"T","e":"D2=1自动切换通道，D2=0不自动转换、需软件修改通道。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":1,"q":"A/D转换器的作用是将＿＿＿＿量转换为＿＿＿＿量；D/A转换器的作用是将数字量转换为模拟量。","a":"模拟；数字","e":"传统51单片机内部无ADC、DAC，需外部扩展；新型单片机内部包含。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":2,"q":"A/D转换要经过采样、＿＿＿＿、＿＿＿＿、编码4个步骤；A/D转换器的主要技术指标有分辨率、＿＿＿＿和转换速度（转换时间）。","a":"保持；量化；转换精度","e":"精度通常用LSB的分数表示，常用芯片为1/4～2LSB。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":3,"q":"A/D转换器按转换原理分为计数式、＿＿＿＿、逐次逼近式和并行式；目前最常用的是双积分式和＿＿＿＿。","a":"双积分式；逐次逼近式","e":"双积分式精度高、抗干扰好但速度慢；逐次逼近式速度较快、精度较高。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":4,"q":"n位D/A转换器的分辨率为＿＿＿＿；8位D/A的分辨率为1/256，10位的为＿＿＿＿。","a":"2⁻ⁿ；1/1024","e":"DAC按原理分为权电阻电流式、R-2R分压/分流式、等值电阻分压式、PWM积分式等。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":5,"q":"I2C总线由串行数据线＿＿＿＿和串行时钟线＿＿＿＿构成，通过＿＿＿＿电阻接正电源。","a":"SDA；SCL；上拉","e":"总线空闲时两线均为高电平，各器件SDA、SCL为线“与”关系。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":6,"q":"I2C总线上，SCL为高电平期间SDA由高向低跳变表示＿＿＿＿信号；SCL为高电平期间SDA由低向高跳变表示＿＿＿＿信号。","a":"起始；终止","e":"两者均由主机发出；起始后总线被占用，终止后总线空闲。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":7,"q":"I2C总线每字节保证8位，先传＿＿＿＿位，每字节后跟随1位＿＿＿＿位，1帧共＿＿＿＿位。","a":"最高（MSB）；应答；9","e":"从机非应答时须将数据线置高，由主机发终止信号结束传输。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":8,"q":"I2C总线的寻址字节由7位从机地址和1位＿＿＿＿位组成，为0表示主机＿＿＿＿数据，为1表示主机＿＿＿＿数据。","a":"读写控制（R/W）；发送（写）；接收（读）","e":"寻址字节是起始信号后的第1个字节。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":9,"q":"PCF8591是＿＿＿＿位CMOS数据采集器件，具有＿＿＿＿路模拟输入和1路模拟输出，其器件地址高4位固定为＿＿＿＿。","a":"8；4；1001","e":"3个地址引脚A0～A2可编程，最多允许8个器件接入I2C总线。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"blank","no":10,"q":"PCF8591转换控制字中，D0D1为通道选择位，D2为＿＿＿＿允许位，D6为＿＿＿＿允许位（A/D转换时设0，D/A转换时设1）。","a":"自动增量；模拟输出","e":"控制字是主控器发送的第2字节；地址选择字是第1字节。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"short","no":1,"q":"什么是A/D转换和D/A转换？A/D转换器有哪些主要技术指标？","a":"A/D转换是把连续变化的模拟信号转换成离散的二进制数字信号，一般经过采样、保持、量化、编码4步；D/A转换是把数字量转换成模拟量输出。A/D转换器的主要技术指标：①分辨率：以输出二进制（或十进制）数的位数表示，n位输出能区分2ⁿ个等级，能区分的最小输入电压为满量程的1/(2ⁿ-1)，如8位、5V时最小分辨电压为5V/255≈19.6mV；②转换精度：与数字输出量对应的模拟输入量实际值与理论值之差，常用LSB的分数表示，常用集成芯片为1/4～2LSB；③转换速度与转换时间：转换速度为每秒转换次数，转换时间为完成一次转换所需时间（含稳定时间），二者互为倒数。","e":"先说明两者的转换方向与A/D四步，再逐项列出分辨率、精度、速度（时间）三个指标及含义。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"short","no":2,"q":"简述D/A转换器的分辨率和建立时间，并说明D/A转换器的类型。","a":"分辨率是D/A对输入量变化敏感程度的描述，与输入数字量位数n有关，为2⁻ⁿ（能对满刻度的2⁻ⁿ输入量作出反应），位数越多分辨率越高，常见有8位、10位、12位。建立时间是从输入数字量变化到输出达到终值误差±(1/2)LSB所需的时间，用来表示D/A转换速度；输出为电流时建立时间较短，输出为电压时还要加运放延迟，总体D/A转换速度远高于A/D，快速DAC建立时间可达1μs。按转换原理分为权电阻电流式、R-2R电阻网络分压式、R-2R电阻网络分流式、等值电阻分压式、PWM积分式等。","e":"分辨率=2⁻ⁿ，建立时间定义中要带“±1/2 LSB”，再列举5种类型。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"short","no":3,"q":"I2C总线如何表示起始信号、终止信号？数据位的有效性是如何规定的？","a":"I2C总线由SDA（串行数据线）和SCL（串行时钟线）两线构成，经上拉电阻接正电源，空闲时两线均为高电平。起始信号：SCL为高电平期间，SDA由高电平向低电平跳变；终止信号：SCL为高电平期间，SDA由低电平向高电平跳变。起始信号后总线被占用，终止信号后总线空闲；起始和终止信号都由主机发出。数据有效性：SCL为高电平期间，SDA上的数据必须保持稳定；只有在SCL为低电平期间，SDA才允许高、低电平状态变化。","e":"抓住“SCL高电平期间SDA的跳变方向”记忆起止信号，数据有效性则是“高电平稳定、低电平可变”。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"short","no":4,"q":"简述I2C总线的数据传输格式与寻址方式。","a":"数据传输格式：每1字节必须为8位，先传最高位MSB，每字节后跟随1位应答位，1帧共9位；从机非应答时须将数据线置高，由主机发终止信号结束传输；主机接收最后一个字节后须发出结束传输信号。数据帧格式：起始信号后必须传输7位从机地址和1位读写控制位R/W（0表示主机写/发送，1表示主机读/接收），每次传输以终止信号结束；主机若想继续占用总线，可不发终止信号而再次发起始信号寻址另一从机。寻址：主机发送的寻址字节是起始信号后的第1字节，各从机将7位地址与自己的地址比较，相同则被寻址；从机地址由固定部分和可编程部分组成，可编程位决定可接同类器件的最大数目（如3位可编程可接8个）。","e":"按“字节+应答（9位/帧）—7位地址+1位R/W—从机地址比较与可编程位”三层回答。"},{"ch":8,"chName":"A/D 转换与 D/A 转换","type":"short","no":5,"q":"PCF8591是什么器件？简述其引脚功能、地址选择字与转换控制字，以及A/D、D/A转换的过程。","a":"PCF8591是单片集成、单独供电、低功耗的8位CMOS数据采集器件，内部含4路模拟输入、1路模拟输出、跟踪保持、8位逐次比较型A/D和8位D/A，地址、控制和数据都通过I2C总线传输，16引脚封装。引脚：1～4引脚为4路模拟输入AIN0～AIN3；5～7引脚为I2C总线硬件地址A0～A2；8引脚数字GND；9、10引脚为SDA、SCL；12引脚为时钟选择（接高电平用外部时钟、接低电平用内部时钟）；13引脚模拟GND；14引脚基准源；15引脚为DAC模拟输出；16引脚为电源VDD。地址选择字：D7～D4固定为1001，D3～D1为引脚地址A2A1A0，D0为读写控制位（读为1、写为0），A0～A2接地时写地址0x90、读地址0x91。转换控制字：D0D1选择通道（00～11对应通道0～3），D2自动增量允许位（1时转换后自动切换下一通道），D3固定0，D4D5选择模拟输入方式（00为4路单端、01为3路差分、10为2路单端+1路差分、11为2路差分），D6模拟输出允许位（A/D时0，D/A时1），D7固定0。A/D过程：主机发起始信号→发地址选择字→接收应答→发转换控制字→接收应答→再发地址控制字（读）→接收应答后读取转换数据（读周期第1字节为上一次转换结果，上电复位后为80H）。D/A过程：写操作，发送起始信号、地址选择字、控制字（D6=1）及待转换数据，由应答和终止信号结束。","e":"按“器件性质—引脚—地址字—控制字—A/D、D/A流程”分块作答，重点记住高4位1001、R/W位及D6、D2、D0D1的作用。"},{"ch":9,"chName":"综合应用实例","type":"single","no":1,"q":"数字钟采用8个共阴极LED显示时间，单片机的P1口连接段选码（经74LS245驱动），位选码由（　）口控制。","a":"A","e":"P1口送段选码经8个同相三态缓冲器/线驱动器74LS245驱动，P2口连接位选码，显示格式hh-mm-ss。","o":["P2","P3","P1","P0"]},{"ch":9,"chName":"综合应用实例","type":"single","no":2,"q":"数字钟系统共需5个按键，根据“键盘数量不超过8个时采用独立式按键”的原则，其按键类型为（　）","a":"D","e":"5个独立式按键分别由P3.2～P3.6控制；只有按键数量超过8个时才用矩阵式键盘。","o":["行列反转键盘","矩阵式键盘","编码键盘","独立式按键"]},{"ch":9,"chName":"综合应用实例","type":"single","no":3,"q":"数字钟中，按键SWITCH（闹钟开关）和SET（设置闹钟）采用中断方式，它们分别接在（　）","a":"A","e":"SWITCH接外部中断0，SET接外部中断1；其余INC_h、INC_f、QUIT采用查询方式。","o":["INT0（P3.2）、INT1（P3.3）","P3.0、P3.1","P3.4、P3.5","P3.6、P3.7"]},{"ch":9,"chName":"综合应用实例","type":"single","no":4,"q":"数字钟采用定时器T0的工作方式1实现（　）定时，并通过中断累计实现秒、分、时计时。","a":"B","e":"T0方式1定时50ms，中断20次为1s；中断中需重装初值。","o":["5ms","50ms","1s","100ms"]},{"ch":9,"chName":"综合应用实例","type":"single","no":5,"q":"数字钟程序设置T0为高优先级中断、2个外部中断为低优先级中断，其目的是（　）","a":"B","e":"低优先级可被高优先级中断，从而形成两级中断嵌套，保证计时与按键响应兼顾。","o":["加快显示速度","实现2级中断嵌套","降低功耗","减少按键抖动"]},{"ch":9,"chName":"综合应用实例","type":"single","no":6,"q":"数字钟中函数ledscan()在main()和外部中断1的中断服务函数中都被调用，产生了重入现象，因此应使用关键字（　）定义该函数。","a":"D","e":"重入函数用reentrant定义，使其局部变量存放在可重入栈中，避免调用冲突。","o":["interrupt","extern","static","reentrant"]},{"ch":9,"chName":"综合应用实例","type":"single","no":7,"q":"倒计时交通灯正常循环中，红灯持续时间为55s，则一个方向绿灯亮50s后，还要依次经历（　）","a":"B","e":"50+3+2=55s，与红灯55s对应，故绿灯50s、绿闪3s、黄灯2s。","o":["红灯闪3s","绿灯闪烁3s、黄灯亮2s","黄灯亮5s","绿灯闪2s、黄灯亮3s"]},{"ch":9,"chName":"综合应用实例","type":"single","no":8,"q":"交通灯控制系统的正常通行循环共有6个运行状态，其中状态1为（　）","a":"B","e":"状态1～3为东西红灯55s、南北绿50s→绿闪3s→黄2s；状态4～6方向相反，顺序循环。","o":["南北红灯、东西绿灯","南北绿灯、东西红灯","南北绿灯闪、东西红灯","南北黄灯、东西红灯"]},{"ch":9,"chName":"综合应用实例","type":"single","no":9,"q":"倒计时交通灯中，按下S1（紧急情况）和S2（特殊情况）时，分别通过P3.2、P3.3向CPU申请中断，它们对应（　）","a":"C","e":"S1接INT0（P3.2），S2接INT1（P3.3）；紧急情况两方向全红20s，特殊情况南北通行10s。","o":["定时器T0、T1中断","外部中断1、外部中断0","外部中断0、外部中断1","串行口中断、外部中断0"]},{"ch":9,"chName":"综合应用实例","type":"single","no":10,"q":"交通灯中4个动态连接LED倒计时显示器，位选由P2.0～P2.3控制，段选由P1口经（　）驱动。","a":"A","e":"同相三态数据缓冲器74LS245用于增强段选口驱动能力；6个数码管模拟交通灯由P0口灌电流控制、低电平点亮。","o":["74LS245","74LS244","74LS154","74LS138"]},{"ch":9,"chName":"综合应用实例","type":"single","no":11,"q":"16×16点阵显示器由（　）片8×8点阵模块拼接而成，共16根行线和16根列线。","a":"A","e":"上面2片行并联组成ROW0～ROW7，下面2片组成ROW8～ROW15；左、右各2片列并联组成COL0～7、COL8～15。","o":["4","2","8","16"]},{"ch":9,"chName":"综合应用实例","type":"single","no":12,"q":"16×16点阵显示器行驱动电路中，为增强I/O口驱动能力，使用了2片（　）。","a":"C","e":"单片机P2口和P3口共16根I/O线控制16根行线，经2片74LS244驱动。","o":["反相器74LS04","8位锁存器74LS373","8位三态缓冲器74LS244","3/8译码器74LS138"]},{"ch":9,"chName":"综合应用实例","type":"single","no":13,"q":"16×16点阵显示器列驱动电路选用2片3/8线译码器74LS138，其作用是（　）","a":"C","e":"2片74LS138可生成16根列选通线，也可用1片4/16线译码器74LS154实现；列选通信号用于逐列扫描。","o":["增强行驱动电流","进行电平转换","用较少I/O口生成16根列选通信号线","锁存显示数据"]},{"ch":9,"chName":"综合应用实例","type":"single","no":14,"q":"16×16点阵电路中，2片74LS138的地址输入端A、B、C并接，分别由（　）控制。","a":"B","e":"74LS138(1)的G1由P1.3控制、74LS138(2)的G1由P1.4控制，通过其高低电平选择选通哪一片译码器。","o":["P2.0、P2.1、P2.2","P1.0、P1.1、P1.2","P3.0、P3.1、P3.2","P1.3、P1.4、P1.5"]},{"ch":9,"chName":"综合应用实例","type":"single","no":15,"q":"用取模软件为16×16点阵汉字取模时，一般需要设置（　）","a":"A","e":"如Zimo21软件设置“纵向取模”“C51格式”，得到程序中供列扫描使用的字模数组。","o":["纵向取模、C51格式","随机取模","横向取模、汇编格式","只取低8位"]},{"ch":9,"chName":"综合应用实例","type":"single","no":16,"q":"简易打字游戏机采用（　）作为显示模块，采用3×4矩阵式键盘作为输入模块。","a":"D","e":"LCD1602可显示2行、每行16个字符，采用8线连接，P1口接数据线，P3.0～P3.2控制RS、R/W、E。","o":["LED数码管","8×8点阵","7段数码管","LCD1602字符型液晶模块"]},{"ch":9,"chName":"综合应用实例","type":"single","no":17,"q":"简易打字游戏机中，产生0～9随机数采用的方法可以是（　）","a":"D","e":"教材实例采用第二种方法：在等待按键的过程中用250μs计数，按键时刻的不确定性形成随机种子。","o":["读取DS18B20","只靠软件延时","查字形表","调用rand()/srand()函数或利用定时器/计数器中断计数"]},{"ch":9,"chName":"综合应用实例","type":"single","no":18,"q":"LCD1602内部CGRAM能够自编（　）个5×7点阵字符，可用于显示游戏Logo等特殊字符。","a":"C","e":"字符型LCD内置160个5×7点阵字符，并可用CGRAM自定义8个字符；CGRAM地址命令字A7A6=01。","o":["160","16","8","4"]},{"ch":9,"chName":"综合应用实例","type":"single","no":19,"q":"DS18B20数字温度传感器采用3引脚TO-92封装，其引脚及数据线要求是（　）","a":"C","e":"1-Wire单总线接口，DQ需接4.7kΩ上拉电阻；实例中单片机P3.7引脚与DQ连接。","o":["VCC、GND、CLK","SDA、SCL、GND","GND、DQ（开漏，需上拉电阻）、VDD","RXD、TXD、GND"]},{"ch":9,"chName":"综合应用实例","type":"single","no":20,"q":"DS18B20的测量温度范围和分辨率选择为（　）","a":"D","e":"上电默认12位分辨率；9、10、11、12位对应温度增量0.5℃、0.25℃、0.125℃、0.0625℃。","o":["-55℃～+125℃，只能12位","0～100℃，8位固定","-20℃～+85℃，16位","-55℃～+125℃，9～12位可选"]},{"ch":9,"chName":"综合应用实例","type":"judge","no":1,"q":"数字钟采用8个共阴极LED动态显示，段选码经74LS245驱动，位选码由P2口控制。（　）","a":"T","e":"显示格式为hh-mm-ss，主函数循环调用扫描显示、时间修改与闹钟判断函数。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":2,"q":"数字钟中按键SWITCH和SET采用外部中断编程，其余3个按键采用查询方式。（　）","a":"T","e":"SWITCH接INT0实现闹钟开关，SET接INT1进入设置闹钟状态。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":3,"q":"数字钟中T0设高优先级、外部中断设低优先级，可实现两级中断嵌套。（　）","a":"T","e":"低优先级中断可被高优先级中断。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":4,"q":"在多个函数或中断中调用的函数，若可能同时被调用，应定义为重入函数（reentrant）。（　）","a":"T","e":"如数字钟的ledscan()、交通灯的ledscan()和time50ms()均采用reentrant。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":5,"q":"交通灯系统中，一个方向的绿灯亮50s后立即转为红灯。（　）","a":"F","e":"绿灯亮50s后还要绿灯闪烁3s、黄灯亮2s（共55s），随后才转红灯，此时另一方向转绿灯。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":6,"q":"按下紧急情况按键时，交通灯两方向均转红灯并持续20s；按下特殊情况按键时，南北方向通行10s。（　）","a":"T","e":"处理结束后系统继续正常工作循环。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":7,"q":"16×16点阵显示器需要由单片机直接提供16根行线和16根列线的全部电流，无需驱动电路。（　）","a":"F","e":"单片机难以提供足够的电流和I/O口，必须设计行驱动（74LS244）和列驱动（74LS138等）电路。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":8,"q":"16×16点阵显示程序中，采用逐列扫描法，变量col从0递增到15完成一屏显示扫描。（　）","a":"T","e":"选通每一列时向行控制端口送入行显示值，数组tab1[]、tab2[]分别存储低8位（P2口）和高8位（P3口）行值。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":9,"q":"DS18B20每个器件都有独一无二的序列号，温度测量结果以二进制补码形式存储。（　）","a":"T","e":"测得的温度大于0时符号位为0，数值乘以0.0625即可；小于0时需先取反加1再乘0.0625。"},{"ch":9,"chName":"综合应用实例","type":"judge","no":10,"q":"DS18B20与单片机之间采用1-Wire单总线协议，数据和命令的传输以低位在先的串行方式进行。（　）","a":"T","e":"每次传输由主机主动启动写时序；需回送数据时主机写命令后再启动读时序。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":1,"q":"数字钟用8个＿＿＿＿极LED显示时间，格式为＿＿＿＿；P1口经＿＿＿＿驱动段选码，P2口控制位选码。","a":"共阴；hh-mm-ss（时-分-秒）；74LS245","e":"闹钟指示灯由P3.1控制，蜂鸣器由P3.0控制。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":2,"q":"数字钟系统中，SWITCH接外部中断＿＿＿＿，SET接外部中断＿＿＿＿，INC_h、INC_f、QUIT分别接P3.4～P3.6，采用＿＿＿＿方式编程。","a":"0；1；查询","e":"SWITCH实现闹钟开关，SET进入设置闹钟状态，设置后按QUIT退出。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":3,"q":"数字钟用定时器T0的工作方式＿实现50ms定时，用＿＿＿＿方式编程，中断＿＿＿＿次即为1s。","a":"1；中断；20","e":"程序中T0设高优先级、2个外部中断设低优先级，实现2级中断嵌套。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":4,"q":"倒计时交通灯中红灯持续＿＿＿＿s，绿灯持续50s，绿灯闪烁＿＿＿＿s，黄灯亮2s。","a":"55；3","e":"50+3+2=55s，与另一方向红灯时间相等，两方向同时归零再切换。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":5,"q":"交通灯系统有＿＿＿＿个运行状态，状态1～3为东西方向红灯、南北方向绿灯及绿闪、黄灯；状态4～6方向相反，状态＿＿＿＿后回到状态1循环。","a":"6；6","e":"外部中断0处理紧急情况（全红20s），外部中断1处理特殊情况（南北通行10s）。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":6,"q":"16×16点阵显示器由＿＿＿＿片8×8点阵模块拼接，行驱动采用2片＿＿＿＿，列驱动采用2片3/8线译码器＿＿＿＿（或1片74LS154）。","a":"4；74LS244；74LS138","e":"单片机P2、P3口共16根线控行线，P1.0～P1.2接两片译码器的地址端，P1.3、P1.4控制两片译码器的G1选通。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":7,"q":"简易打字游戏机采用LCD1602显示模块和＿＿＿＿矩阵式键盘（共12个按键）；具有＿＿＿＿s倒计时功能，按正确得1分。","a":"3×4；90","e":"K0～K9为数字键，K10为开始键，K11为退出键，由P2口控制。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":8,"q":"LCD1602内部CGRAM可自编＿＿＿＿个5×7点阵字符；设置CGRAM地址的命令字中A7A6=＿＿＿＿。","a":"8；01","e":"A5A4A3对应DDRAM字符代码，A2A1A0对应字模的第1～8行。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":9,"q":"DS18B20采用3引脚TO-92封装，引脚为GND、＿＿＿＿和VDD，其中数据引脚为＿＿＿＿，需外接＿＿＿＿上拉电阻。","a":"DQ；DQ；4.7kΩ","e":"实例中单片机P3.7与DS18B20的数据线连接，无需其他外部元器件即可测温。"},{"ch":9,"chName":"综合应用实例","type":"blank","no":10,"q":"DS18B20的12位分辨率对应温度增量为＿＿＿＿℃；-55℃～+125℃范围内上电默认分辨率为＿＿＿＿位；其启动温度转换的命令代码为＿＿＿＿H。","a":"0.0625；12；44","e":"读暂存器温度值命令为BEH，写暂存器为4EH，跳过ROM为CCH。"},{"ch":9,"chName":"综合应用实例","type":"short","no":1,"q":"简述数字钟系统的功能要求、硬件组成及软件设计思路。","a":"功能要求：①显示当前时间；②手动修改时间；③手动开启/关闭闹钟并有状态指示灯；④手动设置闹钟，到点报警5s。硬件组成：51单片机最小系统；显示模块为8个共阴极LED（P1口经74LS245送段选码、P2口送位选码，显示hh-mm-ss）；闹钟指示灯接P3.1，闹钟报警蜂鸣器接P3.0；5个独立式按键接P3.2～P3.6（SWITCH、SET、INC_h、INC_f、QUIT）。软件：主函数完成T0、中断等初始化后，无限循环调用LED扫描显示函数、时间调节修改函数和闹钟判断报警函数；SWITCH、SET采用外部中断（INT0、INT1），其余3键查询方式；T0工作方式1定时50ms、中断20次为1s，T0设高优先级、外部中断设低优先级实现二级嵌套；ledscan()在main和中断中都被调用，需用reentrant定义为重入函数。","e":"按“要求—硬件模块—软件结构（主循环、中断、定时、重入函数）”组织答案。"},{"ch":9,"chName":"综合应用实例","type":"short","no":2,"q":"简述倒计时交通灯的工作原理和控制过程。","a":"系统上电后南北方向绿灯亮、东西方向红灯亮，南北从50s、东西从55s开始倒计时；正常通行分6个状态循环：状态1～3为东西红灯55s，南北绿灯50s→绿灯闪烁3s（倒计时3s）→黄灯2s（倒计时2s），两方向同时归零；状态4～6方向相反：南北红灯55s，东西绿灯50s→绿闪3s→黄灯2s。之后不断重复。按键S1接INT0，按下表示紧急情况：两方向均转红灯并持续20s，都从20s倒计时，结束后恢复正常；S2接INT1，按下表示特殊情况：南北绿灯、东西红灯，持续10s，都从10s倒计时，结束后恢复。硬件上6个数码管模拟交通灯由P0口灌电流控制（低电平点亮），4个动态数码管作倒计时显示（P2.0～P2.3位选，P1经74LS245段选）；程序以1s为基准、采用减1计数，ledscan()和time50ms()定义为重入函数。","e":"先说明正常6状态循环（红55s=绿50s+闪3s+黄2s），再说明两个外部中断对应的紧急、特殊情况处理，并补充软硬件要点。"},{"ch":9,"chName":"综合应用实例","type":"short","no":3,"q":"如何用4片8×8点阵模块构成16×16点阵显示器？行、列驱动电路如何设计？显示程序怎样扫描？","a":"拼接：上面2片8×8模块行并联组成ROW0～ROW7，下面2片行并联组成ROW8～ROW15，共16根行线；左边上、下2片列并联组成COL0～COL7，右边上、下2片列并联组成COL8～COL15，共16根列线。行驱动：用单片机P2口和P3口共16根I/O线控制16根行线，经2片8位三态缓冲器74LS244驱动以增强驱动能力。列驱动：用2片3/8线译码器74LS138（或1片4/16线译码器74LS154）生成16根列选通信号；两片74LS138的地址端A、B、C并接，分别由P1.0、P1.1、P1.2控制，G1分别由P1.3、P1.4控制以选择片选。程序：采用逐列扫描法，变量col从0递增到15完成一屏扫描，选通某列时向行控制端口送行显示值（数组tab1[]、tab2[]分别存低8位P2口和高8位P3口行值）；显示内容用Zimo21等取模软件按“纵向取模、C51格式”取得字模，通过改变首地址实现移动显示。","e":"按“模块拼接（行并、列并）—行驱动（74LS244）—列驱动（74LS138/74LS154）—逐列扫描与字模”回答。"},{"ch":9,"chName":"综合应用实例","type":"short","no":4,"q":"简易打字游戏机有哪些功能？其显示、键盘模块如何连接？随机数和游戏Logo如何实现？","a":"功能：显示游戏Logo；90s倒计时；12个按键（0～9打字键、开始键、退出键）；产生0～9随机数；在90s内输入屏幕上显示的随机数，正确得1分，时间到或按退出键游戏结束，显示分数2s后回到开始画面，按开始键重新开始。硬件连接：显示采用LCD1602（2行、每行16字符），8线连接——P1口接LCD数据线，P3.0～P3.2分别控制RS、R/W、E三个控制引脚；键盘采用3×4矩阵式键盘（12键，K0～K9数字键，K10开始键，K11退出键），由P2口控制。随机数产生有两种方法：调用C51库函数rand()/srand()，或利用定时器/计数器中断计数；本实例采用后者，在等待按键过程中进行250μs计数，按键时刻的不确定性形成随机种子。游戏Logo：LCD内置160个5×7字符，另外可通过CGRAM自定义8个字符，将Logo设计成6个自编字符并写入CGRAM，再在DDRAM中写入对应字符代码显示。","e":"按“功能—LCD与键盘连接—随机数两种方法—CGRAM自定义字符”分点说明，注意LCD引脚连接与矩阵键盘的引脚分配。"},{"ch":9,"chName":"综合应用实例","type":"short","no":5,"q":"DS18B20有哪些特点？简述其初始化、读写时序，以及温度值的换算方法。","a":"特点：①1-Wire单总线接口，只需一个端口即可通信（DQ需接4.7kΩ上拉电阻），实例中接P3.7；②每个器件有独一无二的序列号；③无需外部元器件即可测温；④测温范围-55℃～+125℃；⑤分辨率可选9～12位（对应0.5℃、0.25℃、0.125℃、0.0625℃，上电默认12位）；⑥内部有温度上下限报警设置。时序：8051无硬件单总线接口，需软件模拟，且数据、命令均低位在先。初始化复位：主机将DQ拉低至少480μs（复位脉冲480～960μs）后释放为高，等待15～60μs检测DQ是否变低，变低则复位成功。写时序：主机将DQ拉低15μs后将数据位送至DQ，DS18B20在60～120μs内接收，之后释放DQ并保持至少1μs恢复时间。读时序：主机将DQ拉低1μs以上再置高启动读，等待15μs后读取DQ上的数据，读完等待至少45μs，每位间保持至少1μs恢复时间。命令：44H启动温度转换，BEH读暂存器温度值，4EH写暂存器，48H复制暂存器，B8H重新调E²RAM，B4H读供电方式，CCH跳过ROM。换算：温度为二进制补码，12位结果用带5个符号位的16位表示；测得值大于0时符号位为0，数值×0.0625即实际温度；小于0时先取反加1再乘0.0625。如+125℃数字输出为07D0H；读到0191H时去掉最高4位和最低4位得19H=25℃。","e":"先列传感器特点，再按“初始化复位—写—读”给出关键时间参数，最后说明命令与正负温度换算规则。"}];
+
+const PLAN = [
+  {d:1,wd:"周一",title:"建基线 + 第1、2章（概念/硬件）",main:"先摸底定位薄弱章，再把送分的基本概念一次吃透",
+   mix:"通读40′ + 刷题90′ + 复盘50′",
+   items:[
+     {t:"快速摸底 45 题（每章 5 道单选）",why:"3 分钟看完哪几章是你真正的弱项，直接决定后面怎么排"},
+     {t:"通读第1章：单片机定义/型号差异/开发流程/Keil 生成 hex",why:"型号对比（8051/8031/8751/89C51）每年必考，做成对比表"},
+     {t:"刷第1章 45 题 + 第2章 45 题",why:"这两章是送分题，正确率必须上 85%"},
+     {t:"错题复盘：只看解析，标出错因（概念不清/记混/审题）"}
+   ],
+   foot:"今日必须产出：一张「MCS-51 型号对照表」（ROM类型/容量/是否需外扩）"},
+  {d:2,wd:"周二",title:"第3章 C51 程序设计（分值核心）",main:"一章占的分往往顶两章，值得花整晚",
+   mix:"通读60′ + 刷题90′ + 简答默写30′",
+   items:[
+     {t:"通读第3章：数据类型、存储类型 data/idata/xdata/code、位操作、运算符优先级",why:"存储类型与位地址是本章最爱挖坑的地方"},
+     {t:"单选 20 题限时 15 分钟做完",why:"练手感也练速度，单选平均 45 秒/题"},
+     {t:"判断 + 填空 20 题",why:"填空考的是细节记忆，最容易被忽略"},
+     {t:"第3章 5 道简答：先口述再默写关键词"},
+     {t:"错题复盘"}
+   ],
+   foot:"若今天正确率仍 <60%，明天加 20 分钟重看第3章存储类型部分"},
+  {d:3,wd:"周三",title:"第4章 定时器/计数器 + 第5章 中断系统",main:"两章强相关，一起学效率最高",
+   mix:"通读60′ + 刷题90′ + 计算专项30′",
+   items:[
+     {t:"通读第4章：TMOD/TCON 位定义、4 种工作方式、初值计算公式",why:"方式0/1/2 的区别和初值计算是必考计算题"},
+     {t:"通读第5章：IE/IP、5 个中断源、中断响应与嵌套、中断服务函数写法"},
+     {t:"刷第4章 45 题 + 第5章 45 题"},
+     {t:"计算专项：11.0592MHz 与 12MHz 下，方式1 定时 50ms 的初值各算 3 遍",why:"手算到能背下来，考试直接写"},
+     {t:"错题复盘"}
+   ],
+   foot:"今日必须产出：TMOD 四位功能 + 初值公式 X=2^n−t/T 的默写卡"},
+  {d:4,wd:"周四",title:"第6章 人机交互 + 第7章 串行口通信",main:"键盘显示是代码题高发区，串口是计算题高发区",
+   mix:"通读60′ + 刷题90′ + 计算专项30′",
+   items:[
+     {t:"通读第6章：独立/矩阵键盘扫描、数码管动态扫描与段码、LCD1602 时序"},
+     {t:"通读第7章：SCON 各位、方式0–3 帧格式、波特率计算、SBUF/TI/RI"},
+     {t:"刷第6章 45 题 + 第7章 45 题"},
+     {t:"计算专项：11.0592MHz 下串口方式1 波特率 9600 的初值（TH1=0xFD）手算 3 遍"},
+     {t:"错题复盘"}
+   ],
+   foot:"今天最容易崩：波特率公式与定时器初值混用。把两个公式写在同一张纸上并排记"},
+  {d:5,wd:"周五",title:"第8章 A/D·D/A + 第9章 综合应用 + 第一轮错题总刷",main:"收尾新章节，第一次把错题本清一遍",
+   mix:"通读40′ + 刷题80′ + 错题总刷60′",
+   items:[
+     {t:"通读第8章：ADC0809/DAC0832、分辨率与最小分辨电压计算、转换时间"},
+     {t:"通读第9章：典型综合案例的接口分配思路（不必抠细节）"},
+     {t:"刷第8章 45 题 + 第9章 45 题"},
+     {t:"错题本全刷一遍（只做错题，不做新题）",why:"错题重做一遍的正确率，才是你这周真实水平"},
+     {t:"看统计：把正确率 <60% 的章节记下来，作为明天的唯一重点"}
+   ],
+   foot:"今晚不要熬过 23:30，D6/D7 靠状态而不是靠时长"},
+  {d:6,wd:"周六",title:"错题专攻 + 薄弱章补漏",main:"今天不碰新题，全部时间给错题",
+   mix:"错题重做90′ + 薄弱章二刷60′ + 背诵40′",
+   items:[
+     {t:"错题本按错误次数排序，错 2 次以上的题全部重做",why:"错两次说明不是笔误，是知识缺口"},
+     {t:"对正确率 <60% 的章节，二刷该章全部单选 + 判断"},
+     {t:"背诵：填空/简答高频点默写（从错题里挑，不要背整本书）"},
+     {t:"整理一张「考前必看 20 条」：全是自己错过的点"}
+   ],
+   foot:"今天允许错，但不允许同一道题错第三次"},
+  {d:7,wd:"周日",title:"限时模拟 + 最终扫描",main:"只用一套题检测，其余时间给错题和背诵",
+   mix:"限时模考90′ + 复盘60′ + 终扫40′",
+   items:[
+     {t:"模拟考：全部章节 + 随机 + 90 题，限时 90 分钟，中途不看解析",why:"练的是节奏：单选40秒、判断20秒、填空1分钟"},
+     {t:"模考错题逐题过解析，并加入错题本"},
+     {t:"错题本 Top20 +「考前必看 20 条」再过一遍"},
+     {t:"简答题口述：随机抽 10 道，出声讲一遍要点"},
+     {t:"睡前只看错题本，不做任何新题"}
+   ],
+   foot:"考前一小时只看「考前必看 20 条」，别翻书，翻书只会打乱记忆"}
+];
+
+const TYPE_LABEL = {single:"单选", multi:"多选", judge:"判断", blank:"填空", short:"简答"};
+const LS = {
+  wrong:"mcu_wrong_v1", prog:"mcu_prog_v1", banks:"mcu_banks_v1",
+  plan:"mcu_plan_v1", exam:"mcu_exam_v1", budget:"mcu_budget_v1"
+};
+const load = (k, def) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? def; } catch(e){ return def; } };
+const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+
+/* 状态 */
+let banks = [];              // [{name, qs:[]}]
+let wrong = load(LS.wrong, {});   // id -> {q, n, last, ts}
+let prog = load(LS.prog, {total:{a:0,c:0}, byCh:{}, day:{}});
+let S = { qs:[], i:0, answered:false, right:0, done:0, mode:"practice" };
+
+/* ================= 工具 ================= */
+const ymd = dt => dt.getFullYear() + "-" + String(dt.getMonth()+1).padStart(2,"0") + "-" + String(dt.getDate()).padStart(2,"0");
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const qid = (bankName, q) => bankName + "|" + q.ch + "|" + q.type + "|" + q.no;
+function chLabel(q){ return "第" + q.ch + "章 " + (q.chName || ""); }
+
+/* ================= 初始化题库 ================= */
+function initBanks(){
+  const custom = load(LS.banks, []);
+  banks = [{name:"单片机基础与应用（内置 405 题）", qs:BANK_MCU, builtin:true}].concat(custom);
+}
+initBanks();
+
+/* ================= 倒计时 ================= */
+function initExamDate(){
+  const saved = localStorage.getItem(LS.exam);
+  const inp = document.getElementById("examDate");
+  let d = saved;
+  if(!d){
+    const t = new Date(); t.setDate(t.getDate() + 7);   // 默认：7 天后考试
+    d = ymd(t);
+  }
+  inp.value = d;
+  localStorage.setItem(LS.exam, d);
+  document.getElementById("examDateTxt").textContent = d.replace(/-/g,"/");
+  tick();
+  inp.addEventListener("change", () => { localStorage.setItem(LS.exam, inp.value); document.getElementById("examDateTxt").textContent = inp.value.replace(/-/g,"/"); tick(); renderPlan(); });
+}
+function tick(){
+  const ex = new Date(localStorage.getItem(LS.exam) + "T00:00:00");
+  const now = new Date(); now.setHours(0,0,0,0);
+  const dd = Math.max(0, Math.round((ex - now) / 86400000));
+  document.getElementById("daysLeft").textContent = dd;
+  document.getElementById("daysLeft").dataset.days = dd;
+}
+
+/* ================= 视图切换 ================= */
+document.getElementById("tabs").addEventListener("click", e => {
+  const b = e.target.closest("button[data-view]"); if(!b) return;
+  document.querySelectorAll("#tabs button").forEach(x => x.classList.toggle("on", x === b));
+  ["plan","practice","wrong","stats","import"].forEach(v =>
+    document.getElementById("view-" + v).classList.toggle("hide", v !== b.dataset.view));
+  if(b.dataset.view === "wrong") renderWrong();
+  if(b.dataset.view === "stats") renderStats();
+  if(b.dataset.view === "import") renderBankList();
+  if(b.dataset.view === "practice") renderSetup();
+});
+
+/* ================= 计划 ================= */
+function renderPlan(){
+  const budget = document.getElementById("budget").value;
+  const done = load(LS.plan, {});
+  const todayIdx = 1; // 从今天算第 1 天
+  const today = new Date(); today.setHours(0,0,0,0);
+  const html = PLAN.map(p => {
+    const day = new Date(today.getTime() + (p.d - 1) * 86400000);
+    const ds = (day.getMonth()+1) + "/" + day.getDate();
+    const isToday = p.d === todayIdx;
+    const low = budget === "1.5";
+    const items = p.items.map((it, i) => {
+      const k = "d" + p.d + "-" + i;
+      const ck = done[k] ? "checked" : "";
+      return `<label class="todo"><input type="checkbox" data-k="${k}" ${ck}>
+        <span class="${done[k]?"done":""}">${esc(it.t)}${it.why?`<span class="why">↳ ${esc(it.why)}</span>`:""}</span></label>`;
+    }).join("");
+    return `<div class="day ${isToday?"today":""}">
+      <div class="day-head">
+        <span class="day-tag">D${p.d}</span>
+        <span class="day-title">${esc(p.title)}</span>
+        <span class="day-date">${ds} ${p.wd}${isToday?" · 今天":""}</span>
+      </div>
+      <div class="day-mix">${esc(low ? "低配 90′：通读20′ + 刷题45′ + 复盘25′（跳过标 ↳ 的延伸任务）" : p.mix)} · ${esc(p.main)}</div>
+      ${items}
+      <div class="day-foot">${esc(p.foot)}</div>
+    </div>`;
+  }).join("");
+  document.getElementById("planList").innerHTML = html;
+  document.querySelectorAll("#planList input[type=checkbox]").forEach(cb => {
+    cb.addEventListener("change", () => {
+      const d = load(LS.plan, {}); d[cb.dataset.k] = cb.checked; save(LS.plan, d);
+      cb.nextElementSibling.classList.toggle("done", cb.checked);
+    });
+  });
+}
+document.getElementById("budget").value = load(LS.budget, "3");
+document.getElementById("budget").addEventListener("change", e => { save(LS.budget, e.target.value); renderPlan(); });
+
+/* ================= 刷题设置 ================= */
+let curBank = 0, curCh = "all", curType = "all";
+function renderSetup(){
+  const bs = document.getElementById("bankSel");
+  bs.innerHTML = banks.map((b,i) => `<option value="${i}">${esc(b.name)}（${b.qs.length} 题）</option>`).join("");
+  bs.value = curBank;
+  const chs = [...new Set(banks[curBank].qs.map(q => q.ch))].sort((a,b)=>a-b);
+  const cs = document.getElementById("chSel");
+  cs.innerHTML = `<option value="all">全部章节</option>` + chs.map(c => {
+    const nm = (banks[curBank].qs.find(q => q.ch === c) || {}).chName || "";
+    return `<option value="${c}">第${c}章 ${esc(nm)}</option>`;
+  }).join("");
+  cs.value = curCh === "all" ? "all" : String(curCh);
+  const types = ["all","single","multi","judge","blank","short"];
+  document.getElementById("typePills").innerHTML = types.map(t => {
+    const n = banks[curBank].qs.filter(q => (curCh==="all"||q.ch==curCh) && (t==="all"||q.type===t)).length;
+    return `<button class="pill ${curType===t?"on":""}" data-t="${t}">${t==="all"?"全部题型":TYPE_LABEL[t]} ${n}</button>`;
+  }).join("");
+  document.getElementById("typePills").querySelectorAll(".pill").forEach(p => {
+    p.addEventListener("click", () => { curType = p.dataset.t; renderSetup(); });
+  });
+}
+document.getElementById("bankSel").addEventListener("change", e => { curBank = +e.target.value; curCh = "all"; curType="all"; renderSetup(); });
+document.getElementById("chSel").addEventListener("change", e => { curCh = e.target.value === "all" ? "all" : +e.target.value; renderSetup(); });
+
+function buildPool(){
+  const qs = banks[curBank].qs.filter(q => (curCh==="all"||q.ch===curCh) && (curType==="all"||q.type===curType));
+  let pool = qs.slice();
+  const order = document.getElementById("orderSel").value;
+  const cnt = +document.getElementById("cntSel").value;
+  if(order === "rand") pool.sort(() => Math.random() - .5);
+  if(cnt > 0) pool = pool.slice(0, cnt);
+  return pool;
+}
+document.getElementById("startBtn").addEventListener("click", () => {
+  const pool = buildPool();
+  if(!pool.length) return alert("这个筛选下没有题目");
+  startSession(pool, "practice");
+});
+document.getElementById("probeBtn").addEventListener("click", () => {
+  const all = banks[curBank].qs.filter(q => q.type === "single");
+  const byCh = {};
+  all.forEach(q => (byCh[q.ch] = byCh[q.ch] || []).push(q));
+  let pool = [];
+  Object.keys(byCh).forEach(c => { pool = pool.concat(byCh[c].sort(() => Math.random()-.5).slice(0,5)); });
+  pool.sort((a,b) => a.ch - b.ch);
+  startSession(pool, "probe");
+});
+document.getElementById("wrongStartBtn").addEventListener("click", () => startWrongSession());
+document.getElementById("wReBtn").addEventListener("click", () => startWrongSession());
+
+function startWrongSession(){
+  const arr = Object.values(wrong);
+  if(!arr.length) return alert("错题本是空的，先去刷题吧");
+  const qs = arr.sort((a,b) => b.n - a.n).map(w => w.q);
+  startSession(qs, "wrong");
+}
+
+function startSession(qs, mode){
+  const old = document.getElementById("resultCard"); if(old) old.remove();
+  S = {qs, i:0, answered:false, right:0, done:0, mode};
+  document.getElementById("setupCard").classList.add("hide");
+  document.getElementById("quizCard").classList.remove("hide");
+  renderQuestion();
+}
+document.getElementById("exitBtn").addEventListener("click", () => {
+  document.getElementById("quizCard").classList.add("hide");
+  document.getElementById("setupCard").classList.remove("hide");
+  renderSetup();
+});
+
+/* ================= 答题渲染 ================= */
+function renderQuestion(){
+  const q = S.qs[S.i];
+  S.answered = false;
+  document.getElementById("qMeta").innerHTML =
+    `<span class="badge ch">${esc(chLabel(q))}</span><span class="badge">${TYPE_LABEL[q.type]||"题"}</span>
+     <span>第 ${S.i+1} / ${S.qs.length} 题</span>`;
+  const pc = S.done ? Math.round(S.right / S.done * 100) : 0;
+  document.getElementById("qScore").textContent = S.done ? `本次 ${S.done} 题 · 正确率 ${pc}%` : "本次 0 题";
+  document.getElementById("qMeter").style.width = (S.i / S.qs.length * 100) + "%";
+  document.getElementById("qStem").textContent = q.q;
+  document.getElementById("qFb").innerHTML = "";
+  document.getElementById("qSelf").innerHTML = "";
+  document.getElementById("nextBtn").textContent = S.i === S.qs.length - 1 ? "完成练习" : "下一题";
+  document.getElementById("nextBtn").disabled = true;
+  const body = document.getElementById("qBody");
+  body.innerHTML = "";
+
+  if(q.type === "single" || q.type === "multi"){
+    const multi = q.type === "multi";
+    const sel = new Set();
+    (q.o || []).forEach((opt, idx) => {
+      const k = "ABCD"[idx];
+      const b = document.createElement("button");
+      b.className = "opt"; b.dataset.k = k;
+      b.innerHTML = `<span class="k">${k}</span><span>${esc(opt)}</span>`;
+      b.addEventListener("click", () => {
+        if(S.answered) return;
+        if(multi){
+          if(sel.has(k)) sel.delete(k); else sel.add(k);
+          b.classList.toggle("sel", sel.has(k));
+        } else {
+          body.querySelectorAll(".opt").forEach(x => x.classList.remove("sel"));
+          b.classList.add("sel");
+          judgeObjective(q, k);
+        }
+      });
+      body.appendChild(b);
+    });
+    if(multi){
+      const sub = document.createElement("button");
+      sub.className = "btn primary"; sub.textContent = "提交答案";
+      sub.style.marginTop = "6px";
+      sub.addEventListener("click", () => {
+        if(S.answered || !sel.size) return;
+        judgeObjective(q, [...sel].sort().join(""));
+      });
+      body.appendChild(sub);
+    }
+  } else if(q.type === "judge"){
+    [["T","正确 √"],["F","错误 ×"]].forEach(([k, label]) => {
+      const b = document.createElement("button");
+      b.className = "opt"; b.dataset.k = k;
+      b.innerHTML = `<span class="k">${k === "T" ? "√" : "×"}</span><span>${label}</span>`;
+      b.addEventListener("click", () => { if(!S.answered) judgeObjective(q, k); });
+      body.appendChild(b);
+    });
+  } else {
+    // 填空 / 简答：手写后自评
+    const ta = document.createElement("textarea");
+    ta.placeholder = q.type === "blank" ? "在这里填你的答案（可只写关键词），再对照参考答案自评" : "先写下你的答题要点，再展开参考答案自评";
+    ta.style.minHeight = q.type === "blank" ? "80px" : "130px";
+    body.appendChild(ta);
+    const btn = document.createElement("button");
+    btn.className = "btn primary"; btn.style.marginTop = "10px";
+    btn.textContent = "对照参考答案";
+    btn.addEventListener("click", () => {
+      if(S.answered) return;
+      showAnswerBox(q, ta.value.trim());
+    });
+    body.appendChild(btn);
+    body._ta = ta;
+  }
+}
+
+function showAnswerBox(q, mine){
+  S.answered = true;
+  document.getElementById("nextBtn").disabled = false;
+  document.getElementById("qFb").innerHTML = `<div class="fb ok" style="background:#f8fafd;border-color:var(--line)">
+    <span class="t" style="color:var(--sub)">参考答案</span>${esc(q.a)}
+    ${q.e ? `<div class="ans"><b>解析：</b>${esc(q.e)}</div>` : ""}
+  </div>`;
+  document.getElementById("qSelf").innerHTML =
+    `<button class="btn primary" id="selfOk">我答对了</button>
+     <button class="btn ghost" id="selfBad">我答错了</button>`;
+  document.getElementById("selfOk").addEventListener("click", () => settle(q, true, mine));
+  document.getElementById("selfBad").addEventListener("click", () => settle(q, false, mine));
+}
+
+function judgeObjective(q, picked){
+  S.answered = true;
+  const right = String(q.a).replace(/[^A-Z]/g,"") === String(picked).replace(/[^A-Z]/g,"") ||
+                (q.type === "judge" && picked === q.a);
+  const body = document.getElementById("qBody");
+  body.querySelectorAll(".opt").forEach(b => {
+    b.disabled = true;
+    const k = b.dataset.k;
+    const ans = String(q.a).replace(/[^A-Z]/g,"");
+    if(q.type === "single" || q.type === "multi"){
+      if(ans.includes(k)) b.classList.add("right");
+      if(k === picked && !ans.includes(k)) b.classList.add("wrong");
+    } else {
+      if(k === q.a) b.classList.add("right");
+      if(k === picked && k !== q.a) b.classList.add("wrong");
+    }
+  });
+  const fb = document.getElementById("qFb");
+  fb.innerHTML = `<div class="fb ${right?"ok":"bad"}">
+    <span class="t">${right ? "✓ 答对了" : "✗ 答错了"}</span>
+    ${right ? "" : `你的答案：<b>${esc(picked)}</b> ｜ 正确答案：<b>${esc(q.a)}</b>`}
+    ${q.e ? `<div class="ans"><b>解析：</b>${esc(q.e)}</div>` : ""}
+  </div>`;
+  settle(q, right, picked);
+}
+
+function settle(q, right, mine){
+  const id = qid(banks[curBank].name, q);
+  S.done++; if(right) S.right++;
+  // 进度统计
+  prog.total.a++; if(right) prog.total.c++;
+  const key = "ch" + q.ch;
+  prog.byCh[key] = prog.byCh[key] || {a:0,c:0};
+  prog.byCh[key].a++; if(right) prog.byCh[key].c++;
+  const today = ymd(new Date());
+  prog.day[today] = prog.day[today] || {a:0,c:0};
+  prog.day[today].a++; if(right) prog.day[today].c++;
+  save(LS.prog, prog);
+  // 错题本
+  if(right){
+    if(wrong[id]) { /* 做对了仍保留，靠「已掌握」手动移除，避免反复进出 */ }
+  } else {
+    const w = wrong[id] || {q, n:0};
+    w.q = q; w.n++; w.last = String(mine || "").slice(0,60); w.ts = Date.now();
+    wrong[id] = w;
+    save(LS.wrong, wrong);
+  }
+  updateWrongCnt();
+  document.getElementById("qSelf").innerHTML = "";
+  document.getElementById("nextBtn").disabled = false;
+  const pc = Math.round(S.right / S.done * 100);
+  document.getElementById("qScore").textContent = `本次 ${S.done} 题 · 正确率 ${pc}%`;
+  document.getElementById("qMeter").style.width = ((S.i+1) / S.qs.length * 100) + "%";
+}
+
+document.getElementById("nextBtn").addEventListener("click", () => {
+  if(!S.answered) return;
+  if(S.i === S.qs.length - 1) return finishSession();
+  S.i++; renderQuestion();
+});
+
+function finishSession(){
+  const pc = S.done ? Math.round(S.right/S.done*100) : 0;
+  const wrongN = S.done - S.right;
+  document.getElementById("quizCard").classList.add("hide");
+  document.getElementById("setupCard").classList.remove("hide");
+  const card = document.getElementById("setupCard");
+  const tips = pc >= 85 ? "这章基本稳了，明天只需过一遍错题。"
+    : pc >= 60 ? "及格线附近：把这批错题的解析抄一遍，明天同类题再刷 20 道。"
+    : "低于 60%：别再做新题，回课本把这一节通读一遍，明天只做这章的判断和填空打地基。";
+  const html = `<div class="card" style="background:linear-gradient(180deg,#f7f9ff,#fff);border-color:#c8d5fb">
+    <h2>本次结果</h2>
+    <p class="hint">共 ${S.done} 题 · 答对 ${S.right} · 答错 ${wrongN} · 正确率 <b style="color:${pc>=60?"var(--ok)":"var(--bad)"}">${pc}%</b></p>
+    <div class="note">${tips}${wrongN?` 错题已自动收进错题本（${wrongN} 道）。`:""}</div>
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="goWrong">去错题本看解析</button>
+      <button class="btn ghost" id="agoSetup">再练一组</button>
+    </div></div>`;
+  card.insertAdjacentHTML("beforebegin", html);
+  const box = card.previousElementSibling;
+  box.id = "resultCard";
+  document.getElementById("goWrong").addEventListener("click", () => { box.remove(); document.querySelector('#tabs button[data-view="wrong"]').click(); });
+  document.getElementById("agoSetup").addEventListener("click", () => { box.remove(); renderSetup(); });
+  renderSetup();
+}
+
+/* ================= 错题本 ================= */
+function updateWrongCnt(){ document.getElementById("wrongCnt").textContent = Object.keys(wrong).length; }
+
+function renderWrong(){
+  updateWrongCnt();
+  const sel = document.getElementById("wChSel");
+  const chs = [...new Set(Object.values(wrong).map(w => w.q.ch))].sort((a,b)=>a-b);
+  const prev = sel.value || "all";
+  sel.innerHTML = `<option value="all">全部章节</option>` + chs.map(c => `<option value="${c}">第${c}章</option>`).join("");
+  sel.value = chs.map(String).includes(prev) ? prev : "all";
+  const list = document.getElementById("wrongList");
+  let arr = Object.entries(wrong).map(([id,w]) => ({id, ...w}));
+  if(sel.value !== "all") arr = arr.filter(w => String(w.q.ch) === sel.value);
+  arr.sort((a,b) => b.n - a.n || a.q.ch - b.q.ch);
+  if(!arr.length){
+    list.innerHTML = `<div class="empty">还没有错题。去「刷题」练一组，答错的会自动出现在这里。</div>`;
+    return;
+  }
+  list.innerHTML = arr.map(w => {
+    const q = w.q;
+    const mine = q.type === "blank" || q.type === "short" ? (w.last || "（未写）") : (w.last || "—");
+    return `<div class="wq">
+      <div class="wq-top">
+        <div class="wq-t"><span class="badge ch">第${q.ch}章</span><span class="badge">${TYPE_LABEL[q.type]||"题"}</span>${esc(q.q)}</div>
+        <span class="wq-n">错 ${w.n} 次</span>
+      </div>
+      <div class="wq-a">你的答案：<s>${esc(mine)}</s> ｜ 正确答案：<b>${esc(q.a)}</b>
+        ${q.e ? `<div style="margin-top:5px">解析：${esc(q.e)}</div>` : ""}</div>
+      <div class="wq-btns">
+        <button class="btn primary tiny" data-redo="${esc(w.id)}">重做这题</button>
+        <button class="btn ghost tiny" data-master="${esc(w.id)}">已掌握，移出</button>
+      </div>
+    </div>`;
+  }).join("");
+  list.querySelectorAll("[data-redo]").forEach(b => b.addEventListener("click", () => {
+    const w = wrong[b.dataset.redo];
+    document.querySelector('#tabs button[data-view="practice"]').click();
+    startSession([w.q], "wrong");
+  }));
+  list.querySelectorAll("[data-master]").forEach(b => b.addEventListener("click", () => {
+    delete wrong[b.dataset.master]; save(LS.wrong, wrong); renderWrong();
+  }));
+}
+document.getElementById("wChSel").addEventListener("change", renderWrong);
+document.getElementById("wClearBtn").addEventListener("click", () => {
+  if(confirm("清空所有错题记录？此操作不可恢复。")){ wrong = {}; save(LS.wrong, wrong); renderWrong(); }
+});
+document.getElementById("wExportBtn").addEventListener("click", () => {
+  const arr = Object.values(wrong).sort((a,b) => b.n - a.n);
+  if(!arr.length) return alert("还没有错题");
+  let txt = "单片机期末 · 错题清单（按错误次数排序）\n\n";
+  arr.forEach((w, i) => {
+    const q = w.q;
+    txt += `${i+1}. [第${q.ch}章·${TYPE_LABEL[q.type]}] 错${w.n}次\n${q.q}\n`;
+    if(q.o) q.o.forEach((o, k) => txt += "   " + "ABCD"[k] + ". " + o + "\n");
+    txt += `   正确答案：${q.a}\n`;
+    if(q.e) txt += `   解析：${q.e}\n`;
+    txt += "\n";
+  });
+  navigator.clipboard.writeText(txt).then(() => alert("已复制到剪贴板，可直接粘贴到 Word 打印"))
+    .catch(() => { const w = window.open("", "_blank"); w.document.write("<pre>" + esc(txt) + "</pre>"); });
+});
+
+/* ================= 统计 ================= */
+function renderStats(){
+  const b = banks[curBank];
+  const chs = [...new Set(b.qs.map(q => q.ch))].sort((a,b2)=>a-b2);
+  const html = chs.map(c => {
+    const nm = (b.qs.find(q => q.ch === c) || {}).chName || "";
+    const p = prog.byCh["ch"+c] || {a:0,c:0};
+    const total = b.qs.filter(q => q.ch === c).length;
+    const pc = p.a ? Math.round(p.c / p.a * 100) : 0;
+    const col = p.a === 0 ? "#c9cfdc" : pc >= 85 ? "var(--ok)" : pc >= 60 ? "#e0a52a" : "var(--bad)";
+    const tag = p.a === 0 ? "未练" : pc < 60 ? "薄弱" : pc >= 85 ? "稳" : "及格";
+    return `<div class="bar">
+      <span class="nm">第${c}章 ${esc(nm)}<em style="color:${col}">${tag}</em></span>
+      <span class="track"><i style="width:${p.a?pc:0}%;background:${col}"></i></span>
+      <span class="pc">${p.a ? pc + "%" : "—"} <span style="color:#9aa3b8">${p.a}/${total}</span></span>
+    </div>`;
+  }).join("");
+  document.getElementById("chStats").innerHTML = html;
+
+  const weak = chs.filter(c => { const p = prog.byCh["ch"+c]; return p && p.a >= 5 && p.c / p.a < 0.6; });
+  const pc = prog.total.a ? Math.round(prog.total.c / prog.total.a * 100) : 0;
+  document.getElementById("kpis").innerHTML = `
+    <div class="kpi"><div class="v">${prog.total.a}</div><div class="l">累计答题</div></div>
+    <div class="kpi"><div class="v">${pc}%</div><div class="l">总正确率</div></div>
+    <div class="kpi"><div class="v">${Object.keys(wrong).length}</div><div class="l">错题本待清</div></div>
+    <div class="kpi"><div class="v">${(prog.day[ymd(new Date())]||{a:0}).a}</div><div class="l">今日已做</div></div>`;
+  document.getElementById("statNote").innerHTML = weak.length
+    ? `<b>当前薄弱章节：</b>${weak.map(c => "第" + c + "章").join("、")}。按计划规则，明天把这几章的通读时间加倍，先刷单选+判断。`
+    : (prog.total.a ? "各章暂时没有低于 60% 的，继续保持，重心放在错题次数最多的题上。" : "还没有练习数据，先做一次「快速摸底」就有了。");
+}
+
+/* ================= 导入 ================= */
+let parsedQs = null, parsedName = "";
+const MARKS = {"一":"single","二":"judge","三":"blank","四":"short"};
+function guessType(name){
+  const n = name || "";
+  if(/多选/.test(n)) return "multi";
+  if(/判断/.test(n)) return "judge";
+  if(/填空/.test(n)) return "blank";
+  if(/简答|问答|名词|计算|论述|分析/.test(n)) return "short";
+  if(/单项|选择/.test(n)) return "single";
+  return null;
+}
+function parseText(raw){
+  // 去掉页眉页脚
+  raw = raw.replace(/^.*第\s*\d+\s*页\s*[\/／]\s*共\s*\d+\s*页.*$/gm, "");
+  raw = raw.replace(/^.*章节题库\s*第\s*\d+\s*页.*$/gm, "");
+  // 合并硬换行（Word 复制会按行断开）
+  const lines = raw.split(/\r?\n/);
+  const merged = [];
+  for(const l0 of lines){
+    const l = l0.trim();
+    if(!l){ merged.push(""); continue; }
+    if(/^\d{1,3}[.．、]\s*/.test(l) || /^[一二三四五六七八九]、/.test(l) || /^第\s*\d+\s*章/.test(l)
+       || /^[（(]?\s*[一二三四五六七八九十]+\s*[）)]/.test(l)){
+      merged.push(l);
+    } else if(merged.length) { merged[merged.length-1] += l; }
+    else merged.push(l);
+  }
+  const qs = [];
+  let ch = 1, chName = "", type = "single", cur = null;
+  const flush = () => {
+    if(!cur) return;
+    const b = cur.text.trim();
+    cur = null;
+    if(!b) return;
+    let ans = "", exp = "", head = "";
+    // 必须先匹配「参考答案：」，否则会被「答案：」抢先截断
+    let m = b.match(/参考答案[：:]\s*([\s\S]*?)\s*(?:解析|【解析】)[：:]\s*([\s\S]*)$/)
+         || b.match(/答案[：:]\s*([\s\S]*?)\s*(?:解析|【解析】)[：:]\s*([\s\S]*)$/);
+    if(m){ head = b.slice(0, b.indexOf(m[0])).trim(); ans = m[1].trim(); exp = m[2].trim(); }
+    else if((m = b.match(/参考答案[：:]\s*([\s\S]*)$/)) || (m = b.match(/答案[：:]\s*([\s\S]*)$/))){
+      head = b.slice(0, b.indexOf(m[0])).trim(); ans = m[1].trim();
+    } else { return; }   // 没有答案的题丢弃
+    head = head.replace(/\s*参\s*考\s*$/, "").replace(/\s*【解析】[\s\S]*$/, "").trim();
+    const item = {ch, chName, type, no: qs.length + 1, q: head, a: ans, e: exp};
+    if(type === "single" || type === "multi"){
+      // 找选项：候选 A 位置逐个试，必须能按 A→B→C→D 顺序连续命中才算数
+      const isDelim = ch => /[.．、]/.test(ch);
+      const cands = [];
+      for(let i = 0; i < head.length - 1; i++){
+        if(head[i] === "A" && isDelim(head[i+1])) cands.push(i);
+      }
+      let aIdx = -1, pos = null;
+      // 从右往左找候选：选项块通常是题干最后一次出现的 A./A、序列
+      for(const a of cands.slice().reverse()){
+        const p = [a]; let ok = true;
+        for(const L of "BCD"){
+          let f = -1;
+          for(let i = p[p.length-1] + 2; i < head.length - 1; i++){
+            if(head[i] === L && isDelim(head[i+1])){ f = i; break; }
+          }
+          if(f < 0){ ok = false; break; }
+          p.push(f);
+        }
+        if(ok){ aIdx = a; pos = p; break; }
+      }
+      if(aIdx < 0) return;
+      const stem = head.slice(0, aIdx).trim();
+      const rest = head.slice(aIdx).trim();
+      const shift = aIdx;
+      pos = pos.map(p => p - shift);
+      const opts = [];
+      for(let k = 0; k < 4; k++){
+        const s = pos[k] + 2, e2 = (k < 3 ? pos[k+1] : rest.length);
+        const t = rest.slice(s, e2).replace(/^[\s.．、]+/, "").trim();
+        if(t) opts.push(t);
+      }
+      if(opts.length < 2) return;
+      item.q = stem; item.o = opts;
+      item.a = (ans.match(/^[A-Da-d]{1,4}/) || [""])[0].toUpperCase();
+      if(!item.a) return;
+      if(item.a.length > 1) item.type = "multi";
+    } else if(type === "judge"){
+      item.a = /[√对对]/.test(ans) && !/^[×错]/.test(ans) ? "T" : "F";
+    }
+    qs.push(item);
+  };
+  for(const l of merged){
+    const c = l.match(/^第\s*(\d+)\s*章\s*(.*)$/);
+    if(c){ flush(); ch = +c[1]; chName = c[2].replace(/章节题库.*$/, "").trim(); type = "single"; continue; }
+    const sec = l.match(/^([一二三四五六七八九])、([^（(]*)/);
+    if(sec){
+      flush();
+      const t = guessType(sec[2]) || MARKS[sec[1]] || "single";
+      type = t; continue;
+    }
+    const qm = l.match(/^(\d{1,3})[.．、]\s*(.*)$/);
+    if(qm){ flush(); cur = {text: qm[2]}; continue; }
+    if(cur) cur.text += l;
+  }
+  flush();
+  return qs;
+}
+
+document.getElementById("parseBtn").addEventListener("click", () => {
+  const raw = document.getElementById("importBox").value.trim();
+  const name = document.getElementById("bankName").value.trim() || "我的题库";
+  const out = document.getElementById("parseOut");
+  if(!raw){ out.innerHTML = `<div class="fb bad">先粘贴题库内容</div>`; return; }
+  const qs = parseText(raw);
+  if(!qs.length){
+    out.innerHTML = `<div class="fb bad"><span class="t">没解析出题目</span>请检查：每道题以「数字.」开头，且该题内有一行「答案：」或「参考答案：」。</div>`;
+    return;
+  }
+  const cnt = {};
+  qs.forEach(q => cnt[q.type] = (cnt[q.type]||0)+1);
+  const chs = [...new Set(qs.map(q=>q.ch))];
+  out.innerHTML = `<div class="fb ok">
+    <span class="t">✓ 解析成功 ${qs.length} 题</span>
+    章节 ${chs.length} 个（${chs.map(c=>"第"+c+"章").join("、")}）｜
+    ${Object.keys(cnt).map(k => TYPE_LABEL[k] + " " + cnt[k]).join(" · ")}
+    <div class="ans" style="max-height:180px;overflow:auto"><b>第 1 题预览：</b>${esc(qs[0].q)}
+    ${qs[0].o ? "<br>" + qs[0].o.map((o,i)=>"ABCD"[i]+". "+esc(o)).join("  ") : ""}
+    <br>答案：${esc(qs[0].a)}</div>
+  </div>`;
+  parsedQs = qs; parsedName = name;
+  document.getElementById("saveBankBtn").disabled = false;
+});
+
+document.getElementById("fileIn").addEventListener("change", e => {
+  const f = e.target.files[0]; if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    let txt = String(r.result);
+    if(f.name.endsWith(".json")){
+      try{
+        const arr = JSON.parse(txt);
+        if(Array.isArray(arr) && arr.length && arr[0].q){
+          parsedQs = arr.map((q,i) => ({ch:q.ch||1, chName:q.chName||"", type:q.type||"single", no:q.no||i+1, q:q.q, o:q.o, a:q.a, e:q.e||""}));
+          parsedName = document.getElementById("bankName").value.trim() || f.name.replace(/\.json$/,"");
+          document.getElementById("parseOut").innerHTML = `<div class="fb ok"><span class="t">✓ 已载入 JSON ${parsedQs.length} 题</span>点「保存题库」即可使用</div>`;
+          document.getElementById("saveBankBtn").disabled = false;
+          return;
+        }
+      }catch(err){}
+    }
+    document.getElementById("importBox").value = txt;
+    if(!document.getElementById("bankName").value) document.getElementById("bankName").value = f.name.replace(/\.(txt|csv)$/,"");
+    document.getElementById("parseBtn").click();
+  };
+  r.readAsText(f, "utf-8");
+});
+
+document.getElementById("saveBankBtn").addEventListener("click", () => {
+  if(!parsedQs) return;
+  const list = load(LS.banks, []);
+  const exist = list.findIndex(b => b.name === parsedName);
+  const bank = {name: parsedName, qs: parsedQs};
+  if(exist >= 0) list[exist] = bank; else list.push(bank);
+  save(LS.banks, list);
+  initBanks();
+  curBank = banks.findIndex(b => b.name === parsedName);
+  document.getElementById("parseOut").innerHTML = `<div class="fb ok"><span class="t">✓ 已保存「${esc(parsedName)}」</span>共 ${parsedQs.length} 题，去「刷题」就能练了</div>`;
+  parsedQs = null;
+  document.getElementById("saveBankBtn").disabled = true;
+  renderBankList(); renderSetup();
+});
+
+function renderBankList(){
+  const list = load(LS.banks, []);
+  const box = document.getElementById("bankList");
+  if(!list.length){ box.innerHTML = `<div class="empty">还没有导入过题库。内置的《单片机基础与应用》405 题已经可以直接刷。</div>`; return; }
+  box.innerHTML = list.map((b,i) => `<div class="wq">
+    <div class="wq-top"><div class="wq-t"><b>${esc(b.name)}</b><div style="color:var(--sub);font-size:12.5px;margin-top:3px">${b.qs.length} 题 · ${[...new Set(b.qs.map(q=>q.ch))].length} 章</div></div></div>
+    <div class="wq-btns"><button class="btn ghost tiny" data-del="${i}">删除</button></div>
+  </div>`).join("");
+  box.querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", () => {
+    const l = load(LS.banks, []);
+    if(!confirm("删除题库「" + l[+btn.dataset.del].name + "」？")) return;
+    l.splice(+btn.dataset.del, 1);
+    save(LS.banks, l); initBanks(); curBank = 0; renderBankList(); renderSetup();
+  }));
+}
+
+/* ================= 键盘 ================= */
+document.addEventListener("keydown", e => {
+  if(document.getElementById("quizCard").classList.contains("hide")) return;
+  if(e.key === "Enter" && !document.getElementById("nextBtn").disabled){ e.preventDefault(); document.getElementById("nextBtn").click(); return; }
+  const map = {"1":"A","2":"B","3":"C","4":"D"};
+  if(map[e.key] && !S.answered){
+    const b = document.querySelector(`#qBody .opt[data-k="${map[e.key]}"]`);
+    if(b) b.click();
+  }
+  if((e.key === "t" || e.key === "T") && !S.answered){
+    const b = document.querySelector('#qBody .opt[data-k="T"]'); if(b) b.click();
+  }
+  if((e.key === "f" || e.key === "F") && !S.answered){
+    const b = document.querySelector('#qBody .opt[data-k="F"]'); if(b) b.click();
+  }
+});
+
+/* ================= 启动 ================= */
+initExamDate();
+renderPlan();
+renderSetup();
+initBanks();
+renderSetup();
+renderBankList();
+updateWrongCnt();
+</script>
+</body>
+</html>
