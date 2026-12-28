@@ -1,0 +1,27 @@
+name: publish-site
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/publish.yml"
+    branches:
+      - main
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download page
+        run: |
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o index.html "https://aka.doubaocdn.com/s/eQhfLa90CS"
+          wc -c index.html
+          test "$(wc -c < index.html)" -gt 200000
+      - name: Commit index.html
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add quiz site page" || echo "nothing to commit"
+          git push
