@@ -113,6 +113,24 @@ textarea{min-height:130px;line-height:1.65;resize:vertical}
 .qnav .sq.cur{outline:2.5px solid var(--brand);outline-offset:1px}
 .stem{font-size:16.5px;line-height:1.78;margin:4px 0 14px;font-weight:500;white-space:pre-wrap;word-break:break-word}
 .stem .subq{display:block;font-size:14.5px;color:#3a4760;margin-top:4px;font-weight:400}
+/* ---------- 题目笔记（番茄图标 + 小弹窗） ---------- */
+.stembox{display:flex;align-items:flex-start;gap:10px;margin:4px 0 14px}
+.stembox .stem{margin:0;flex:1;min-width:0}
+.noteBtn{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid #f6d3c7;background:#fff7f3;cursor:pointer;font-size:19px;line-height:1;display:grid;place-items:center;position:relative;transition:.15s;padding:0;box-shadow:0 2px 6px rgba(226,102,74,.10)}
+.noteBtn:hover{transform:translateY(-1px);background:#ffefe8;border-color:#eeb8a5}
+.noteBtn.on{background:#ffe8df;border-color:#e9a68f;box-shadow:0 0 0 3px rgba(233,120,90,.16)}
+.noteBtn.has::after{content:"";position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#e8583a;border:1.5px solid #fff}
+.noteBtn.sm{width:30px;height:30px;font-size:16px;box-shadow:none}
+.notePop{position:fixed;z-index:80;width:300px;background:#fffaf8;border:1px solid #f3d5c9;border-radius:14px;padding:10px 12px 9px;box-shadow:0 14px 36px rgba(70,40,30,.18),0 2px 6px rgba(70,40,30,.08)}
+.np-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;cursor:move;user-select:none;touch-action:none}
+.np-t{font-size:13px;font-weight:700;color:#b0442c;letter-spacing:.3px}
+.np-x{border:0;background:transparent;font-size:20px;line-height:1;color:#b98b7c;cursor:pointer;padding:0 3px;border-radius:6px}
+.np-x:hover{color:#b0442c;background:#ffece4}
+.notePop textarea{min-height:136px;height:136px;font-size:13.5px;line-height:1.65;padding:9px 10px;background:#fff;border:1px solid #f1d9cf;border-radius:10px;resize:vertical;display:block}
+.notePop textarea:focus{border-color:#e9a68f;box-shadow:0 0 0 3px rgba(233,120,90,.13)}
+.np-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.np-foot #npStat{font-size:11.5px;color:#a48173;line-height:1.3}
+.np-foot .btn{color:#b0442c;border-color:#f1d9cf;background:#fff;flex:none}
 .qimg{display:block;max-width:100%;max-height:430px;border:1px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff}
 .opt{
   display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;
@@ -214,6 +232,10 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
   .bar .pc{grid-column:2;width:auto;margin:0;text-align:right}
   .bar .track{grid-column:1 / -1;width:100%}
   .opt{font-size:14px}
+  .noteBtn{width:32px;height:32px;font-size:17px}
+  .noteBtn.sm{width:28px;height:28px;font-size:15px}
+  .notePop{padding:9px 10px 8px}
+  .notePop textarea{min-height:120px;height:120px}
 }
 </style>
 </head>
@@ -317,7 +339,10 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
           <span id="qMeta"></span>
           <span id="qScoreTxt"></span>
         </div>
-        <div class="stem" id="qStem"></div>
+        <div class="stembox">
+          <div class="stem" id="qStem"></div>
+          <button class="noteBtn hide" id="noteBtn" type="button" title="记笔记" aria-label="题目笔记" aria-expanded="false">🍅</button>
+        </div>
         <div id="qBody"></div>
         <div id="qFb"></div>
         <div id="qDone"></div>
@@ -329,6 +354,13 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
       </div>
     </section>
   </main>
+</div>
+
+<!-- ===== 题目笔记小弹窗（点番茄图标才展开） ===== -->
+<div class="notePop hide" id="notePop" role="dialog" aria-label="题目笔记">
+  <div class="np-head"><span class="np-t">🍅 题目笔记</span><button class="np-x" id="npClose" type="button" title="收起（Esc）" aria-label="收起笔记">×</button></div>
+  <textarea id="npTxt" placeholder="记下这道题的知识点、公式或易错点…想不起答案时点开看一眼。收起后不占版面。"></textarea>
+  <div class="np-foot"><span id="npStat">输入即自动保存到本机</span><button class="btn mini ghost" id="npClear" type="button">清空</button></div>
 </div>
 
 <script>
@@ -507,8 +539,9 @@ const pad2 = n => String(n).padStart(2, '0');
 const shuffle = arr => { for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; };
 function ymd(dt) { return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-' + pad2(dt.getDate()); }
 
-let DB = Object.assign({ subj: 'mcu', papers: {}, wrong: {}, stat: {}, plan: {}, examDate: '2027-01-04', budget: '3' }, load(KEY, {}));
+let DB = Object.assign({ subj: 'mcu', papers: {}, wrong: {}, stat: {}, plan: {}, notes: {}, examDate: '2027-01-04', budget: '3' }, load(KEY, {}));
 if (!DB.papers) DB.papers = {};
+if (!DB.notes) DB.notes = {};
 const persist = () => save(KEY, DB);
 
 let curSubj = Math.max(0, SUBJ.findIndex(s => s.id === DB.subj));
@@ -555,6 +588,7 @@ function switchSubj(i) {
   showTab(curTab === 'quiz' ? 'papers' : curTab);
 }
 function showTab(tab) {
+  if (NP.open) closeNote();
   curTab = tab; Q = null;
   document.querySelectorAll('main > section').forEach(el => el.classList.add('hide'));
   $('view-' + tab).classList.remove('hide');
@@ -819,9 +853,125 @@ function subjFbHtml(q, it) {
   </div>`;
 }
 
+/* ================= 题目笔记（🍅 图标 + 小弹窗，点开才展开） ================= */
+let NP = { open: false, key: null, sid: '', qi: -1, btn: null };
+const noteKey = (sid, qi) => sid + ':' + qi;
+function getNote(sid, qi) { return DB.notes[noteKey(sid, qi)] || ''; }
+function hasNote(sid, qi) { return !!getNote(sid, qi).trim(); }
+function noteCount(sid) { return Object.keys(DB.notes).filter(k => k.startsWith(sid + ':') && String(DB.notes[k] || '').trim()).length; }
+function saveNote(sid, qi, txt) {
+  const k = noteKey(sid, qi), v = String(txt == null ? '' : txt);
+  if (v.trim()) DB.notes[k] = v; else delete DB.notes[k];
+  persist();
+}
+function markNoteBtn(btn, on) {
+  if (!btn) return;
+  btn.classList.toggle('has', !!on);
+  const t = on ? '查看/编辑笔记（已记笔记）' : '记笔记';
+  btn.title = t; btn.setAttribute('aria-label', t);
+}
+function placeNotePop() {
+  const pop = $('notePop'), btn = NP.btn;
+  if (!pop || !btn || pop.classList.contains('hide')) return;
+  const r = btn.getBoundingClientRect();
+  const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+  pop.style.width = vw <= 640 ? Math.min(vw - 20, 320) + 'px' : '300px';
+  const w = pop.offsetWidth, h = pop.offsetHeight;
+  let left, top;
+  if (vw <= 640) {
+    left = Math.min(Math.max(10, r.left + r.width / 2 - w / 2), vw - w - 10);
+    top = r.bottom + 8;
+    if (top + h > vh - 8) top = Math.max(8, r.top - h - 8);
+  } else {
+    if (r.right + 12 + w <= vw - 8) { left = r.right + 12; top = r.top - 8; }
+    else if (r.left - 12 - w >= 8) { left = r.left - 12 - w; top = r.top - 8; }
+    else { left = Math.max(10, Math.min(vw - w - 10, r.right - w)); top = r.bottom + 8; }
+    top = Math.min(Math.max(8, top), vh - h - 8);
+  }
+  pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
+}
+function openNote(btn) {
+  if (!btn || !btn.dataset.sid || btn.dataset.qi === '') return;
+  const sid = btn.dataset.sid, qi = +btn.dataset.qi, key = noteKey(sid, qi);
+  if (NP.open && NP.key === key) { closeNote(); return; }   // 再点一次同一个番茄 → 收起
+  if (NP.open) closeNote();
+  NP = { open: true, key, sid, qi, btn };
+  const pop = $('notePop'), txt = $('npTxt');
+  txt.value = getNote(sid, qi);
+  pop.classList.remove('hide');
+  btn.classList.add('on'); btn.setAttribute('aria-expanded', 'true');
+  $('npStat').textContent = txt.value.trim() ? '已自动保存 · 可继续补充' : '输入即自动保存到本机';
+  placeNotePop();
+  try { txt.focus({ preventScroll: true }); txt.setSelectionRange(txt.value.length, txt.value.length); } catch (e) { }
+}
+function closeNote() {
+  if (!NP.open) return;
+  if (NP.key) saveNote(NP.sid, NP.qi, $('npTxt').value);
+  const pop = $('notePop'); if (pop) pop.classList.add('hide');
+  if (NP.btn) { NP.btn.classList.remove('on'); NP.btn.setAttribute('aria-expanded', 'false'); markNoteBtn(NP.btn, NP.key ? hasNote(NP.sid, NP.qi) : false); }
+  NP.open = false; NP.key = null; NP.btn = null;
+}
+function bindNoteGlobal() {
+  const txt = $('npTxt');
+  txt.addEventListener('input', () => {
+    if (!NP.open || !NP.key) return;
+    saveNote(NP.sid, NP.qi, txt.value);
+    const on = hasNote(NP.sid, NP.qi);
+    $('npStat').textContent = on ? '已自动保存 ✓' : '已清空 · 输入即自动保存到本机';
+    markNoteBtn(NP.btn, on);
+  });
+  $('npClear').onclick = () => {
+    if (!NP.open) return;
+    txt.value = ''; saveNote(NP.sid, NP.qi, '');
+    $('npStat').textContent = '已清空 · 输入即自动保存到本机';
+    markNoteBtn(NP.btn, false);
+    txt.focus();
+  };
+  $('npClose').onclick = () => closeNote();
+  // 按住弹窗标题栏可拖动：挡住选项时把它挪开
+  const head = document.querySelector('#notePop .np-head');
+  let ndrag = null;
+  head.addEventListener('pointerdown', e => {
+    if (e.target.closest && e.target.closest('#npClose')) return;
+    const pop = $('notePop'); if (pop.classList.contains('hide')) return;
+    const r = pop.getBoundingClientRect();
+    ndrag = { dx: e.clientX - r.left, dy: e.clientY - r.top, w: r.width, h: r.height };
+    try { head.setPointerCapture(e.pointerId); } catch (err) { }
+    e.preventDefault();
+  });
+  head.addEventListener('pointermove', e => {
+    if (!ndrag) return;
+    const pop = $('notePop');
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    let left = e.clientX - ndrag.dx, top = e.clientY - ndrag.dy;
+    left = Math.min(Math.max(60 - ndrag.w, left), vw - 60);
+    top = Math.min(Math.max(4, top), vh - 44);
+    pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
+  });
+  const endDrag = e => { if (!ndrag) return; ndrag = null; try { head.releasePointerCapture(e.pointerId); } catch (err) { } };
+  head.addEventListener('pointerup', endDrag);
+  head.addEventListener('pointercancel', () => { ndrag = null; });
+  // 点弹窗与番茄图标以外的地方 → 自动收起并保存
+  document.addEventListener('pointerdown', e => {
+    if (!NP.open) return;
+    const t = e.target;
+    if (t && t.closest && (t.closest('#notePop') || t.closest('.noteBtn'))) return;
+    closeNote();
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && NP.open) closeNote(); });
+  window.addEventListener('scroll', () => {
+    if (!NP.open) return;
+    const r = NP.btn ? NP.btn.getBoundingClientRect() : null;
+    if (!r || r.bottom < 0 || r.top > window.innerHeight) { closeNote(); return; }  // 番茄滚出屏幕就收起
+    placeNotePop();
+  }, { passive: true });
+  window.addEventListener('resize', () => { if (NP.open) placeNotePop(); });
+}
+
 /* ================= 视图：作答页 ================= */
 function renderQuiz() {
   const z = Q;
+  if (NP.open) closeNote();
   if (!z) { showTab('papers'); return; }
   document.querySelectorAll('main > section').forEach(el => el.classList.add('hide'));
   $('view-quiz').classList.remove('hide');
@@ -861,6 +1011,12 @@ function renderQuiz() {
   let stem = esc(q.q);
   if (q.sub) for (const line of q.sub) stem += `<span class="subq">${esc(line)}</span>`;
   $('qStem').innerHTML = stem;
+  // 番茄笔记按钮：绑定当前题目，已记过笔记的显示红点
+  const nb = $('noteBtn');
+  nb.classList.remove('hide');
+  nb.dataset.sid = s.id; nb.dataset.qi = String(qi);
+  nb.classList.remove('on'); nb.setAttribute('aria-expanded', 'false');
+  markNoteBtn(nb, hasNote(s.id, qi));
 
   const letters = ['A', 'B', 'C', 'D'];
   let body = '';
@@ -930,6 +1086,7 @@ function bindQuiz() {
   const s = SUBJ[z.si], qs = s.qs, list = z.mode === 'paper' ? s.papers[z.pi] : z.list;
   const qi = list[z.pos], q = qs[qi], it = getIt(z, qi);
   $('qNav').querySelectorAll('.sq').forEach(el => el.onclick = () => jumpQuiz(+el.dataset.k));
+  const nb = $('noteBtn'); if (nb) nb.onclick = () => openNote(nb);
   $('qPrev').onclick = () => jumpQuiz(z.pos - 1);
   $('qNext').onclick = () => {
     if (z.mode === 'practice' && z.pos === list.length - 1) { z.done = true; renderQuiz(); window.scrollTo(0, 0); return; }
@@ -995,6 +1152,7 @@ function jumpQuiz(k) {
 }
 function renderPracticeDone() {
   const z = Q, s = SUBJ[z.si], qs = s.qs;
+  const nb = $('noteBtn'); if (nb) { nb.classList.add('hide'); nb.classList.remove('on'); }
   let ans = 0, ok = 0, wrong = 0;
   z.list.forEach(qi => {
     const it = z.resp[qi];
@@ -1048,10 +1206,11 @@ function renderWrong() {
       <div class="wq-a" style="margin-top:4px"><span class="badge">${TNAME[q.t]}</span>${s.chapters.length > 1 ? `<span class="badge ch">第${q.ch}章 ${esc(s.chapters[q.ch - 1])}</span>` : ''}</div>
       ${ansLine}
       ${q.e && OBJ[q.t] ? `<div class="wq-a">解析：${esc(q.e)}</div>` : ''}
-      <div class="wq-btns"><button class="btn mini primary" data-redo="${qi}">重做这题</button><button class="btn mini ghost" data-del="${qi}">已掌握，移出</button></div>
+      <div class="wq-btns"><button class="btn mini primary" data-redo="${qi}">重做这题</button><button class="btn mini ghost" data-del="${qi}">已掌握，移出</button><button class="noteBtn sm${hasNote(s.id, qi) ? ' has' : ''}" type="button" data-sid="${s.id}" data-qi="${qi}" title="${hasNote(s.id, qi) ? '查看/编辑笔记（已记笔记）' : '记笔记'}" aria-label="题目笔记">🍅</button></div>
     </div>`;
   }
   $('wrongList').innerHTML = html;
+  $('wrongList').querySelectorAll('.noteBtn').forEach(b => b.onclick = () => openNote(b));
   $('wrongList').querySelectorAll('[data-redo]').forEach(b => b.onclick = () => openPractice([+b.dataset.redo], s.name + ' · 错题重做'));
   $('wrongList').querySelectorAll('[data-del]').forEach(b => b.onclick = () => {
     delete DB.wrong[s.id + ':' + b.dataset.del]; persist(); updateWrongBadge(); renderSubjBar(); renderWrong();
@@ -1070,7 +1229,8 @@ function renderStats() {
     <div class="kpi"><div class="v">${st.n || 0}</div><div class="l">累计作答题次</div></div>
     <div class="kpi"><div class="v">${st.n ? Math.round(st.ok / st.n * 100) + '%' : '—'}</div><div class="l">总正确率</div></div>
     <div class="kpi"><div class="v">${wr}</div><div class="l">错题本待消化</div></div>
-    <div class="kpi"><div class="v">${donePapers}/${s.papers.length}</div><div class="l">已完成模拟卷</div></div>`;
+    <div class="kpi"><div class="v">${donePapers}/${s.papers.length}</div><div class="l">已完成模拟卷</div></div>
+    <div class="kpi"><div class="v">${noteCount(s.id)}</div><div class="l">已记笔记（题）</div></div>`;
   let chHtml = '';
   if (s.chapters.length > 1) {
     chHtml = '<h2 style="margin-top:18px">各章正确率</h2><div style="margin-top:10px">';
@@ -1206,6 +1366,7 @@ function init() {
     const idx = shuffle([...Array(s.qs.length).keys()]).slice(0, Math.min(20, s.qs.length));
     openPractice(idx, s.name + ' · 随机摸底 20 题');
   };
+  bindNoteGlobal();
   renderDaysLeft();
   renderSubjBar();
   updateWrongBadge();
