@@ -81,7 +81,7 @@ textarea{min-height:130px;line-height:1.65;resize:vertical}
 .legend span{display:inline-flex;align-items:center;gap:5px}
 .lg{width:18px;height:18px;border-radius:5px;display:inline-grid;place-items:center;font-size:10px;font-weight:700;color:#fff}
 .lg.g{background:#dfe3ec;color:#7a8598}
-.lg.o{background:var(--ok)} .lg.b{background:var(--bad)} .lg.h{background:var(--half)}
+.legend .fv{width:19px;height:19px;flex:none}
 .paper{display:flex;gap:18px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin-bottom:12px;box-shadow:var(--shadow)}
 .paper .info{flex:1 1 255px;min-width:235px}
 .paper .pt{font-family:"Noto Serif SC",serif;font-size:17px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -100,16 +100,21 @@ textarea{min-height:130px;line-height:1.65;resize:vertical}
   border:0;font-family:inherit;padding:0;line-height:1
 }
 .sq:hover{transform:translateY(-1px);filter:brightness(.96)}
-.sq.ok{background:var(--ok);color:#fff}
-.sq.bad{background:var(--bad);color:#fff}
-.sq.half{background:var(--half);color:#fff}
-.sq.big{width:auto;min-width:30px;height:23px;padding:0 7px;border-radius:6px;font-size:11px}
+/* 状态：青苹果=答对 · 小番茄=答错 · 小彩椒=大题半分（灰格=未做不变） */
+.sq.ok{background:#e4f6ea}
+.sq.bad{background:#fde7e4}
+.sq.half{background:#fdf1cf}
+.sq .fv{width:18px;height:18px;display:block;pointer-events:none}
+.sq.big{display:inline-flex;align-items:center;justify-content:center;gap:3px;width:auto;min-width:30px;height:23px;padding:0 7px;border-radius:6px;font-size:11px}
+.sq.big .fv{width:15px;height:15px;flex:none}
 /* ---------- 刷题 / 试卷作答 ---------- */
 .qbar{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12.5px;color:var(--sub);margin-bottom:10px;flex-wrap:wrap}
 .qbar .ttl{font-weight:700;color:var(--ink);font-size:14px}
 .qnav{display:flex;flex-wrap:wrap;gap:4px;padding:9px 10px;background:#f8fafd;border:1px solid var(--line);border-radius:12px;margin-bottom:14px}
 .qnav .sq{width:24px;height:24px;font-size:11px}
+.qnav .sq .fv{width:21px;height:21px}
 .qnav .sq.big{width:auto;min-width:34px;height:24px;padding:0 6px}
+.qnav .sq.big .fv{width:16px;height:16px}
 .qnav .sq.cur{outline:2.5px solid var(--brand);outline-offset:1px}
 .stem{font-size:16.5px;line-height:1.78;margin:4px 0 14px;font-weight:500;white-space:pre-wrap;word-break:break-word}
 .stem .subq{display:block;font-size:14.5px;color:#3a4760;margin-top:4px;font-weight:400}
@@ -121,16 +126,26 @@ textarea{min-height:130px;line-height:1.65;resize:vertical}
 .noteBtn.on{background:#ffe8df;border-color:#e9a68f;box-shadow:0 0 0 3px rgba(233,120,90,.16)}
 .noteBtn.has::after{content:"";position:absolute;top:2px;right:2px;width:8px;height:8px;border-radius:50%;background:#e8583a;border:1.5px solid #fff}
 .noteBtn.sm{width:30px;height:30px;font-size:16px;box-shadow:none}
-.notePop{position:fixed;z-index:80;width:300px;background:#fffaf8;border:1px solid #f3d5c9;border-radius:14px;padding:10px 12px 9px;box-shadow:0 14px 36px rgba(70,40,30,.18),0 2px 6px rgba(70,40,30,.08)}
-.np-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;cursor:move;user-select:none;touch-action:none}
+/* 宽屏：点开笔记时整页左移一点，把题目卡片右侧的位置让给笔记小窗（题目和选项不被遮挡） */
+@media(min-width:1240px){
+  .wrap{transition:transform .22s cubic-bezier(.2,.7,.3,1)}
+  body.note-open .wrap{transform:translateX(calc(-1 * var(--nshift, 149px)))}
+}
+.notePop{position:fixed;z-index:80;width:300px;height:236px;display:flex;flex-direction:column;background:#fffaf8;border:1px solid #f3d5c9;border-radius:14px;padding:10px 12px 9px;box-shadow:0 14px 36px rgba(70,40,30,.18),0 2px 6px rgba(70,40,30,.08);overflow:hidden}
+.np-head{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;cursor:move;user-select:none;touch-action:none}
 .np-t{font-size:13px;font-weight:700;color:#b0442c;letter-spacing:.3px}
 .np-x{border:0;background:transparent;font-size:20px;line-height:1;color:#b98b7c;cursor:pointer;padding:0 3px;border-radius:6px}
 .np-x:hover{color:#b0442c;background:#ffece4}
-.notePop textarea{min-height:136px;height:136px;font-size:13.5px;line-height:1.65;padding:9px 10px;background:#fff;border:1px solid #f1d9cf;border-radius:10px;resize:vertical;display:block}
+.notePop textarea{flex:1 1 auto;min-height:64px;width:100%;font-size:13.5px;line-height:1.65;padding:9px 10px;background:#fff;border:1px solid #f1d9cf;border-radius:10px;resize:none;display:block}
 .notePop textarea:focus{border-color:#e9a68f;box-shadow:0 0 0 3px rgba(233,120,90,.13)}
-.np-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px}
+.np-foot{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding-right:22px}
 .np-foot #npStat{font-size:11.5px;color:#a48173;line-height:1.3}
 .np-foot .btn{color:#b0442c;border-color:#f1d9cf;background:#fff;flex:none}
+/* 右下角拖拽把手：用鼠标自由调整笔记小窗的宽高 */
+.np-resize{position:absolute;right:0;bottom:0;width:22px;height:22px;cursor:nwse-resize;touch-action:none;border-bottom-right-radius:14px}
+.np-resize::before{content:"";position:absolute;right:4px;bottom:4px;width:11px;height:11px;opacity:.85;
+  background:linear-gradient(135deg,transparent 0 36%,#d5a192 36% 50%,transparent 50% 64%,#d5a192 64% 78%,transparent 78% 100%)}
+.np-resize:hover::before,.notePop.resizing .np-resize::before{opacity:1;filter:brightness(.88)}
 .qimg{display:block;max-width:100%;max-height:430px;border:1px solid var(--line);border-radius:10px;margin:0 0 14px;background:#fff}
 .opt{
   display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;background:#fff;
@@ -235,11 +250,35 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
   .noteBtn{width:32px;height:32px;font-size:17px}
   .noteBtn.sm{width:28px;height:28px;font-size:15px}
   .notePop{padding:9px 10px 8px}
-  .notePop textarea{min-height:120px;height:120px}
+  .notePop textarea{min-height:90px}
 }
 </style>
 </head>
 <body>
+<!-- 方格状态图标：青苹果=答对 · 小番茄=答错 · 小彩椒=大题半分 -->
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+  <symbol id="fv-tomato" viewBox="0 0 24 24">
+    <ellipse cx="12" cy="14.2" rx="8.3" ry="7.2" fill="#e64a32"/>
+    <path d="M7.4 11.4c.8-1.7 2.4-2.8 4.3-3" fill="none" stroke="#ff9d8a" stroke-width="1.5" stroke-linecap="round"/>
+    <path d="M12 7.5c1.5 0 2.9.3 4 1.1-1.1.2-1.9.6-2.5 1.3-.4-.6-1-1.1-1.5-1.4-.5.3-1.1.8-1.5 1.4-.6-.7-1.4-1.1-2.5-1.3 1.1-.8 2.5-1.1 4-1.1z" fill="#3d9a45"/>
+    <path d="M12 6.5c-.1-1.4.4-2.5 1.4-3.3" fill="none" stroke="#2f7d37" stroke-width="1.5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="fv-apple" viewBox="0 0 24 24">
+    <path d="M12 7.7c-1.1-.9-2.9-1.2-4.4-.4C5.5 8.4 4.6 10.6 5 12.9c.5 2.7 2.3 5.3 4.4 6.3.9.4 1.8.4 2.6 0 .8.4 1.7.4 2.6 0 2.1-1 3.9-3.6 4.4-6.3.4-2.3-.5-4.5-2.6-5.6-1.5-.8-3.3-.5-4.4.4z" fill="#66ba3b"/>
+    <path d="M8.2 10.5c.6-1.4 1.8-2.2 3.1-2.3" fill="none" stroke="#b9e79c" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M12 7.7c-.1-1.5-.4-2.7-.9-3.8" fill="none" stroke="#7b5a30" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M12.3 5.2c1.6-1.4 3.3-1.8 5-1.3-.5 1.8-2 2.9-4.4 3-.2-.6-.4-1.1-.6-1.7z" fill="#3d9a45"/>
+  </symbol>
+  <symbol id="fv-pepper" viewBox="0 0 24 24">
+    <rect x="4.8" y="8.2" width="6.4" height="12.6" rx="3.2" fill="#f3bd27"/>
+    <rect x="12.8" y="8.2" width="6.4" height="12.6" rx="3.2" fill="#f3bd27"/>
+    <rect x="8.3" y="7.3" width="7.4" height="14" rx="3.7" fill="#f6c534"/>
+    <path d="M9.1 9.6c-.5 3.2-.4 6.4.1 9.3M14.9 9.6c.5 3.2.4 6.4-.1 9.3" fill="none" stroke="#d3971a" stroke-width=".9" stroke-linecap="round" opacity=".7"/>
+    <path d="M7.3 11.8c.1-1.3.6-2.3 1.5-3" fill="none" stroke="#ffe08a" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M12 8.2c-.2-1.6 0-2.9.7-4" fill="none" stroke="#2f7d37" stroke-width="1.7" stroke-linecap="round"/>
+    <path d="M12.3 6.7c1.1-.9 2.4-1.2 3.7-.9-.4 1.3-1.4 2-3.2 2.2-.1-.5-.3-.9-.5-1.3z" fill="#3d9a45"/>
+  </symbol>
+</defs></svg>
 <div class="wrap">
   <header>
     <div>
@@ -361,6 +400,7 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
   <div class="np-head"><span class="np-t">🍅 题目笔记</span><button class="np-x" id="npClose" type="button" title="收起（Esc）" aria-label="收起笔记">×</button></div>
   <textarea id="npTxt" placeholder="记下这道题的知识点、公式或易错点…想不起答案时点开看一眼。收起后不占版面。"></textarea>
   <div class="np-foot"><span id="npStat">输入即自动保存到本机</span><button class="btn mini ghost" id="npClear" type="button">清空</button></div>
+  <div class="np-resize" id="npResize" title="拖动调整大小" aria-label="拖动调整笔记小窗大小"></div>
 </div>
 
 <script>
@@ -542,6 +582,7 @@ function ymd(dt) { return dt.getFullYear() + '-' + pad2(dt.getMonth() + 1) + '-'
 let DB = Object.assign({ subj: 'mcu', papers: {}, wrong: {}, stat: {}, plan: {}, notes: {}, examDate: '2027-01-04', budget: '3' }, load(KEY, {}));
 if (!DB.papers) DB.papers = {};
 if (!DB.notes) DB.notes = {};
+if (!DB.noteSize || typeof DB.noteSize.w !== 'number' || typeof DB.noteSize.h !== 'number') DB.noteSize = null;   // 用户拖拽调整过的笔记小窗尺寸
 const persist = () => save(KEY, DB);
 
 let curSubj = Math.max(0, SUBJ.findIndex(s => s.id === DB.subj));
@@ -624,6 +665,10 @@ function paperCompose(si, pi) {
   return TYPES.filter(t => cnt[t]).map(t => `${TNAME[t]} ${cnt[t]}`).join(' · ');
 }
 
+/* ================= 方格状态图标：青苹果=答对 · 小番茄=答错 · 小彩椒=大题半分 ================= */
+const FV_ICON = { ok: 'apple', bad: 'tomato', half: 'pepper' };
+function fvIcon(cls) { return `<svg class="fv" viewBox="0 0 24 24" aria-hidden="true"><use href="#fv-${FV_ICON[cls]}"></use></svg>`; }
+
 /* ================= 视图：模拟卷列表 ================= */
 function renderPapers() {
   const s = curS();
@@ -632,9 +677,9 @@ function renderPapers() {
     <p class="hint">已把本科目 <b>${s.qs.length}</b> 道原题库题目平均拆成 <b>${s.papers.length}</b> 套模拟卷（每道题只出现一次，每套都覆盖各章）。客观题 1 分/题；简答/综合应用题 10 分/题：答到大部分要点给 10 分，只答到一部分给 <b>5 分（半分）</b>，基本没答到 0 分。</p>
     <div class="legend">
       <span><i class="lg g"></i>灰色 = 未做</span>
-      <span><i class="lg o">✓</i>绿色 = 答对</span>
-      <span><i class="lg b">✗</i>红色 = 答错</span>
-      <span><i class="lg h">½</i>黄色 = 大题半分</span>
+      <span>${fvIcon('bad')}小番茄 = 答错</span>
+      <span>${fvIcon('ok')}青苹果 = 答对</span>
+      <span>${fvIcon('half')}小彩椒 = 大题半分</span>
       <span style="margin-left:4px">点任意方格直接跳到该题</span>
     </div>`;
   let html = '';
@@ -646,17 +691,17 @@ function renderPapers() {
       const q = c.q, it = c.it;
       if (OBJ[q.t]) {
         let cls = '', tip = '未做';
-        if (it) { cls = it.ok ? 'ok' : 'bad'; tip = it.ok ? '答对' : '答错'; }
-        objSq += `<button class="sq ${cls}" data-pi="${pi}" data-k="${c.k}" title="第 ${c.k + 1} 题 · ${TNAME[q.t]} · ${tip}">${c.k + 1}</button>`;
+        if (it) { cls = it.ok ? 'ok' : 'bad'; tip = it.ok ? '答对（青苹果）' : '答错（小番茄）'; }
+        objSq += `<button class="sq ${cls}" data-pi="${pi}" data-k="${c.k}" title="第 ${c.k + 1} 题 · ${TNAME[q.t]} · ${tip}">${cls ? fvIcon(cls) : (c.k + 1)}</button>`;
       } else {
         ord++;
         let cls = '', mark = '';
         if (it) {
-          if (it.g === 2) { cls = 'ok'; mark = ' ✓'; }
-          else if (it.g === 1) { cls = 'half'; mark = ' ½'; }
-          else { cls = 'bad'; mark = ' ✗'; }
+          if (it.g === 2) { cls = 'ok'; mark = fvIcon('ok'); }
+          else if (it.g === 1) { cls = 'half'; mark = fvIcon('half'); }
+          else { cls = 'bad'; mark = fvIcon('bad'); }
         }
-        const tip2 = it ? (it.g === 2 ? '满分 10 分' : it.g === 1 ? '半分 5 分' : '0 分') : '未做';
+        const tip2 = it ? (it.g === 2 ? '满分 10 分（青苹果）' : it.g === 1 ? '半分 5 分（小彩椒）' : '0 分（小番茄）') : '未做';
         subSq += `<button class="sq big ${cls}" data-pi="${pi}" data-k="${c.k}" title="第 ${c.k + 1} 题 · ${TNAME[q.t]} · ${tip2}">${SHORTNAME[q.t]}${ord}${mark}</button>`;
       }
     }
@@ -671,9 +716,9 @@ function renderPapers() {
         </div>
       </div>
       <div class="gridbox">
-        <div class="pgl"><span>客观题 ${st.objN} 格（每题 1 分）</span><span>灰 未做 · 绿✓ 对 · 红✗ 错</span></div>
+        <div class="pgl"><span>客观题 ${st.objN} 格（每题 1 分）</span><span>灰 未做 · 青苹果 对 · 小番茄 错</span></div>
         <div class="sqs">${objSq || '<span class="hint" style="margin:0">本卷无客观题</span>'}</div>
-        ${st.subN ? `<div class="pgl"><span>大题 ${st.subN} 道（每题 10 分）</span><span>绿 满分 · 黄½ 半分 · 红✗ 0分</span></div><div class="sqs">${subSq}</div>` : ''}
+        ${st.subN ? `<div class="pgl"><span>大题 ${st.subN} 道（每题 10 分）</span><span>青苹果 满分 · 小彩椒 半分 · 小番茄 0分</span></div><div class="sqs">${subSq}</div>` : ''}
       </div>
     </div>`;
   }
@@ -870,24 +915,58 @@ function markNoteBtn(btn, on) {
   const t = on ? '查看/编辑笔记（已记笔记）' : '记笔记';
   btn.title = t; btn.setAttribute('aria-label', t);
 }
+/* 笔记小窗尺寸：默认 300×236；用户在右下角拖过就按记住的尺寸（限制在 220~640 宽、150 起高） */
+function npSize() {
+  const vh = window.innerHeight;
+  const w = DB.noteSize ? DB.noteSize.w : 300;
+  const h = DB.noteSize ? DB.noteSize.h : 236;
+  return { w: Math.min(Math.max(220, w), 640), h: Math.min(Math.max(150, h), Math.max(150, vh - 24)) };
+}
+/* 笔记小窗定位：宽屏（≥1240px）时整页左移一点，把小窗摆到题目卡片右侧外部（题目和四个选项都不被遮挡）；
+   窄屏退回按钮旁/下方。 */
 function placeNotePop() {
   const pop = $('notePop'), btn = NP.btn;
   if (!pop || !btn || pop.classList.contains('hide')) return;
   const r = btn.getBoundingClientRect();
   const vw = document.documentElement.clientWidth, vh = window.innerHeight;
-  pop.style.width = vw <= 640 ? Math.min(vw - 20, 320) + 'px' : '300px';
-  const w = pop.offsetWidth, h = pop.offsetHeight;
-  let left, top;
-  if (vw <= 640) {
-    left = Math.min(Math.max(10, r.left + r.width / 2 - w / 2), vw - w - 10);
-    top = r.bottom + 8;
-    if (top + h > vh - 8) top = Math.max(8, r.top - h - 8);
+  const sz = npSize();
+  const wrapEl = document.querySelector('.wrap');
+  const wrapW = wrapEl ? wrapEl.offsetWidth : 960;
+  const GAP = 14, PAD = 16;
+  const dock = vw >= 1240 && wrapW >= 900;
+  let left, top, popW;
+  if (dock) {
+    const natLeft = Math.max(PAD, (vw - wrapW) / 2);                    // 整页未左移时 wrap 的左缘
+    const maxPopW = Math.max(220, vw - 8 - GAP - (12 + wrapW - PAD));   // 整页贴左（留 12px）时右侧最多能放的宽度
+    popW = Math.min(sz.w, maxPopW);
+    const groupW = (wrapW - PAD) + GAP + popW;                           // 卡片 + 间隙 + 笔记栏 的总宽
+    let left0 = (vw - groupW) / 2;                                       // 让「卡片 + 笔记小窗」整体居中，左侧至少留 12px
+    if (left0 < 12) left0 = 12;
+    const shift = Math.max(0, natLeft - left0);                          // 整页左移量
+    pop.style.width = Math.round(popW) + 'px';
+    pop.style.height = Math.round(sz.h) + 'px';
+    left = left0 + (wrapW - PAD) + GAP;                                  // 卡片右缘外侧 + 间隙
+    top = r.top - 8;
+    document.body.style.setProperty('--nshift', Math.round(shift) + 'px');
+    document.body.classList.add('note-open');
   } else {
-    if (r.right + 12 + w <= vw - 8) { left = r.right + 12; top = r.top - 8; }
-    else if (r.left - 12 - w >= 8) { left = r.left - 12 - w; top = r.top - 8; }
-    else { left = Math.max(10, Math.min(vw - w - 10, r.right - w)); top = r.bottom + 8; }
-    top = Math.min(Math.max(8, top), vh - h - 8);
+    document.body.classList.remove('note-open');
+    document.body.style.removeProperty('--nshift');
+    popW = Math.min(sz.w, vw - 20);
+    pop.style.width = Math.round(popW) + 'px';
+    pop.style.height = Math.round(sz.h) + 'px';
+    if (vw <= 640) {
+      left = Math.min(Math.max(10, r.left + r.width / 2 - popW / 2), vw - popW - 10);
+      top = r.bottom + 8;
+      if (top + sz.h > vh - 8) top = Math.max(8, r.top - sz.h - 8);
+    } else {
+      if (r.right + 12 + popW <= vw - 8) { left = r.right + 12; top = r.top - 8; }
+      else if (r.left - 12 - popW >= 8) { left = r.left - 12 - popW; top = r.top - 8; }
+      else { left = Math.max(10, Math.min(vw - popW - 10, r.right - popW)); top = r.bottom + 8; }
+    }
   }
+  top = Math.min(Math.max(8, top), Math.max(8, vh - sz.h - 8));
+  left = Math.min(Math.max(8, left), Math.max(8, vw - popW - 8));
   pop.style.left = Math.round(left) + 'px'; pop.style.top = Math.round(top) + 'px';
 }
 function openNote(btn) {
@@ -895,7 +974,7 @@ function openNote(btn) {
   const sid = btn.dataset.sid, qi = +btn.dataset.qi, key = noteKey(sid, qi);
   if (NP.open && NP.key === key) { closeNote(); return; }   // 再点一次同一个番茄 → 收起
   if (NP.open) closeNote();
-  NP = { open: true, key, sid, qi, btn };
+  NP = { open: true, key, sid, qi, btn, moved: false };
   const pop = $('notePop'), txt = $('npTxt');
   txt.value = getNote(sid, qi);
   pop.classList.remove('hide');
@@ -907,7 +986,9 @@ function openNote(btn) {
 function closeNote() {
   if (!NP.open) return;
   if (NP.key) saveNote(NP.sid, NP.qi, $('npTxt').value);
-  const pop = $('notePop'); if (pop) pop.classList.add('hide');
+  const pop = $('notePop'); if (pop) { pop.classList.add('hide'); pop.classList.remove('resizing'); }
+  document.body.classList.remove('note-open');
+  document.body.style.removeProperty('--nshift');
   if (NP.btn) { NP.btn.classList.remove('on'); NP.btn.setAttribute('aria-expanded', 'false'); markNoteBtn(NP.btn, NP.key ? hasNote(NP.sid, NP.qi) : false); }
   NP.open = false; NP.key = null; NP.btn = null;
 }
@@ -941,6 +1022,7 @@ function bindNoteGlobal() {
   });
   head.addEventListener('pointermove', e => {
     if (!ndrag) return;
+    NP.moved = true;
     const pop = $('notePop');
     const vw = document.documentElement.clientWidth, vh = window.innerHeight;
     let left = e.clientX - ndrag.dx, top = e.clientY - ndrag.dy;
@@ -951,6 +1033,40 @@ function bindNoteGlobal() {
   const endDrag = e => { if (!ndrag) return; ndrag = null; try { head.releasePointerCapture(e.pointerId); } catch (err) { } };
   head.addEventListener('pointerup', endDrag);
   head.addEventListener('pointercancel', () => { ndrag = null; });
+  // 右下角把手：按住拖拽可自由调整笔记小窗的宽高，松手后记住尺寸（下次打开还是这个大小）
+  const rs = $('npResize');
+  let nres = null;
+  if (rs) {
+    rs.addEventListener('pointerdown', e => {
+      const pop = $('notePop'); if (!pop || pop.classList.contains('hide')) return;
+      const pr = pop.getBoundingClientRect();
+      const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+      nres = { x: e.clientX, y: e.clientY, w: pr.width, h: pr.height, maxW: Math.min(640, vw - 8 - pr.left), maxH: Math.max(150, vh - 8 - pr.top) };
+      try { rs.setPointerCapture(e.pointerId); } catch (err) { }
+      pop.classList.add('resizing');
+      e.preventDefault(); e.stopPropagation();
+    });
+    rs.addEventListener('pointermove', e => {
+      if (!nres) return;
+      const pop = $('notePop');
+      const w = Math.min(nres.maxW, Math.max(220, nres.w + (e.clientX - nres.x)));
+      const h = Math.min(nres.maxH, Math.max(150, nres.h + (e.clientY - nres.y)));
+      pop.style.width = Math.round(w) + 'px'; pop.style.height = Math.round(h) + 'px';
+    });
+    const endRes = e => {
+      if (!nres) return; nres = null;
+      try { rs.releasePointerCapture(e.pointerId); } catch (err) { }
+      const pop = $('notePop'); pop.classList.remove('resizing');
+      if (!pop.classList.contains('hide')) {
+        DB.noteSize = { w: Math.round(pop.offsetWidth), h: Math.round(pop.offsetHeight) };
+        persist();
+        // 还在卡片右侧的停靠位（没被手动拖走过）→ 按新宽度重新居中停靠
+        if (!NP.moved && document.body.classList.contains('note-open')) placeNotePop();
+      }
+    };
+    rs.addEventListener('pointerup', endRes);
+    rs.addEventListener('pointercancel', endRes);
+  }
   // 点弹窗与番茄图标以外的地方 → 自动收起并保存
   document.addEventListener('pointerdown', e => {
     if (!NP.open) return;
@@ -991,17 +1107,21 @@ function renderQuiz() {
     $('qProgress').textContent = `第 ${z.pos + 1} / ${total} 题 · 已答 ${ansCnt} · 对 ${ok}`;
     $('qScoreTxt').innerHTML = `正确率 ${ansCnt ? Math.round(ok / ansCnt * 100) + '%' : '—'}`;
   }
-  // 导航方格（与试卷卡片同一套视觉语言）
+  // 导航方格（与试卷卡片同一套视觉语言：灰=未做 · 青苹果=对 · 小番茄=错 · 小彩椒=半分）
   let nav = '', ord = 0;
   list.forEach((x, k) => {
     const qq = qs[x], ii = getIt(z, x);
-    let cls = '', txt = String(k + 1);
+    let cls = '', txt = String(k + 1), stTxt = '';
     if (!OBJ[qq.t]) {
       ord++;
       txt = SHORTNAME[qq.t] + ord;
-      if (ii) { if (ii.g === 2) { cls = 'ok'; txt += ' ✓'; } else if (ii.g === 1) { cls = 'half'; txt += ' ½'; } else { cls = 'bad'; txt += ' ✗'; } }
-    } else if (ii) cls = ii.ok ? 'ok' : 'bad';
-    nav += `<button class="sq ${OBJ[qq.t] ? '' : 'big '}${cls}${k === z.pos ? ' cur' : ''}" data-k="${k}" title="第 ${k + 1} 题 · ${TNAME[qq.t]}">${txt}</button>`;
+      if (ii) {
+        if (ii.g === 2) { cls = 'ok'; txt += fvIcon('ok'); stTxt = ' · 满分'; }
+        else if (ii.g === 1) { cls = 'half'; txt += fvIcon('half'); stTxt = ' · 半分'; }
+        else { cls = 'bad'; txt += fvIcon('bad'); stTxt = ' · 0分'; }
+      }
+    } else if (ii) { cls = ii.ok ? 'ok' : 'bad'; txt = fvIcon(cls); stTxt = ii.ok ? ' · 答对' : ' · 答错'; }
+    nav += `<button class="sq ${OBJ[qq.t] ? '' : 'big '}${cls}${k === z.pos ? ' cur' : ''}" data-k="${k}" title="第 ${k + 1} 题 · ${TNAME[qq.t]}${stTxt}">${txt}</button>`;
   });
   $('qNav').innerHTML = nav;
 
@@ -1339,8 +1459,8 @@ function renderPlan() {
   $('planList').innerHTML = html;
   $('planList').querySelectorAll('input[data-pk]').forEach(el => el.onchange = () => { DB.plan[el.dataset.pk] = el.checked; persist(); renderPlan(); });
   $('planNote').innerHTML = DB.budget === '1.5'
-    ? `<b>低配版（每天 90 分钟）怎么压缩：</b>通读 20′ + 刷题 45′ + 错题 25′；通读只扫课件标题和公式，刷题优先「模拟卷」里的错题。<br><br><b>其他三科（传感器 / 软件测试 / PCB设计）7 天用法：</b>① 先用 1 套模拟卷摸底，直接看每张卷子旁边的方格：红✗就是你的薄弱点；② 当天只复盘红✗对应的章节（去「章节刷题」选该章）；③ D5–D6 用「错题本 → 重做本轮错题」清错题，答对自动消掉；④ D7 限时做 1 套新模拟卷，大题用「提交并按采分点评分」练要点。`
-    : `<b>动态调参：</b>每天练完去「统计」看各章正确率——低于 60% 的章节，第二天通读时间加倍、只做该章单选+判断；连续两章都低于 50% 时，放弃第 9 章综合应用的细节，保 1–8 章主干分。<br><br><b>其他三科（传感器 / 软件测试 / PCB设计）7 天用法：</b>① 先用 1 套模拟卷摸底，直接看每张卷子旁边的方格：红✗就是你的薄弱点；② 当天只复盘红✗对应的章节（去「章节刷题」选该章）；③ D5–D6 用「错题本 → 重做本轮错题」清错题，答对自动消掉；④ D7 限时做 1 套新模拟卷，大题用「提交并按采分点评分」练要点。`;
+    ? `<b>低配版（每天 90 分钟）怎么压缩：</b>通读 20′ + 刷题 45′ + 错题 25′；通读只扫课件标题和公式，刷题优先「模拟卷」里的错题。<br><br><b>其他三科（传感器 / 软件测试 / PCB设计）7 天用法：</b>① 先用 1 套模拟卷摸底，直接看每张卷子旁边的方格：小番茄就是你的错题；② 当天只复盘小番茄对应的章节（去「章节刷题」选该章）；③ D5–D6 用「错题本 → 重做本轮错题」清错题，答对自动消掉；④ D7 限时做 1 套新模拟卷，大题用「提交并按采分点评分」练要点。`
+    : `<b>动态调参：</b>每天练完去「统计」看各章正确率——低于 60% 的章节，第二天通读时间加倍、只做该章单选+判断；连续两章都低于 50% 时，放弃第 9 章综合应用的细节，保 1–8 章主干分。<br><br><b>其他三科（传感器 / 软件测试 / PCB设计）7 天用法：</b>① 先用 1 套模拟卷摸底，直接看每张卷子旁边的方格：小番茄就是你的错题；② 当天只复盘小番茄对应的章节（去「章节刷题」选该章）；③ D5–D6 用「错题本 → 重做本轮错题」清错题，答对自动消掉；④ D7 限时做 1 套新模拟卷，大题用「提交并按采分点评分」练要点。`;
 }
 
 /* ================= 启动 ================= */
