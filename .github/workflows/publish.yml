@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download page
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o index.html "https://aka.doubaocdn.com/s/Ttfr2zuKDd"
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o index.html "https://aka.doubaocdn.com/s/oXdpdUpzlW"
           wc -c index.html
           test "$(wc -c < index.html)" -gt 500000
       - name: Commit index.html
@@ -23,5 +23,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "Update four-subject quiz site" || echo "nothing to commit"
+          git commit -m "Add per-question tomato notes" || echo "nothing to commit"
           git push
