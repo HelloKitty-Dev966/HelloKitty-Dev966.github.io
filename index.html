@@ -134,6 +134,7 @@ textarea{min-height:130px;line-height:1.65;resize:vertical}
 .notePop{position:fixed;z-index:80;width:300px;height:236px;display:flex;flex-direction:column;background:#fffaf8;border:1px solid #f3d5c9;border-radius:14px;padding:10px 12px 9px;box-shadow:0 14px 36px rgba(70,40,30,.18),0 2px 6px rgba(70,40,30,.08);overflow:hidden}
 .np-head{flex:none;display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;cursor:move;user-select:none;touch-action:none}
 .np-t{font-size:13px;font-weight:700;color:#b0442c;letter-spacing:.3px}
+.np-keyhint{margin-left:auto;margin-right:8px;font-size:11px;color:#c09a8c;white-space:nowrap}
 .np-x{border:0;background:transparent;font-size:20px;line-height:1;color:#b98b7c;cursor:pointer;padding:0 3px;border-radius:6px}
 .np-x:hover{color:#b0442c;background:#ffece4}
 .notePop textarea{flex:1 1 auto;min-height:64px;width:100%;font-size:13.5px;line-height:1.65;padding:9px 10px;background:#fff;border:1px solid #f1d9cf;border-radius:10px;resize:none;display:block}
@@ -397,7 +398,7 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
 
 <!-- ===== 题目笔记小弹窗（点番茄图标才展开） ===== -->
 <div class="notePop hide" id="notePop" role="dialog" aria-label="题目笔记">
-  <div class="np-head"><span class="np-t">🍅 题目笔记</span><button class="np-x" id="npClose" type="button" title="收起（Esc）" aria-label="收起笔记">×</button></div>
+  <div class="np-head"><span class="np-t">🍅 题目笔记</span><span class="np-keyhint">Enter 收起 · Shift+Enter 换行</span><button class="np-x" id="npClose" type="button" title="收起（Enter / Esc）" aria-label="收起笔记">×</button></div>
   <textarea id="npTxt" placeholder="记下这道题的知识点、公式或易错点…想不起答案时点开看一眼。收起后不占版面。"></textarea>
   <div class="np-foot"><span id="npStat">输入即自动保存到本机</span><button class="btn mini ghost" id="npClear" type="button">清空</button></div>
   <div class="np-resize" id="npResize" title="拖动调整大小" aria-label="拖动调整笔记小窗大小"></div>
@@ -1001,6 +1002,13 @@ function bindNoteGlobal() {
     $('npStat').textContent = on ? '已自动保存 ✓' : '已清空 · 输入即自动保存到本机';
     markNoteBtn(NP.btn, on);
   });
+  // 回车直接收起笔记（Shift+回车换行；中文输入法组词/候选上屏时不触发）
+  txt.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229) {
+      e.preventDefault();
+      closeNote();
+    }
+  });
   $('npClear').onclick = () => {
     if (!NP.open) return;
     txt.value = ''; saveNote(NP.sid, NP.qi, '');
@@ -1149,6 +1157,7 @@ function renderQuiz() {
       body += `<button class="opt ${cls}" data-v="${L}" ${it ? 'disabled' : ''}><span class="k">${L}</span><span>${esc(txt)}</span></button>`;
     });
     body += '</div>';
+    if (!it) body += `<div class="row" style="margin-top:2px"><span class="hint" style="margin:0">第一次点击选中，再点一次该选项确认提交；点其他选项可改选</span></div>`;
   } else if (q.t === 'multi') {
     body += '<div class="opts">';
     q.o.forEach((txt, i) => {
@@ -1169,6 +1178,7 @@ function renderQuiz() {
       body += `<button class="opt ${cls}" data-v="${v}" ${it ? 'disabled' : ''}><span class="k">${ic}</span><span>${lab}</span></button>`;
     });
     body += '</div>';
+    if (!it) body += `<div class="row" style="margin-top:2px"><span class="hint" style="margin:0">第一次点击选中，再点一次该选项确认提交；点另一个选项可改选</span></div>`;
   } else if (q.t === 'blank') {
     if (!it) body += `<div class="blankrow"><input type="text" id="blankIn" class="blankin" placeholder="输入答案（多空用分号隔开），按回车或点提交" autocomplete="off"><button class="btn primary" id="blankSub">提交</button></div>`;
   } else {
@@ -1237,14 +1247,30 @@ function bindQuiz() {
     return;
   }
   if (q.t === 'single') {
-    $('qBody').querySelectorAll('.opt').forEach(el => el.onclick = () => answerObj('single', el.dataset.v));
+    // 两步作答：第一次点击仅选中（高亮），再次点击同一选项才确认提交；点别的选项改选
+    const opts = [...$('qBody').querySelectorAll('.opt')];
+    let picked = null;
+    opts.forEach(el => el.onclick = () => {
+      const v = el.dataset.v;
+      if (picked === v) { answerObj('single', v); return; }
+      picked = v;
+      opts.forEach(o => o.classList.toggle('sel', o.dataset.v === v));
+    });
   } else if (q.t === 'multi') {
     const opts = [...$('qBody').querySelectorAll('.opt')], sub = $('mSubmit');
     const upd = () => { sub.disabled = !opts.some(o => o.classList.contains('sel')); };
     opts.forEach(el => el.onclick = () => { el.classList.toggle('sel'); upd(); });
     sub.onclick = () => answerObj('multi', opts.filter(o => o.classList.contains('sel')).map(o => o.dataset.v).sort().join(''));
   } else if (q.t === 'judge') {
-    $('qBody').querySelectorAll('.opt').forEach(el => el.onclick = () => answerObj('judge', el.dataset.v));
+    // 判断题同样两步：先选中，再点一次确认
+    const opts = [...$('qBody').querySelectorAll('.opt')];
+    let picked = null;
+    opts.forEach(el => el.onclick = () => {
+      const v = el.dataset.v;
+      if (picked === v) { answerObj('judge', v); return; }
+      picked = v;
+      opts.forEach(o => o.classList.toggle('sel', o.dataset.v === v));
+    });
   } else if (q.t === 'blank') {
     const go = () => submitBlank();
     $('blankSub').onclick = go;
