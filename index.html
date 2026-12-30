@@ -347,6 +347,10 @@ details.ref pre{white-space:pre-wrap;font-family:inherit;margin:8px 0 0;color:#3
         <h2>学习统计 · <span id="sSubjName"></span></h2>
         <p class="hint">正确率低于 60% 的章节用红色标出，第二天优先补；模拟卷得分按「客观题 1 分/题 + 大题 10 分/题」计算</p>
         <div class="kpis" id="kpis"></div>
+        <div class="row" style="margin-top:12px;align-items:center">
+          <button class="btn mini ghost" id="smashDemo" type="button">🎬 预览低分动画</button>
+          <span class="hint" style="margin:0">模拟卷整卷做完、得分率不到 85% 时自动触发：番茄砸屏 → 斗牛犬舔干净，全程约 5 秒</span>
+        </div>
         <div id="chStats"></div>
         <div id="tyStats"></div>
       </div>
@@ -809,6 +813,7 @@ function record(z, qi, q, item) {
   if (first) { addStat(s.id, q, ok); z.cnt[qi] = 1; }
   syncWrong(s.id, qi, q, item, ok);
   persist(); renderSubjBar(); updateWrongBadge();
+  if (z.mode === 'paper' && typeof tsmAfterRecord === 'function') tsmAfterRecord(z);
 }
 function answerObj(t, val) {
   const z = Q; if (!z) return;
@@ -1519,6 +1524,575 @@ function init() {
   showTab('papers');
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+/* ================= 低分彩蛋动画：番茄砸屏 → 斗牛犬舔干净（全程 ≤5 秒） =================
+   触发：模拟卷整卷做完，且 得分 / 满分 < 85%
+   结构：#tsmRoot（fixed 全屏、不接收鼠标事件）内四层：
+        canvas#splat（番茄汁 + 被舌头擦除） → 闪光 → 斗牛犬 SVG → canvas#top（飞溅粒子/舌头/口水/湿痕）
+*/
+function tsmAfterRecord(z) {
+  if (!z || z.mode !== 'paper' || z.pi == null) return;
+  const p = pst(z.si, z.pi);
+  if (p.tsm) return;
+  const st = paperStat(z.si, z.pi);
+  if (!st.full || st.ans < st.total) return;
+  p.tsm = 1; persist();
+  if (st.score * 100 < st.full * 85) {
+    const rate = st.score / st.full;
+    setTimeout(() => { try { playTomatoSmash(rate); } catch (e) { console.error(e); } }, 140);
+  }
+}
+
+const TSM_DOG_SVG = `<svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" style="display:block">
+<defs>
+<radialGradient id="tsmHead" cx="42%" cy="30%" r="80%"><stop offset="0" stop-color="#fffaf1"/><stop offset=".55" stop-color="#efdfc6"/><stop offset="1" stop-color="#c6a680"/></radialGradient>
+<radialGradient id="tsmMuzzle" cx="50%" cy="32%" r="78%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".68" stop-color="#f1e2cc"/><stop offset="1" stop-color="#d3b896"/></radialGradient>
+<linearGradient id="tsmNose" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#42352f"/><stop offset=".45" stop-color="#1b1310"/><stop offset="1" stop-color="#090605"/></linearGradient>
+<radialGradient id="tsmEar" cx="40%" cy="35%" r="80%"><stop offset="0" stop-color="#94613c"/><stop offset="1" stop-color="#57351f"/></radialGradient>
+</defs>
+<!-- 耳朵 -->
+<path d="M94 98 C62 76 50 48 74 40 C100 32 124 56 130 84 Z" fill="url(#tsmEar)"/>
+<path d="M306 98 C338 76 350 48 326 40 C300 32 276 56 270 84 Z" fill="url(#tsmEar)"/>
+<!-- 头 -->
+<path d="M200 44 C118 44 66 104 62 184 C58 262 104 340 200 344 C296 340 342 262 338 184 C334 104 282 44 200 44 Z" fill="url(#tsmHead)" stroke="#b28f68" stroke-width="2"/>
+<!-- 右眼棕斑 -->
+<path d="M238 122 C270 112 304 134 306 170 C308 204 278 224 248 216 C222 208 210 180 214 154 C216 138 226 126 238 122 Z" fill="#a97648" opacity=".5"/>
+<!-- 额头皱纹 -->
+<g fill="none" stroke="#a8825a" stroke-width="5" stroke-linecap="round" opacity=".65">
+<path d="M150 98 Q200 113 250 98"/>
+<path d="M136 120 Q200 140 264 120"/>
+<path d="M124 143 Q200 167 276 143"/>
+</g>
+<!-- 眉毛 -->
+<g fill="none" stroke="#7d5d40" stroke-width="9" stroke-linecap="round">
+<path d="M132 162 Q160 147 190 159"/>
+<path d="M268 162 Q240 147 210 159"/>
+</g>
+<!-- 眼睛 -->
+<ellipse cx="160" cy="188" rx="17" ry="16" fill="#1f1611"/>
+<circle cx="154" cy="182" r="5" fill="#fff" opacity=".9"/>
+<ellipse cx="240" cy="188" rx="17" ry="16" fill="#1f1611"/>
+<circle cx="234" cy="182" r="5" fill="#fff" opacity=".9"/>
+<path d="M140 203 Q160 213 182 203" fill="none" stroke="#8a6a4b" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<path d="M218 203 Q240 213 260 203" fill="none" stroke="#8a6a4b" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+<!-- 腮帮 -->
+<ellipse cx="118" cy="252" rx="58" ry="64" fill="#f0dfc6"/>
+<ellipse cx="282" cy="252" rx="58" ry="64" fill="#f0dfc6"/>
+<path d="M66 230 Q78 292 124 312" fill="none" stroke="#c7a982" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+<path d="M334 230 Q322 292 276 312" fill="none" stroke="#c7a982" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+<!-- 口鼻部 -->
+<ellipse cx="200" cy="262" rx="96" ry="74" fill="url(#tsmMuzzle)"/>
+<path d="M120 230 Q140 270 122 300" fill="none" stroke="#c9a983" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+<path d="M280 230 Q260 270 278 300" fill="none" stroke="#c9a983" stroke-width="5" opacity=".45" stroke-linecap="round"/>
+<!-- 张开的嘴 -->
+<path d="M136 290 Q200 272 264 290 Q252 342 200 344 Q148 342 136 290 Z" fill="#5a1820"/>
+<path d="M158 334 Q200 348 242 334" fill="none" stroke="#b64a55" stroke-width="7" opacity=".55" stroke-linecap="round"/>
+<!-- 上唇垂肉 -->
+<path d="M126 288 Q150 268 200 276 Q250 268 274 288 Q240 300 200 298 Q160 300 126 288 Z" fill="#e9d6bb"/>
+<!-- 下颚 + 小牙 -->
+<path d="M140 322 Q200 366 260 322 Q238 354 200 356 Q162 354 140 322 Z" fill="#e2ccae"/>
+<path d="M170 318 L182 318 L180 338 Q176 342 172 338 Z" fill="#fffaf0"/>
+<path d="M218 318 L230 318 L228 338 Q224 342 220 338 Z" fill="#fffaf0"/>
+<!-- 鼻子 -->
+<path d="M200 196 C176 196 156 211 156 231 C156 252 178 262 200 262 C222 262 244 252 244 231 C244 211 224 196 200 196 Z" fill="url(#tsmNose)"/>
+<ellipse cx="177" cy="233" rx="9" ry="6" fill="#000" transform="rotate(-18 177 233)"/>
+<ellipse cx="223" cy="233" rx="9" ry="6" fill="#000" transform="rotate(18 223 233)"/>
+<path d="M200 249 Q200 240 200 226" stroke="#3a2b25" stroke-width="4" fill="none" stroke-linecap="round"/>
+<ellipse cx="184" cy="212" rx="18" ry="8" fill="#fff" opacity=".22" transform="rotate(-16 184 212)"/>
+</svg>`;
+
+const tsmClamp = (v, a, b) => v < a ? a : (v > b ? b : v);
+const tsmRnd = (a, b) => a + Math.random() * (b - a);
+const tsmSmooth = u => u * u * (3 - 2 * u);
+
+function tsmBlob(c, x, y, R, fill, wob) {
+  wob = wob == null ? 0.32 : wob;
+  const n = 46, p1 = Math.random() * 6.283, p2 = Math.random() * 6.283, p3 = Math.random() * 6.283, p4 = Math.random() * 6.283;
+  c.beginPath();
+  for (let i = 0; i <= n; i++) {
+    const a = i / n * 6.28318;
+    const k = 1 + wob * Math.sin(3 * a + p1) * 0.5 + wob * Math.sin(5 * a + p2) * 0.28 + wob * 0.6 * Math.sin(9 * a + p3) * 0.16 + 0.1 * Math.sin(15 * a + p4);
+    const r = R * Math.max(0.3, k);
+    const px = x + Math.cos(a) * r, py = y + Math.sin(a) * r;
+    if (i) c.lineTo(px, py); else c.moveTo(px, py);
+  }
+  c.closePath(); c.fillStyle = fill; c.fill();
+}
+
+function tsmTear(c, hx, hy, ang, len, wid, fill) {
+  c.save(); c.translate(hx, hy); c.rotate(ang);
+  c.beginPath();
+  c.moveTo(-len, 0);
+  c.bezierCurveTo(-len * 0.55, -wid * 0.85, -wid * 0.9, -wid, 0, -wid);
+  c.arc(0, 0, wid, -Math.PI / 2, Math.PI / 2);
+  c.bezierCurveTo(-wid * 0.9, wid, -len * 0.55, wid * 0.85, -len, 0);
+  c.closePath(); c.fillStyle = fill; c.fill(); c.restore();
+}
+
+/* 把整屏番茄汁预先画到离屏 canvas，之后舌头用 destination-out 擦掉 */
+function tsmBuildSplat(W, H, cx, cy) {
+  const cv = document.createElement('canvas');
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const c = cv.getContext('2d'); c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const m = Math.min(W, H), M = Math.max(W, H);
+  // 1) 大面积淡汁水膜
+  for (let i = 0; i < 18; i++) {
+    const x = tsmRnd(0, W), y = tsmRnd(0, H), rr = tsmRnd(0.10, 0.27) * m;
+    const gr = c.createRadialGradient(x, y, rr * 0.05, x, y, rr);
+    gr.addColorStop(0, 'rgba(206,40,28,0.13)'); gr.addColorStop(0.6, 'rgba(206,40,28,0.058)'); gr.addColorStop(1, 'rgba(206,40,28,0)');
+    c.fillStyle = gr; c.beginPath(); c.ellipse(x, y, rr, rr * tsmRnd(0.55, 0.95), tsmRnd(0, 3.14), 0, 6.2832); c.fill();
+  }
+  // 2) 向外飞溅的汁水射线（尾指向撞击点）
+  for (let i = 0; i < 58; i++) {
+    const a = tsmRnd(0, 6.2832), d0 = tsmRnd(0.05, 0.12) * m, len = tsmRnd(0.04, 0.22) * M * tsmRnd(0.55, 1.35);
+    const hx = cx + Math.cos(a) * (d0 + len), hy = cy + Math.sin(a) * (d0 + len);
+    const wid = tsmRnd(1.6, 5.6) * (m / 700);
+    tsmTear(c, hx, hy, a, len, wid, i % 3 ? 'rgba(200,32,22,0.76)' : 'rgba(226,62,42,0.78)');
+  }
+  // 3) 大块飞溅 + 小液滴
+  for (let i = 0; i < 165; i++) {
+    const a = tsmRnd(0, 6.2832), dist = Math.pow(Math.random(), 0.62) * M * 0.54;
+    const x = cx + Math.cos(a) * dist, y = cy + Math.sin(a) * dist;
+    if (x < -20 || x > W + 20 || y < -20 || y > H + 20) continue;
+    const big = Math.random() < 0.15;
+    const r = (big ? tsmRnd(0.012, 0.032) : tsmRnd(0.002, 0.008)) * m * tsmRnd(0.7, 1.3);
+    if (big) {
+      tsmTear(c, x + Math.cos(a) * r * 2.4, y + Math.sin(a) * r * 2.4, a, r * 2.6, r * 0.92,
+        Math.random() < 0.5 ? 'rgba(199,30,20,0.9)' : 'rgba(221,56,38,0.9)');
+    } else {
+      c.beginPath(); c.ellipse(x, y, r * tsmRnd(0.8, 1.3), r * tsmRnd(0.8, 1.3), a, 0, 6.2832);
+      c.fillStyle = Math.random() < 0.5 ? 'rgba(204,34,24,0.92)' : 'rgba(228,66,44,0.9)'; c.fill();
+    }
+  }
+  // 4) 细雾
+  for (let i = 0; i < 340; i++) {
+    const x = tsmRnd(0, W), y = tsmRnd(0, H), r = tsmRnd(0.6, 2.2);
+    c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = 'rgba(214,46,32,' + tsmRnd(0.25, 0.6) + ')'; c.fill();
+  }
+  // 5) 往下流的汁水柱
+  const drips = Math.round(tsmRnd(10, 15));
+  for (let i = 0; i < drips; i++) {
+    const x = tsmRnd(W * 0.05, W * 0.95), y = tsmRnd(H * 0.16, H * 0.86), len = tsmRnd(0.03, 0.15) * H * tsmRnd(0.6, 1.3), w = tsmRnd(2.6, 6.5) * (m / 700 + 0.45);
+    const gr = c.createLinearGradient(0, y, 0, y + len);
+    gr.addColorStop(0, 'rgba(196,30,20,0.88)'); gr.addColorStop(1, 'rgba(214,52,34,0.94)');
+    c.fillStyle = gr;
+    c.fillRect(x - w / 2, y, w, len);
+    c.beginPath(); c.arc(x, y + len, w * 0.82, 0, 6.2832); c.fill();
+    c.fillStyle = 'rgba(255,255,255,0.2)'; c.fillRect(x - w * 0.24, y + w * 0.3, w * 0.2, len * 0.75);
+  }
+  // 6) 中心大汁滩（径向渐变，带果肉、籽、气泡）
+  const R = 0.115 * m;
+  let gr = c.createRadialGradient(cx - R * 0.3, cy - R * 0.35, R * 0.06, cx, cy, R * 1.15);
+  gr.addColorStop(0, '#f46145'); gr.addColorStop(0.35, '#da2f20'); gr.addColorStop(0.75, '#b81a10'); gr.addColorStop(1, '#8e0f09');
+  tsmBlob(c, cx, cy, R, gr, 0.34);
+  for (let k = 0; k < 7; k++) {
+    const a = tsmRnd(0, 6.2832), d = tsmRnd(0.35, 0.95) * R;
+    tsmBlob(c, cx + Math.cos(a) * d, cy + Math.sin(a) * d * 0.85, R * tsmRnd(0.25, 0.5), 'rgba(196,28,18,0.85)', 0.4);
+  }
+  gr = c.createRadialGradient(cx - R * 0.2, cy - R * 0.2, R * 0.02, cx, cy, R * 0.72);
+  gr.addColorStop(0, 'rgba(255,130,92,0.55)'); gr.addColorStop(0.5, 'rgba(240,84,56,0.35)'); gr.addColorStop(1, 'rgba(240,84,56,0)');
+  tsmBlob(c, cx, cy, R * 0.74, gr, 0.3);
+  for (let i = 0; i < 36; i++) {
+    const a = tsmRnd(0, 6.2832), d = Math.sqrt(Math.random()) * R * 1.25;
+    const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, r = tsmRnd(0.012, 0.03) * R * 2.6;
+    c.save(); c.translate(x, y); c.rotate(tsmRnd(0, 6.28));
+    c.beginPath(); c.moveTo(-r, 0); c.quadraticCurveTo(0, -r * 1.1, r, 0); c.quadraticCurveTo(0, r * 0.9, -r, 0);
+    c.closePath(); c.fillStyle = i % 2 ? 'rgba(255,150,110,0.9)' : 'rgba(255,196,160,0.85)'; c.fill(); c.restore();
+  }
+  for (let i = 0; i < 64; i++) {
+    const a = tsmRnd(0, 6.2832), d = Math.sqrt(Math.random()) * R * 1.5;
+    const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, r = Math.max(2, R * 0.028);
+    c.save(); c.translate(x, y); c.rotate(tsmRnd(0, 6.28));
+    c.beginPath(); c.ellipse(0, 0, r * 1.5, r * 0.75, 0, 0, 6.2832);
+    c.fillStyle = '#ffe193'; c.fill();
+    c.strokeStyle = 'rgba(190,130,40,0.7)'; c.lineWidth = Math.max(0.6, r * 0.22); c.stroke(); c.restore();
+  }
+  c.save(); c.globalAlpha = 0.32; c.strokeStyle = '#fff'; c.lineWidth = Math.max(2, R * 0.035); c.lineCap = 'round';
+  c.beginPath(); c.arc(cx - R * 0.12, cy - R * 0.1, R * 0.62, -2.75, -1.85); c.stroke();
+  c.beginPath(); c.arc(cx - R * 0.05, cy + R * 0.02, R * 0.78, 0.6, 1.05); c.stroke();
+  c.restore();
+  for (let i = 0; i < 10; i++) {
+    const a = tsmRnd(0, 6.2832), d = Math.sqrt(Math.random()) * R * 0.8;
+    const x = cx + Math.cos(a) * d, y = cy + Math.sin(a) * d, r = Math.max(1.2, tsmRnd(0.01, 0.035) * R);
+    c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.strokeStyle = 'rgba(255,220,200,0.45)'; c.lineWidth = 1.2; c.stroke();
+  }
+  return cv;
+}
+
+/* 整颗番茄（带渐变高光 + 绿蒂） */
+function tsmDrawTomato(c, x, y, R, rot) {
+  c.save(); c.translate(x, y); c.rotate(rot);
+  const rx = R * 1.04, ry = R * 0.94;
+  const gr = c.createRadialGradient(-rx * 0.35, -ry * 0.38, rx * 0.08, 0, 0, rx * 1.25);
+  gr.addColorStop(0, '#ff8d6b'); gr.addColorStop(0.35, '#f1482f'); gr.addColorStop(0.8, '#cf2117'); gr.addColorStop(1, '#8f0f0a');
+  c.beginPath(); c.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2); c.fillStyle = gr; c.fill();
+  c.strokeStyle = 'rgba(120,10,6,0.32)'; c.lineWidth = Math.max(1, R * 0.028);
+  c.beginPath(); c.ellipse(-rx * 0.28, 0, rx * 0.55, ry * 0.92, 0.25, -1.1, 1.1); c.stroke();
+  c.beginPath(); c.ellipse(rx * 0.3, 0, rx * 0.5, ry * 0.9, -0.2, Math.PI - 1.05, Math.PI + 1.0); c.stroke();
+  c.beginPath(); c.ellipse(-rx * 0.38, -ry * 0.42, rx * 0.22, ry * 0.12, -0.6, 0, Math.PI * 2);
+  c.fillStyle = 'rgba(255,255,255,0.55)'; c.fill();
+  // 绿蒂（5 片叶子）
+  c.save(); c.translate(0, -ry * 0.82);
+  for (const a of [-1.05, -0.52, 0, 0.52, 1.05]) {
+    c.save(); c.rotate(a);
+    c.beginPath(); c.moveTo(0, 0);
+    c.quadraticCurveTo(R * 0.14, R * 0.2, 0, R * 0.46);
+    c.quadraticCurveTo(-R * 0.14, R * 0.2, 0, 0);
+    c.closePath(); c.fillStyle = a % 1 ? '#3f8f3a' : '#347d30'; c.fill();
+    c.restore();
+  }
+  c.strokeStyle = '#4e7a35'; c.lineWidth = Math.max(2, R * 0.12); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(R * 0.12, -R * 0.26, R * 0.02, -R * 0.42); c.stroke();
+  c.restore();
+  c.restore();
+}
+
+/* 舌头：从嘴到舌尖的渐变粉色带（随移动方向甩动） */
+function tsmDrawTongue(c, mx, my, tx, ty, D, t) {
+  const dx = tx - mx, dy = ty - my, len = Math.hypot(dx, dy) || 1;
+  const ux = dx / len, uy = dy / len, nx = -uy, ny = ux;
+  const sway = Math.sin(t * 0.024) * 0.06 * len + Math.sin(t * 0.041 + 1) * 0.02 * len;
+  const cx1 = mx + dx * 0.55 + nx * sway, cy1 = my + dy * 0.55 + ny * sway;
+  const bw = D * 0.085, tw = D * 0.036;
+  const N = 14, L = [], Rr = [];
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, v = 1 - u;
+    const px = v * v * mx + 2 * v * u * cx1 + u * u * tx;
+    const py = v * v * my + 2 * v * u * cy1 + u * u * ty;
+    const txx = 2 * v * (cx1 - mx) + 2 * u * (tx - cx1), tyy = 2 * v * (cy1 - my) + 2 * u * (ty - cy1);
+    const tl = Math.hypot(txx, tyy) || 1, nxx = -tyy / tl, nyy = txx / tl;
+    const w = (bw * (1 - u) + tw * u) * (1 + 0.12 * Math.sin(Math.PI * u));
+    L.push([px + nxx * w, py + nyy * w]); Rr.push([px - nxx * w, py - nyy * w]);
+  }
+  c.beginPath(); c.moveTo(L[0][0], L[0][1]);
+  for (let i = 1; i <= N; i++) c.lineTo(L[i][0], L[i][1]);
+  for (let i = N; i >= 0; i--) c.lineTo(Rr[i][0], Rr[i][1]);
+  c.closePath();
+  const gr = c.createLinearGradient(mx, my, tx, ty);
+  gr.addColorStop(0, '#d46a7c'); gr.addColorStop(0.35, '#ef8d9e'); gr.addColorStop(0.85, '#ffb0ba'); gr.addColorStop(1, '#ffc6cd');
+  c.fillStyle = gr; c.fill();
+  // 中缝
+  c.beginPath(); c.moveTo(mx, my); c.quadraticCurveTo(cx1, cy1, tx, ty);
+  c.strokeStyle = 'rgba(182,74,94,0.45)'; c.lineWidth = Math.max(1.4, D * 0.011); c.lineCap = 'round'; c.stroke();
+  // 高光
+  c.beginPath();
+  for (let i = 0; i <= N; i++) {
+    const u = i / N, v = 1 - u;
+    const px = v * v * mx + 2 * v * u * cx1 + u * u * tx;
+    const py = v * v * my + 2 * v * u * cy1 + u * u * ty;
+    const txx = 2 * v * (cx1 - mx) + 2 * u * (tx - cx1), tyy = 2 * v * (cy1 - my) + 2 * u * (ty - cy1);
+    const tl = Math.hypot(txx, tyy) || 1, nxx = -tyy / tl, nyy = txx / tl;
+    const w = (bw * (1 - u) + tw * u) * 0.42;
+    const qx = px + nxx * w, qy = py + nyy * w;
+    if (i) c.lineTo(qx, qy); else c.moveTo(qx, qy);
+  }
+  c.strokeStyle = 'rgba(255,255,255,0.45)'; c.lineWidth = Math.max(1.5, D * 0.014); c.stroke();
+  // 舌尖圆头
+  c.beginPath(); c.arc(tx, ty, tw * 0.94, 0, 6.2832); c.fillStyle = '#ffc2ca'; c.fill();
+}
+
+/* 口水滴：半透明水滴 + 高光 */
+function tsmDrop(c, x, y, r, vx, vy) {
+  const ang = Math.atan2(vy || 0, vx || 0.001);
+  const stretch = Math.min(2.2, 1 + Math.hypot(vx || 0, vy || 0) / 380);
+  c.save(); c.translate(x, y); c.rotate(ang);
+  c.beginPath(); c.ellipse(0, 0, r * stretch, r, 0, 0, 6.2832);
+  c.fillStyle = 'rgba(232,244,255,0.62)'; c.fill();
+  c.strokeStyle = 'rgba(158,198,234,0.8)'; c.lineWidth = Math.max(1, r * 0.32); c.stroke();
+  c.beginPath(); c.ellipse(-r * 0.26, -r * 0.32, r * 0.4, r * 0.27, 0, 0, 6.2832);
+  c.fillStyle = 'rgba(255,255,255,0.95)'; c.fill();
+  c.restore();
+}
+
+let tsmBusy = false;
+function playTomatoSmash(pct) {
+  if (tsmBusy) return;
+  tsmBusy = true;
+  const W = window.innerWidth, H = window.innerHeight;
+  const dpr = Math.min(2, window.devicePixelRatio || 1);
+  const m = Math.min(W, H), M = Math.max(W, H);
+  const old = document.getElementById('tsmRoot'); if (old) old.remove();
+
+  if (!document.getElementById('tsmStyle')) {
+    const st = document.createElement('style'); st.id = 'tsmStyle';
+    st.textContent = '@keyframes tsmShake{0%{transform:translate3d(0,0,0)}14%{transform:translate3d(-9px,6px,0) rotate(-.22deg)}28%{transform:translate3d(8px,-5px,0) rotate(.2deg)}44%{transform:translate3d(-6px,4px,0)}60%{transform:translate3d(5px,-3px,0)}76%{transform:translate3d(-3px,2px,0)}100%{transform:translate3d(0,0,0)}}main.tsm-shake{animation:tsmShake .42s cubic-bezier(.36,.07,.19,.97) both}';
+    document.head.appendChild(st);
+  }
+
+  const root = document.createElement('div');
+  root.id = 'tsmRoot';
+  root.style.cssText = 'position:fixed;inset:0;z-index:2147483000;pointer-events:none;overflow:hidden;background:transparent;';
+  const cv = document.createElement('canvas');
+  cv.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;';
+  cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+  const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const top = document.createElement('canvas');
+  top.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;';
+  top.width = cv.width; top.height = cv.height;
+  const tg = top.getContext('2d'); tg.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const flash = document.createElement('div');
+  flash.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;background:radial-gradient(circle at 50% 44%, rgba(255,240,230,.95), rgba(255,90,60,.55) 28%, rgba(255,60,40,0) 62%);';
+  const D = Math.max(230, Math.min(520, m * 0.46));
+  const dog = document.createElement('div');
+  dog.style.cssText = 'position:absolute;left:0;top:0;width:' + D + 'px;height:' + D + 'px;transform-origin:50% 50%;will-change:transform;opacity:0;filter:drop-shadow(0 18px 24px rgba(50,20,10,.28));';
+  dog.innerHTML = TSM_DOG_SVG;
+  root.appendChild(cv); root.appendChild(flash); root.appendChild(dog); root.appendChild(top);
+  document.body.appendChild(root);
+
+  const cx = W * 0.5, cy = H * 0.44;
+  const T_HIT = 430, T_SPREAD = 820, T_LICK = 1420, T_LICKEND = 4280, T_EXIT = 4620, T_END = 4960;
+  const full = tsmBuildSplat(W, H, cx, cy);
+
+  // 撞击瞬间飞出的汁滴（解析式，无需逐帧更新状态）
+  const burst = [];
+  for (let i = 0; i < 180; i++) {
+    const a = tsmRnd(0, 6.2832), sp = tsmRnd(0.35, 1.75) * M * 1.05;
+    burst.push({ vx: Math.cos(a) * sp, vy: Math.sin(a) * sp * 0.92 - m * 0.06, r: tsmRnd(1.6, 6.8) * (m / 800 + 0.55), col: i % 4 === 0 ? '#ff8a5f' : (i % 4 === 1 ? '#e2402c' : '#c9231b') });
+  }
+
+  // 舔屏路径：蛇形来回
+  const lickR = Math.max(34, Math.min(112, m * 0.105));
+  const rowStep = lickR * 1.42;
+  const rowYs = [];
+  for (let y = rowStep * 0.5; y < H - lickR * 0.25; y += rowStep) rowYs.push(y);
+  if (!rowYs.length) rowYs.push(H * 0.5);
+  if (rowYs[rowYs.length - 1] < H - lickR * 0.9) rowYs.push(Math.min(H - lickR * 0.5, rowYs[rowYs.length - 1] + rowStep));
+  function tsmTip(t) {
+    const u = tsmClamp((t - T_LICK) / (T_LICKEND - T_LICK), 0, 1);
+    const f = Math.min(rowYs.length - 1e-6, u * rowYs.length);
+    const i = Math.floor(f), r = f - i;
+    const y0 = rowYs[i], y1 = rowYs[Math.min(rowYs.length - 1, i + 1)];
+    const sw = tsmClamp((r - 0.86) / 0.14, 0, 1);
+    const yy = y0 + (y1 - y0) * tsmSmooth(sw);
+    const e = r < 0.86 ? (0.5 - 0.5 * Math.cos(Math.PI * (r / 0.86))) : 1;
+    const left = (i % 2 === 0);
+    const xa = left ? -lickR * 0.45 : W + lickR * 0.45;
+    const xb = left ? W + lickR * 0.45 : -lickR * 0.45;
+    const x = xa + (xb - xa) * e;
+    return [x, yy + Math.sin(t * 0.028) * lickR * 0.06];
+  }
+
+  let splatCommitted = false, shakeDone = false, prevTip = null, lastTx = null, lastTms = 0, vxEst = 0;
+  let wetTrail = [], drops = [], strands = [], spawnAcc = 0, strandAcc = 0;
+  const mainEl = document.querySelector('main');
+
+  function finish() {
+    try { root.remove(); } catch (e) { }
+    if (mainEl) mainEl.classList.remove('tsm-shake');
+    tsmBusy = false;
+  }
+
+  const t0 = performance.now();
+  let rafId = 0;
+  function frame(now) {
+    let t = now - t0;
+    let frozen = false;
+    if (typeof window.__tsmFreeze === 'number' && t >= window.__tsmFreeze) { t = window.__tsmFreeze; frozen = true; }
+    if (t >= T_END) { finish(); return; }
+    const dt = lastTms ? Math.min(0.05, (now - lastTms) / 1000) : 0.016;
+    lastTms = now;
+    tg.clearRect(0, 0, W, H);
+
+    /* ---- 1. 汁水层：出现 + 扩散 ---- */
+    if (t >= T_HIT) {
+      if (t < T_SPREAD) {
+        const u = (t - T_HIT) / (T_SPREAD - T_HIT);
+        const s = 0.16 + 0.84 * (1 - Math.pow(1 - u, 2.4));
+        g.clearRect(0, 0, W, H);
+        g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-cx, -cy);
+        g.globalAlpha = Math.min(1, 0.5 + u * 0.8);
+        g.drawImage(full, 0, 0, W, H); g.restore();
+        g.globalAlpha = 1;
+      } else if (!splatCommitted) {
+        g.clearRect(0, 0, W, H); g.drawImage(full, 0, 0, W, H); splatCommitted = true;
+      }
+    }
+
+    /* ---- 2. 撞击闪光 + 页面抖动 ---- */
+    if (t >= T_HIT && t < T_HIT + 260) {
+      const u = (t - T_HIT) / 260;
+      flash.style.opacity = String(0.85 * (1 - u) * (1 - u));
+    } else if (flash.style.opacity !== '0') flash.style.opacity = '0';
+    if (t >= T_HIT && !shakeDone) {
+      shakeDone = true;
+      if (mainEl) { mainEl.classList.remove('tsm-shake'); void mainEl.offsetWidth; mainEl.classList.add('tsm-shake'); }
+    }
+    if (t >= T_HIT && t < T_HIT + 360) {
+      const u = (t - T_HIT) / 360;
+      tg.save(); tg.globalAlpha = (1 - u) * 0.8; tg.strokeStyle = '#ffd9c8'; tg.lineWidth = Math.max(2, (1 - u) * 18);
+      tg.beginPath(); tg.arc(cx, cy, m * 0.08 + u * m * 0.42, 0, 6.2832); tg.stroke(); tg.restore();
+    }
+
+    /* ---- 3. 番茄飞入 → 砸中压扁 ---- */
+    if (t < T_HIT) {
+      const u = tsmClamp(t / T_HIT, 0, 1), e = Math.pow(u, 1.75);
+      const sx = W * 0.82, sy = -0.16 * m;
+      const x = sx + (cx - sx) * e, y = sy + (cy - sy) * e;
+      tsmDrawTomato(tg, x, y, m * 0.068 * (0.68 + e * 0.77), e * 2.6);
+    } else if (t < T_HIT + 95) {
+      const u = (t - T_HIT) / 95;
+      tg.save(); tg.globalAlpha = 1 - u;
+      tsmDrawTomato(tg, cx, cy, m * 0.068 * 1.45 * (1 + u * 0.45), 2.6 + u * 0.6);
+      tg.restore();
+    }
+
+    /* ---- 4. 飞溅汁滴（0.8 秒内） ---- */
+    if (t >= T_HIT && t < T_HIT + 820) {
+      const tau = (t - T_HIT) / 1000;
+      tg.save();
+      for (const p of burst) {
+        const al = 1 - tau / 0.82; if (al <= 0) continue;
+        const x = cx + p.vx * tau, y = cy + p.vy * tau + 0.5 * 900 * tau * tau;
+        tg.globalAlpha = Math.min(1, al * 1.2); tg.fillStyle = p.col;
+        tg.beginPath(); tg.arc(x, y, p.r * (0.5 + al * 0.6), 0, 6.2832); tg.fill();
+      }
+      tg.restore();
+    }
+
+    /* ---- 5. 斗牛犬舔屏 ---- */
+    if (t >= T_LICK) {
+      const ended = t >= T_LICKEND;
+      const tt = Math.min(t, T_LICKEND);
+      let tx = W * 0.5, ty = H * 0.5;
+      if (!ended) {
+        const tp = tsmTip(tt); tx = tp[0]; ty = tp[1];
+        // 轨迹速度（决定头部倾斜）
+        if (lastTx != null) vxEst += ((tx - lastTx) / dt - vxEst) * 0.25;
+        lastTx = tx;
+      } else if (prevTip) { tx = prevTip[0]; ty = prevTip[1]; }
+      // 用舌尖擦掉汁水（destination-out）
+      if (!ended) {
+        g.save(); g.globalCompositeOperation = 'destination-out'; g.fillStyle = '#000';
+        if (!prevTip) prevTip = [tx, ty];
+        const dx = tx - prevTip[0], dy = ty - prevTip[1], dist = Math.hypot(dx, dy);
+        const steps = Math.max(1, Math.ceil(dist / (lickR * 0.3)));
+        for (let i = 1; i <= steps; i++) {
+          const x = prevTip[0] + dx * i / steps, y = prevTip[1] + dy * i / steps;
+          g.beginPath(); g.arc(x, y, lickR * 0.99, 0, 6.2832); g.fill();
+          g.beginPath(); g.arc(x, y, lickR * 0.68, 0, 6.2832); g.fill();
+        }
+        g.restore();
+        prevTip = [tx, ty];
+        wetTrail.push({ x: tx, y: ty, t: t });
+        while (wetTrail.length && t - wetTrail[0].t > 950) wetTrail.shift();
+      } else {
+        g.clearRect(0, 0, W, H); prevTip = null;
+      }
+
+      // 刚被舔过的水光湿痕
+      for (const w of wetTrail) {
+        const a = Math.max(0, 1 - (t - w.t) / 950);
+        tg.fillStyle = 'rgba(255,255,255,' + (0.10 * a) + ')';
+        tg.beginPath(); tg.arc(w.x, w.y, lickR * 0.62, 0, 6.2832); tg.fill();
+        tg.fillStyle = 'rgba(190,220,255,' + (0.05 * a) + ')';
+        tg.beginPath(); tg.arc(w.x, w.y, lickR * 0.5, 0, 6.2832); tg.fill();
+      }
+
+      const enter = tsmSmooth(tsmClamp((t - T_LICK) / 240, 0, 1));
+      const exitK = tsmClamp((t - (T_LICKEND - 30)) / 300, 0, 1);
+      const ex = exitK * exitK;
+      const bob = Math.sin(t * 0.014) * D * 0.018;
+      const rot = tsmClamp(vxEst * 0.000045, -0.13, 0.13);
+      let baseX = tx + D * 0.15, baseY = ty - D * 0.40 + bob;
+      baseX = Math.max(D * 0.40, Math.min(W - D * 0.40, baseX));
+      baseY = Math.max(D * 0.32, Math.min(H - D * 0.26, baseY));
+      const dgx = baseX + (1 - enter) * D * 0.55 + ex * D * 0.5;
+      const dgy = baseY + (1 - enter) * D * 0.55 + ex * D * 0.6;
+      dog.style.transform = 'translate(' + (dgx - D / 2) + 'px,' + (dgy - D / 2) + 'px) rotate(' + (rot * 180 / Math.PI) + 'deg)';
+      dog.style.opacity = String((0.15 + 0.85 * enter) * (1 - ex));
+      // 嘴的位置（随头部旋转）
+      const offy = D * 0.247;
+      const mx = dgx - offy * Math.sin(rot), my = dgy + offy * Math.cos(rot);
+
+      if (!ended) {
+        // 舌头
+        tsmDrawTongue(tg, mx, my, tx, ty, D, t);
+
+        // 下唇/下巴挂着的一坨口水（会随呼吸变长变短）
+        const len = (0.075 + 0.045 * (0.5 + 0.5 * Math.sin(t * 0.005))) * D;
+        const w0 = D * 0.042, x0 = mx, y0 = my + D * 0.048;
+        const cgr = tg.createLinearGradient(0, y0, 0, y0 + len);
+        cgr.addColorStop(0, 'rgba(236,248,255,0.55)'); cgr.addColorStop(0.55, 'rgba(222,240,255,0.65)'); cgr.addColorStop(1, 'rgba(255,255,255,0.25)');
+        tg.fillStyle = cgr;
+        tg.beginPath();
+        tg.moveTo(x0 - w0, y0);
+        tg.bezierCurveTo(x0 - w0 * 1.35, y0 + len * 0.6, x0 - w0 * 0.75, y0 + len, x0, y0 + len);
+        tg.bezierCurveTo(x0 + w0 * 0.75, y0 + len, x0 + w0 * 1.35, y0 + len * 0.6, x0 + w0, y0);
+        tg.closePath(); tg.fill();
+        tg.beginPath(); tg.arc(x0, y0 + len, w0 * 0.72, 0, 6.2832); tg.fillStyle = 'rgba(232,245,255,0.68)'; tg.fill();
+        tg.strokeStyle = 'rgba(170,205,235,0.55)'; tg.lineWidth = 1.2; tg.stroke();
+        tg.beginPath(); tg.arc(x0 - w0 * 0.25, y0 + len - w0 * 0.2, w0 * 0.26, 0, 6.2832); tg.fillStyle = 'rgba(255,255,255,0.95)'; tg.fill();
+        // 嘴角泡沫
+        for (let k = -1; k <= 1; k += 2) {
+          for (let j = 0; j < 3; j++) {
+            const bx = mx + k * D * (0.088 + j * 0.008) + Math.sin(t * 0.006 + j) * 2;
+            const by = my + D * 0.008 + (j % 2) * D * 0.014;
+            const br = D * (0.011 + 0.005 * Math.sin(t * 0.011 + j * 2 + k));
+            tg.beginPath(); tg.arc(bx, by, Math.max(1.5, br), 0, 6.2832);
+            tg.fillStyle = 'rgba(245,251,255,0.65)'; tg.fill();
+            tg.strokeStyle = 'rgba(170,205,235,0.5)'; tg.lineWidth = 1; tg.stroke();
+          }
+        }
+
+        // 口水丝 / 口水滴生成
+        spawnAcc += dt;
+        while (spawnAcc > 0.085) {
+          spawnAcc -= 0.085;
+          const side = Math.random() < 0.5 ? -1 : 1;
+          const ax = mx + side * D * 0.095, ay = my + D * 0.012;
+          const r = tsmRnd(3.2, 6.6) * (D / 380 * 0.8 + 0.5);
+          if (Math.random() < 0.4) strands.push({ ox: side * D * 0.095, oy: D * 0.012, x: ax, y: ay, vy: tsmRnd(10, 40), r: r * 0.95, age: 0, ph: Math.random() * 6.28 });
+          else drops.push({ x: ax, y: ay, vx: tsmRnd(-40, 40), vy: tsmRnd(20, 120), r: r, age: 0, life: 1.4 });
+        }
+        // 舌尖甩出的唾沫星子
+        strandAcc += dt;
+        if (strandAcc > 0.06) {
+          strandAcc = 0;
+          drops.push({ x: tx + tsmRnd(-8, 8), y: ty + tsmRnd(-6, 8), vx: tsmRnd(-100, 100) + vxEst * 0.06, vy: tsmRnd(-80, 10), r: tsmRnd(2, 4.2), age: 0, life: 0.9 });
+        }
+      }
+
+      // 更新 & 画口水滴
+      for (const d of drops) { d.vy += 820 * dt; d.x += d.vx * dt; d.y += d.vy * dt; d.age += dt; }
+      drops = drops.filter(d => d.age < d.life && d.y < H + 30);
+      for (const d of drops) { tg.save(); tg.globalAlpha = Math.max(0, 1 - d.age / d.life); tsmDrop(tg, d.x, d.y, d.r, d.vx, d.vy); tg.restore(); }
+
+      // 更新 & 画口水丝
+      const alive = [];
+      for (const s of strands) {
+        s.age += dt; s.vy += 760 * dt; s.y += s.vy * dt; s.x += Math.sin(s.age * 4 + s.ph) * 14 * dt;
+        const ax = mx + s.ox, ay = my + s.oy, bx = s.x, by = s.y;
+        const dist = Math.hypot(bx - ax, by - ay);
+        if (dist < 0.5 * D && s.age < 1.2) {
+          const qx = (ax + bx) / 2, qy = (ay + by) / 2 + dist * 0.12;
+          tg.beginPath(); tg.moveTo(ax, ay); tg.quadraticCurveTo(qx, qy, bx, by);
+          tg.strokeStyle = 'rgba(238,249,255,0.65)'; tg.lineWidth = Math.max(1.6, s.r * 0.9); tg.lineCap = 'round'; tg.stroke();
+          tg.strokeStyle = 'rgba(170,205,235,0.55)'; tg.lineWidth = Math.max(2.4, s.r * 1.15); tg.stroke();
+          tg.strokeStyle = 'rgba(255,255,255,0.7)'; tg.lineWidth = Math.max(1, s.r * 0.4); tg.stroke();
+          tsmDrop(tg, bx, by, s.r, 0, s.vy);
+          alive.push(s);
+        } else {
+          drops.push({ x: bx, y: by, vx: Math.sin(s.age * 4 + s.ph) * 14, vy: s.vy, r: s.r, age: 0, life: 1.0 });
+        }
+      }
+      strands = alive;
+    }
+
+    /* ---- 6. 收尾淡出 ---- */
+    if (t > T_EXIT) root.style.opacity = String(Math.max(0, 1 - (t - T_EXIT) / (T_END - T_EXIT)));
+    if (frozen) return;
+    rafId = requestAnimationFrame(frame);
+  }
+  rafId = requestAnimationFrame(frame);
+}
+
+/* 统计页的“预览动画”按钮 */
+function tsmBindDemo() {
+  const b = document.getElementById('smashDemo');
+  if (b) b.onclick = () => { try { playTomatoSmash(0.62); } catch (e) { console.error(e); } };
+}
+if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tsmBindDemo); else tsmBindDemo();
+window.playTomatoSmash = playTomatoSmash;
 </script>
 </body>
 </html>
