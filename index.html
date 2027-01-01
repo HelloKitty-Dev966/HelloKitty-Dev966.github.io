@@ -1188,8 +1188,17 @@ function renderQuiz() {
     if (!it) body += `<div class="blankrow"><input type="text" id="blankIn" class="blankin" placeholder="输入答案（多空用分号隔开），按回车或点提交" autocomplete="off"><button class="btn primary" id="blankSub">提交</button></div>`;
   } else {
     if (!it) body += `<textarea id="subIn" placeholder="写出你的答案：尽量分点写关键词（如 ①… ②…），系统会按参考答案的采分点自动给分"></textarea>
-      <div class="row" style="margin-top:10px"><button class="btn primary" id="subSub">提交并按采分点评分</button></div>
-      <div class="hint" style="margin-top:8px">评分规则：答到大部分采分点 → 10 分（满分）；只答到一部分 → 5 分（半分）；基本没答到 → 0 分。提交后可手动改判。</div>`;
+      <div class="row" style="margin-top:10px">
+        <button class="btn primary" id="subSub">提交并按采分点评分</button>
+        <button class="btn ghost" id="subShowAns" type="button" aria-expanded="false" aria-controls="subAnsBox">不会？看答案</button>
+      </div>
+      <div class="hint" style="margin-top:8px">评分规则：答到大部分采分点 → 10 分（满分）；只答到一部分 → 5 分（半分）；基本没答到 → 0 分。提交后可手动改判。实在不会就点「不会？看答案」——只看答案不算提交，不扣分。</div>
+      <div class="fb inf hide" id="subAnsBox" style="margin-top:12px">
+        <span class="t">📖 参考答案（仅供查看，不算提交）</span>
+        <div class="ans" style="max-height:340px;overflow:auto">${esc(q.a)}</div>
+        ${q.e ? `<div class="ans" style="background:#fff;border-style:dashed">评分提示：${esc(q.e)}</div>` : ''}
+        <div class="hint" style="margin-top:6px">看懂后把要点记到题干右上角的 🍅 笔记里；想自测就点「收起答案」，自己写一遍再提交。</div>
+      </div>`;
   }
   $('qBody').innerHTML = body;
 
@@ -1283,6 +1292,12 @@ function bindQuiz() {
     $('blankIn').focus();
   } else {
     $('subSub').onclick = () => submitSubjective();
+    const ab = $('subShowAns'), box = $('subAnsBox');
+    if (ab && box) ab.onclick = () => {
+      const hid = box.classList.toggle('hide');
+      ab.textContent = hid ? '不会？看答案' : '收起答案';
+      ab.setAttribute('aria-expanded', String(!hid));
+    };
   }
 }
 function startPaperWrongRedo(si, pi) {
