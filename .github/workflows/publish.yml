@@ -15,7 +15,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Download page
         run: |
-          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o index.html "https://aka.doubaocdn.com/s/fb2Z3beGxR"
+          curl -fsSL --retry 5 --retry-delay 3 --retry-all-errors -o index.html "https://aka.doubaocdn.com/s/Ihvupxq9eC"
           wc -c index.html
           test "$(wc -c < index.html)" -gt 500000
       - name: Commit index.html
@@ -23,5 +23,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
-          git commit -m "Add low-score tomato smash and bulldog lick animation" || echo "nothing to commit"
+          git commit -m "Add 'don't know' button to subjective questions showing reference answer" || echo "nothing to commit"
           git push
